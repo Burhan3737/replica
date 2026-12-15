@@ -600,9 +600,9 @@
     }
     .aperture-head {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1600px;
       margin: 0 auto;
-      padding: 16px 32px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -677,29 +677,210 @@
       flex-shrink: 0;
     }
 
-    /* Full-canvas 2-column breathing body */
+    /* Full-width 2-column workspace: Spacious Live Visual Canvas (left) + Chat (right) */
     .aperture-body-grid {
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1600px;
       margin: 0 auto;
-      padding: 28px 32px 32px;
+      padding: 18px 24px 22px;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(350px, 430px);
+      gap: 22px;
     }
     .aperture-left-pane {
       min-height: 0;
+      background: rgba(16, 18, 24, 0.76);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .canvas-toolbar {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      background: rgba(12, 14, 19, 0.52);
+    }
+    .canvas-toolbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .canvas-live-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #c8ccf7;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .canvas-scroll {
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding-right: 6px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-    .aperture-prose {
-      font-size: 15px;
+    .canvas-scroll.flash-update {
+      animation: canvasPulse 0.65s ease-out;
+    }
+    @keyframes canvasPulse {
+      0% { box-shadow: inset 0 0 0 1px rgba(102, 107, 224, 0.6); }
+      100% { box-shadow: inset 0 0 0 1px transparent; }
+    }
+    .canvas-action-bar {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(12, 14, 19, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Live Visual Canvas Components */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-tile {
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 12, 16, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--text-muted); }
+    .kpi-value { font-size: 22px; font-weight: 600; letter-spacing: -0.025em; color: var(--text-primary); }
+    .kpi-value.mint { color: #84d2af; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-secondary); }
+
+    .visual-stage-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 12, 16, 0.74);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .visual-stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .visual-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .canvas-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .flow-dash {
+      stroke-dasharray: 5 5;
+      animation: flowDash 1.4s linear infinite;
+    }
+    @keyframes flowDash { to { stroke-dashoffset: -20; } }
+
+    /* Editable Email Canvas */
+    .email-canvas {
+      border-radius: var(--radius-lg);
+      background: rgba(11, 12, 16, 0.76);
+      border: 1px solid var(--border-default);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .email-meta-row {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .email-meta-key { color: var(--text-muted); width: 58px; flex-shrink: 0; font-size: 12px; }
+    .email-canvas textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 18px 16px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 14.5px;
       line-height: 1.68;
+      resize: vertical;
+    }
+
+    /* Visual Invoice -> Linear Flow */
+    .invoice-flow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+    .invoice-card-box {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 12, 16, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .invoice-card-box.target {
+      border-color: var(--accent-border);
+      background: linear-gradient(155deg, rgba(102, 107, 224, 0.08), rgba(11, 12, 16, 0.82));
+    }
+    .canvas-note-banner {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .aperture-prose {
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--text-secondary);
     }
 
@@ -852,15 +1033,16 @@
     }
     .aperture-inject-row input::placeholder { color: var(--text-muted); }
 
-    @media (max-width: 900px) {
-      .aperture-head { padding: 14px 18px; }
+    @media (max-width: 960px) {
+      .aperture-head { padding: 12px 16px; }
       .aperture-body-grid {
         grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 20px;
+        padding: 14px 16px 20px;
+        gap: 16px;
         overflow-y: auto;
       }
-      .aperture-left-pane { overflow: visible; padding-right: 0; }
+      .kpi-grid, .invoice-flow-grid { grid-template-columns: 1fr; }
+      .aperture-left-pane { min-height: 340px; }
       .aperture-chat-pane { min-height: 360px; }
     }
 
@@ -2067,7 +2249,7 @@
           action: {
             title: 'Mark Q4 budget summary as reviewed?',
             desc: 'Everything is under forecast. Confirm to archive this item.',
-            confirmLabel: 'Mark done',
+            confirmLabel: 'Done',
             resolved: false
           },
           messages: [
@@ -3094,7 +3276,7 @@
             ['Next Step', 'Save comparison to Personal Notes']
           ],
           steps: ['Collected 3 vendor quotes from Gmail', 'Normalizing annual pricing tiers…'],
-          action: { title: 'Save to notes?', desc: 'Summary shows $3,400/yr savings with Northstar.', confirmLabel: 'Mark done', resolved: false },
+          action: { title: 'Save to notes?', desc: 'Summary shows $3,400/yr savings with Northstar.', confirmLabel: 'Done', resolved: false },
           messages: [{ role: 'replica', text: 'Comparing your Q1 vendor quotes now.' }]
         };
         state.tasks.unshift(demoTask);
@@ -3333,15 +3515,21 @@
     }
 
     // =========================================================================
-    // FOCUSED OPTICAL APERTURE / SPECIMEN CHAT LENS
+    // FULL-CANVAS TASK FOCUS VIEW (LIVE VISUAL CANVAS + CHAT WITH REPLICA)
     // =========================================================================
     function openTaskInside(taskId) {
       state.activeTaskId = taskId;
+      state.canvasTab = 'visual';
       renderAperture();
       document.body.classList.add('lens-open');
       const ov = document.getElementById('apertureOverlay');
       ov.classList.add('open');
       ov.setAttribute('aria-hidden', 'false');
+    }
+
+    function setCanvasTab(tab) {
+      state.canvasTab = tab;
+      renderAperture();
     }
 
     function closeAperture() {
@@ -3354,26 +3542,130 @@
       renderReadyQueue();
     }
 
-    function renderAperture() {
-      const task = state.tasks.find(t => t.id === state.activeTaskId);
-      if (!task) return;
-      const sheet = document.getElementById('apertureSheet');
-      const remaining = getReadyQueue().filter(t => t.id !== task.id);
-
+    function buildLiveVisualCanvas(task) {
       const isRunning = task.group === 'running';
       const isInit = task.group === 'initiative';
-      const isReady = task.group === 'ready';
-      const kickerClass = isRunning ? 'is-running' : (isInit ? 'is-proactive' : 'is-ready');
-      const kickerLabel = isRunning
-        ? `<span class="dot dot-pulse"></span>WORKING · ${Math.round(task.progress || 42)}% · ${esc(task.source)}`
-        : (isInit
-          ? `✦ REPLICA NOTICED · ${esc(task.source)}`
-          : `<span class="dot dot-active"></span>READY · ${esc(task.source)}`);
+      const liveNoteHtml = task.canvasNote
+        ? `<div class="canvas-note-banner"><span>✦ Updated from chat: <strong>${esc(task.canvasNote)}</strong></span><span class="quiet-note">Live</span></div>`
+        : '';
 
-      let artifactHtml = '';
-      if (isRunning) {
-        artifactHtml = `
+      if (state.canvasTab === 'details') {
+        if (isRunning) {
+          return `
+            ${liveNoteHtml}
+            <p class="aperture-prose">${esc(task.line)}</p>
+            <ul class="trace-list">
+              ${task.steps.map((s, idx) => `
+                <li class="${idx < task.steps.length - 1 ? 'done' : ''}">
+                  <span>${idx < task.steps.length - 1 ? '✓' : '◌'}</span>
+                  <span>${esc(s)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+        }
+        const rows = (task.table || [['Summary', task.line], ['Source', task.source]])
+          .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+        return `
+          ${liveNoteHtml}
           <p class="aperture-prose">${esc(task.line)}</p>
+          <table class="artifact-table">
+            <thead><tr><th>Detail</th><th>Value</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div class="progress-card open" id="apertureTraceCard">
+            <button class="progress-head" onclick="document.getElementById('apertureTraceCard').classList.toggle('open')">
+              <span>Steps Replica took (${task.steps.length})</span>
+              <span style="font-size:12px;color:var(--text-muted);">Toggle ▾</span>
+            </button>
+            <div class="progress-steps">${task.steps.map(s => `<div>· ${esc(s)}</div>`).join('')}</div>
+          </div>
+        `;
+      }
+
+      // VISUAL MODE: Bespoke visual per task type
+      if (task.id === 'task-1') {
+        const cats = [
+          { name: 'Cloud Infra', plan: 165, actual: 152, delta: '-8.0%' },
+          { name: 'Contractors', plan: 120, actual: 118, delta: '-1.7%' },
+          { name: 'Software', plan: 85, actual: 82, delta: '-3.5%' },
+          { name: 'Operations', plan: 68, actual: 67.6, delta: '-0.6%' }
+        ];
+        const barsSvg = cats.map((c, i) => {
+          const x = 44 + i * 146;
+          const planH = (c.plan / 180) * 148;
+          const actH = (c.actual / 180) * 148;
+          const baseY = 178;
+          return `
+            <g>
+              <rect x="${x}" y="${(baseY - planH).toFixed(1)}" width="34" height="${planH.toFixed(1)}" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.12)" />
+              <rect x="${x + 40}" y="${(baseY - actH).toFixed(1)}" width="34" height="${actH.toFixed(1)}" rx="6" fill="${i === 0 ? '#5fb38e' : '#666be0'}" fill-opacity="0.88" />
+              <text x="${x + 57}" y="${(baseY - actH - 8).toFixed(1)}" text-anchor="middle" fill="#c8ccf7" font-size="11" font-family="JetBrains Mono, monospace">${c.delta}</text>
+              <text x="${x + 37}" y="200" text-anchor="middle" fill="#9a9fa9" font-size="12" font-family="Inter, sans-serif">${c.name}</text>
+              <text x="${x + 37}" y="216" text-anchor="middle" fill="#646a76" font-size="10.5" font-family="JetBrains Mono, monospace">$${c.actual}k / $${c.plan}k</text>
+            </g>
+          `;
+        }).join('');
+        return `
+          ${liveNoteHtml}
+          <div class="kpi-grid">
+            <div class="kpi-tile"><span class="kpi-label">Remaining Q4 Budget</span><span class="kpi-value mint">$18,400</span><span class="kpi-sub">4.2% under forecast</span></div>
+            <div class="kpi-tile"><span class="kpi-label">Biggest Savings</span><span class="kpi-value">-8.0%</span><span class="kpi-sub">Cloud infrastructure</span></div>
+            <div class="kpi-tile"><span class="kpi-label">Emails Analyzed</span><span class="kpi-value">4</span><span class="kpi-sub">Outlook Finance threads</span></div>
+          </div>
+          <div class="visual-stage-box">
+            <div class="visual-stage-head">
+              <span>Q4 Spend vs. Forecast by Category</span>
+              <span class="visual-legend">
+                <span><i class="legend-swatch" style="background:rgba(255,255,255,0.14);"></i>Forecast</span>
+                <span><i class="legend-swatch" style="background:#666be0;"></i>Actual</span>
+                <span><i class="legend-swatch" style="background:#5fb38e;"></i>Under &gt;5%</span>
+              </span>
+            </div>
+            <svg class="canvas-svg" viewBox="0 0 640 232">
+              <line x1="24" y1="178" x2="616" y2="178" stroke="rgba(255,255,255,0.1)" />
+              <line x1="24" y1="104" x2="616" y2="104" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+              <line x1="24" y1="30" x2="616" y2="30" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
+              ${barsSvg}
+            </svg>
+          </div>
+        `;
+      }
+
+      if (task.id === 'task-4' || isRunning) {
+        const pct = Math.round(task.progress || 54);
+        return `
+          ${liveNoteHtml}
+          <div class="visual-stage-box">
+            <div class="visual-stage-head">
+              <span>Live Execution Flow</span>
+              <span class="mono" style="font-size:11.5px;color:#b4b9f6;">${pct}% complete</span>
+            </div>
+            <svg class="canvas-svg" viewBox="0 0 680 190">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(168,174,242,0.65)" />
+                </marker>
+              </defs>
+              <line x1="158" y1="92" x2="212" y2="92" stroke="#5fb38e" stroke-width="1.8" marker-end="url(#arr)" />
+              <line x1="392" y1="92" x2="446" y2="92" stroke="#7c82ef" stroke-width="2" class="flow-dash" marker-end="url(#arr)" />
+
+              <rect x="18" y="48" width="140" height="88" rx="12" fill="#121419" stroke="rgba(95,179,142,0.45)" />
+              <text x="88" y="80" text-anchor="middle" fill="#84d2af" font-size="10" font-family="JetBrains Mono, monospace">✓ DONE</text>
+              <text x="88" y="102" text-anchor="middle" fill="#f2f3f6" font-size="13" font-weight="600" font-family="Inter, sans-serif">Workspace</text>
+              <text x="88" y="120" text-anchor="middle" fill="#9a9fa9" font-size="11" font-family="Inter, sans-serif">Isolated branch</text>
+
+              <rect x="216" y="42" width="176" height="100" rx="14" fill="#161923" stroke="rgba(95,179,142,0.55)" />
+              <text x="304" y="74" text-anchor="middle" fill="#84d2af" font-size="10" font-family="JetBrains Mono, monospace">✓ UPDATED</text>
+              <text x="304" y="98" text-anchor="middle" fill="#f2f3f6" font-size="13.5" font-weight="600" font-family="Inter, sans-serif">${esc(task.title.slice(0, 20))}</text>
+              <text x="304" y="118" text-anchor="middle" fill="#9a9fa9" font-size="11" font-family="Inter, sans-serif">${esc(task.source)}</text>
+
+              <rect x="450" y="42" width="210" height="100" rx="14" fill="rgba(102,107,224,0.12)" stroke="#666be0" stroke-width="1.5" />
+              <text x="555" y="74" text-anchor="middle" fill="#b4b9f6" font-size="10" font-family="JetBrains Mono, monospace">● RUNNING · ${pct}%</text>
+              <text x="555" y="98" text-anchor="middle" fill="#f2f3f6" font-size="13.5" font-weight="600" font-family="Inter, sans-serif">Verification</text>
+              <text x="555" y="118" text-anchor="middle" fill="#c8ccf7" font-size="11" font-family="Inter, sans-serif">${esc(task.line.slice(0, 28))}</text>
+            </svg>
+          </div>
           <ul class="trace-list">
             ${task.steps.map((s, idx) => `
               <li class="${idx < task.steps.length - 1 ? 'done' : ''}">
@@ -3383,29 +3675,81 @@
             `).join('')}
           </ul>
         `;
-      } else if (isInit) {
-        artifactHtml = `
+      }
+
+      if (isInit || task.draft) {
+        const draftVal = task.draft || task.action?.desc || '';
+        const words = draftVal.trim() ? draftVal.trim().split(/\s+/).length : 0;
+        return `
+          ${liveNoteHtml}
           <p class="aperture-prose">${esc(task.line)}</p>
-          <textarea class="artifact-draft" id="apertureDraftInput">${esc(task.draft || task.action?.desc || '')}</textarea>
-        `;
-      } else {
-        const rows = (task.table || [['Summary', task.line], ['Source', task.source]])
-          .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-        artifactHtml = `
-          <p class="aperture-prose">${esc(task.line)}</p>
-          <table class="artifact-table">
-            <thead><tr><th>Detail</th><th>Value</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-          <div class="progress-card" id="apertureTraceCard">
-            <button class="progress-head" onclick="document.getElementById('apertureTraceCard').classList.toggle('open')">
-              <span>Steps Replica took (${task.steps.length})</span>
-              <span style="font-size:12px;color:var(--text-muted);">Expand ▸</span>
-            </button>
-            <div class="progress-steps">${task.steps.map(s => `<div>· ${esc(s)}</div>`).join('')}</div>
+          <div class="email-canvas">
+            <div class="email-meta-row"><span class="email-meta-key">To</span><span>jordan@partner.example</span></div>
+            <div class="email-meta-row"><span class="email-meta-key">Subject</span><span>Re: Q1 roadmap</span></div>
+            <div class="email-meta-row" style="justify-content:space-between;">
+              <span style="display:inline-flex;gap:10px;align-items:center;"><span class="email-meta-key">Status</span><span style="color:#b4b9f6;font-size:12px;">Editable draft · ${esc(task.source)}</span></span>
+              <span class="quiet-note mono">${words} words</span>
+            </div>
+            <textarea id="apertureDraftInput" oninput="syncTaskDraft(this.value)">${esc(draftVal)}</textarea>
           </div>
         `;
       }
+
+      if (task.id === 'task-3') {
+        return `
+          ${liveNoteHtml}
+          <div class="invoice-flow-grid">
+            <div class="invoice-card-box">
+              <span class="mono" style="font-size:10.5px;color:var(--text-muted);letter-spacing:0.08em;">DETECTED IN GMAIL</span>
+              <div style="font-size:24px;font-weight:600;letter-spacing:-0.02em;">$420.00</div>
+              <div style="font-size:13.5px;font-weight:500;">Acme Corp · Invoice #4092</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">From billing@acme.example · Due tomorrow (Dec 16)</div>
+            </div>
+            <div style="text-align:center;color:#b4b9f6;font-size:20px;">→</div>
+            <div class="invoice-card-box target">
+              <span class="mono" style="font-size:10.5px;color:#b4b9f6;letter-spacing:0.08em;">PROPOSED LINEAR TASK</span>
+              <div style="font-size:15px;font-weight:600;">Pay Acme Invoice #4092 ($420)</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">Board: Finance · Due: Dec 16 · Priority: High</div>
+              <span class="quiet-note">Waiting for your OK before creating</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Default visual summary canvas
+      const rows = (task.table || [['Summary', task.line], ['Source', task.source]])
+        .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+      return `
+        ${liveNoteHtml}
+        <p class="aperture-prose">${esc(task.line)}</p>
+        <table class="artifact-table">
+          <thead><tr><th>Detail</th><th>Value</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function syncTaskDraft(val) {
+      const task = state.tasks.find(t => t.id === state.activeTaskId);
+      if (task) task.draft = val;
+    }
+
+    function renderAperture(flashCanvas) {
+      const task = state.tasks.find(t => t.id === state.activeTaskId);
+      if (!task) return;
+      const sheet = document.getElementById('apertureSheet');
+      const remaining = getReadyQueue().filter(t => t.id !== task.id);
+
+      const isRunning = task.group === 'running';
+      const isInit = task.group === 'initiative';
+      const kickerClass = isRunning ? 'is-running' : (isInit ? 'is-proactive' : 'is-ready');
+      const kickerLabel = isRunning
+        ? `<span class="dot dot-pulse"></span>WORKING · ${Math.round(task.progress || 42)}% · ${esc(task.source)}`
+        : (isInit
+          ? `✦ REPLICA NOTICED · ${esc(task.source)}`
+          : `<span class="dot dot-active"></span>READY · ${esc(task.source)}`);
+
+      const canvasHtml = buildLiveVisualCanvas(task);
 
       const msgsHtml = task.messages.map(m => {
         if (m.role === 'user') {
@@ -3427,7 +3771,7 @@
         ? 'Ask about progress or add instructions…'
         : 'Ask a question or talk through changes…';
 
-      const primaryLabel = task.action?.confirmLabel || (isInit ? 'Send draft' : 'Mark done');
+      const primaryLabel = task.action?.confirmLabel || (isInit ? 'Send draft' : 'Done');
 
       sheet.innerHTML = `
         <div class="aperture-head-bar">
@@ -3454,21 +3798,33 @@
 
         <div class="aperture-body-grid">
           <div class="aperture-left-pane">
-            ${artifactHtml}
-
-            <div class="aperture-action-card">
-              <div class="aperture-actions">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  ${isRunning ? `
-                    <button class="btn btn-primary btn-sm" onclick="crystallizeFromAperture('${task.id}')">⚡ Finish now</button>
-                    <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Stop task</button>
-                  ` : `
-                    <button class="btn btn-primary btn-sm" onclick="approveFromAperture('${task.id}')">✓ ${esc(primaryLabel)}</button>
-                    <button class="btn btn-secondary btn-sm" onclick="sendTaskBackToWork('${task.id}')">Send back to work</button>
-                    <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Dismiss</button>
-                  `}
-                </div>
+            <div class="canvas-toolbar">
+              <div class="canvas-toolbar-left">
+                <span class="aperture-chat-label">Live Canvas</span>
+                ${task.canvasNote ? `<span class="canvas-live-badge">Updated from chat</span>` : ''}
               </div>
+              <div class="stage-tabs">
+                <button class="stage-tab ${state.canvasTab === 'visual' ? 'active' : ''}" onclick="setCanvasTab('visual')">Visual</button>
+                <button class="stage-tab ${state.canvasTab === 'details' ? 'active' : ''}" onclick="setCanvasTab('details')">Details</button>
+              </div>
+            </div>
+
+            <div class="canvas-scroll ${flashCanvas ? 'flash-update' : ''}">
+              ${canvasHtml}
+            </div>
+
+            <div class="canvas-action-bar">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                ${isRunning ? `
+                  <button class="btn btn-primary btn-sm" onclick="crystallizeFromAperture('${task.id}')">⚡ Finish now</button>
+                  <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Cancel</button>
+                ` : `
+                  <button class="btn btn-primary btn-sm" onclick="approveFromAperture('${task.id}')">✓ ${esc(primaryLabel)}</button>
+                  <button class="btn btn-secondary btn-sm" onclick="sendTaskBackToWork('${task.id}')">Send back to work</button>
+                  <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Ignore</button>
+                `}
+              </div>
+              <span class="quiet-note">${isRunning ? 'Live view updates automatically' : 'Changes update canvas live'}</span>
             </div>
           </div>
 
@@ -3637,15 +3993,23 @@
           });
         } else {
           task._pendingNote = text;
+          task.canvasNote = text;
+          if (task.draft) {
+            if (low.includes('shorter') || low.includes('brief')) {
+              task.draft = 'Hi Jordan — wrapping up the Q1 roadmap now and will share it by Friday afternoon.';
+            } else {
+              task.draft = `${task.draft}\n\nNote: ${text}`;
+            }
+          }
           task.messages.push({
             role: 'replica',
-            text: `Makes sense — I can update "${task.title}" with "${text}". Want me to send it back to work now, or keep talking it through?`,
+            text: `Updated the canvas with "${text}". Want me to send it back to work for a full re-run, or keep refining here?`,
             suggestRerun: true
           });
         }
         setAvatarState('idle');
         if (state.activeTaskId === task.id && document.getElementById('apertureOverlay').classList.contains('open')) {
-          renderAperture();
+          renderAperture(!looksLikeQuestion || looksLikeChange);
         }
         renderReadyQueue();
       }, 480);
