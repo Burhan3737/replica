@@ -45,6 +45,14 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 - **UI Philosophy:**
   - Simple, abstract, calm, monochrome-first design.
   - Hide internal/technical plumbing: no loud red/yellow alerts, no raw SDK jargon in main chrome, and no internal app folders exposed in Guardrails.
+- **Continuous Human-Like Stream (No Disposable Chat Threads):**
+  - One continuous conversation with Replica (searchable history under the hood), with background tasks/projects dispatched silently and brought back to the user when finished so only the current focus is in view.
+- **Workflows Integrated into Core UI:**
+  - Workflows/routines (scheduled, event-triggered, manual) with plain-English autonomy levels (`Notify only`, `Ask before acting`, `Run automatically`) are part of the core product design from Day 1.
+- **Primary Engine as Orchestrator:**
+  - One Primary Engine talks to the user and can delegate specialized tasks (e.g., heavy coding or background routines) to other connected harnesses (Claude / OpenCode / Codex).
+- **Local Voice (STT + TTS):**
+  - On-device speech-to-text dictation (user talking to Replica) and local text-to-speech talk-back (Replica speaking back) included as a core UX capability.
 
 ---
 
@@ -58,14 +66,14 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 
 ## 5. Current Phase & Active State
 
-- **Phase:** Planning & Design (no v2 implementation started yet).
+- **Phase (STRICT LOCK):** **UI & Workflows Design Finalization ONLY** — **DO NOT** move to implementation plans or building until the user explicitly approves the finalized UI & workflows.
 - **Completed / Active Planning Artifacts:**
   - `docs/PLAN.md` — v2 PC web app & connectors plan.
   - `docs/CONNECTOR_RESEARCH.md` — OAuth, MCP gateway, and connector architecture research.
   - `docs/SOFTWARE_FACTORY.md` — Agent-first software factory & mechanical guardrails.
   - `docs/SYSTEM_DESIGN.md` — System design & 4-tier evolvable data architecture.
   - `docs/system-workflows.html` — Interactive architecture & workflow visualizer.
-  - `docs/ui-design.html` — UI design prototype (currently being simplified per user feedback).
+  - `docs/ui-design.html` — UI & Workflows design prototype (active focus).
   - `docs/ORCHESTRATOR_MEMORY.md` — This running orchestrator memory file.
 
 ---
@@ -77,3 +85,16 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 - Optional passive context listeners (chats, events, activity signals).
 - Mobile access & 24/7 self-hosted family cloud deployment.
 - Package this Orchestrator + Software Factory workflow as a reusable **Skill file** for future projects.
+
+---
+
+## 7. Open Questions & Decisions Tracker
+
+- [ ] Finalize UI & Workflows prototype (`docs/ui-design.html`)
+- [ ] Local Voice stack selection (e.g., on-device Whisper.cpp / Sherpa-ONNX for STT + Kokoro / Piper for TTS vs Web Speech fallback)
+- [ ] First-ship deployment topology confirmation (Local PC first with `workspace_id` ready for 24/7 Family Server)
+- [ ] Personal OAuth app onboarding UX for Gmail & Outlook (local credentials helper vs future hosted verified OAuth)
+- [ ] Multi-engine delegation UX (automatic delegation by Primary Engine vs explicit user routing rules per task type)
+- [ ] Autonomy defaults for write actions & workflows (`Read-only / Notify` → `Ask first` → `Autonomous`)
+- [ ] Passive context signals scope & privacy boundaries (future: chats, events, optional activity signals)
+- [ ] Packaging this Orchestrator + Software Factory workflow into a reusable Skill file for future projects
