@@ -65,6 +65,9 @@ Because Replica connects to your personal apps and files, safety is built into t
 Replica is transitioning from its initial v1 prototype (terminal + phone channels) to **v2: an always-on PC web app with pluggable app connectors**.
 
 - **Interactive UI prototype:** open [`docs/ui-design.html`](docs/ui-design.html) directly in your browser to click through onboarding, chat, the Connectors Hub, Memory & Guardrails, and Settings.
+- **Interactive System & Workflow Explorer:** open [`docs/system-workflows.html`](docs/system-workflows.html) in your browser to step through the architecture map, chat + `PathGuard` + MCP flows, OAuth PKCE & refresh mutex, 4-tier data & migrations, Software Factory loop, and ADRs.
+- **System Design & Evolvable Data Model:** [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md)
+- **Agent-First Software Factory & Context System:** [`docs/SOFTWARE_FACTORY.md`](docs/SOFTWARE_FACTORY.md)
 - **Architecture & execution plan:** [`docs/PLAN.md`](docs/PLAN.md)
 - **Connector & OAuth research:** [`docs/CONNECTOR_RESEARCH.md`](docs/CONNECTOR_RESEARCH.md)
 
