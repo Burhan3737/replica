@@ -10,11 +10,11 @@
   <style>
     :root {
       /* Calm warm obsidian monochrome with luminous silver-indigo depth */
-      --bg-base: #0a0b0e;
+      --bg-base: #0b0c0f;
       --bg-surface: #121419;
-      --bg-elevated: #191c23;
-      --bg-hover: #21252f;
-      --bg-active: #272c38;
+      --bg-elevated: #181b22;
+      --bg-hover: #20242e;
+      --bg-active: #262b36;
 
       --border-subtle: rgba(255, 255, 255, 0.068);
       --border-default: rgba(255, 255, 255, 0.12);
@@ -25,10 +25,10 @@
       --text-muted: #646a76;
 
       /* Single refined accent */
-      --accent: #6c72e8;
-      --accent-hover: #7c82ef;
-      --accent-soft: rgba(108, 114, 232, 0.14);
-      --accent-border: rgba(108, 114, 232, 0.4);
+      --accent: #666be0;
+      --accent-hover: #767be8;
+      --accent-soft: rgba(102, 107, 224, 0.14);
+      --accent-border: rgba(102, 107, 224, 0.42);
 
       --dot-active: #5fb38e;
 
@@ -220,125 +220,277 @@
     #view-home { overflow: hidden; }
 
     /* =====================================================================
-       HOME: ZERO-OVERLAP READY QUEUE (ABOVE) + LIVING ORB (CENTER) + TALK BAR (BOTTOM)
+       HOME: MONUMENTAL LIVING ORB + ADAPTIVE FLOATING GLASS READY SHELF
+       - Pure serene centered Orb when 0 items are ready
+       - Floating right-edge glass shelf materializes only for Ready / Proactive items
+       - Never a permanent sidebar; never anything underneath the Talk bar
        ===================================================================== */
-    .home-layout {
+    .home-stage {
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 680px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 8px 24px 28px;
+      padding: 4px 28px 28px;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 0;
+      position: relative;
+      transition: gap 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .home-stage.has-shelf {
+      gap: 28px;
+    }
+
+    /* Primary Presence Column: Living Orb + Main Conversation + Talk Bar */
+    .presence-column {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
+      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* 1. Upper Ready Queue Slot (1 item at a time, cleanly above the Orb) */
-    .queue-zone {
-      width: 100%;
-      max-width: 520px;
-      min-height: 112px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 4px;
-      flex-shrink: 0;
-    }
-    .queue-stack {
-      position: relative;
-      width: 100%;
-    }
-    .queue-stack.has-more::before {
-      content: '';
+    /* Floating Ready Pill (visible when shelf is tucked away, or on narrow screens) */
+    .ready-tuck-pill {
       position: absolute;
-      inset: 8px 12px -7px 12px;
-      border-radius: var(--radius-lg);
-      background: rgba(18, 20, 25, 0.55);
-      border: 1px solid var(--border-subtle);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .queue-card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      background: rgba(19, 21, 27, 0.9);
+      top: 4px;
+      right: 28px;
+      z-index: 25;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      background: rgba(18, 20, 25, 0.84);
       border: 1px solid var(--border-default);
-      backdrop-filter: blur(16px);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      backdrop-filter: blur(18px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      transition: background 0.16s, border-color 0.16s, transform 0.16s;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .ready-tuck-pill.visible { display: inline-flex; }
+    .ready-tuck-pill:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .ready-tuck-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: #c9ccf7;
+    }
+
+    /* Adaptive Floating Right-Edge Glass Shelf (0px & invisible when empty) */
+    .ready-shelf-host {
+      width: 0;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      box-shadow: var(--shadow-md);
-      animation: queueIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      justify-content: center;
+      transform: translateX(18px);
+      transition:
+        width 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.26s ease,
+        transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .queue-top {
+    .home-stage.has-shelf .ready-shelf-host {
+      width: 344px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      overflow: visible;
+    }
+
+    .ready-shelf {
+      width: 344px;
+      max-height: calc(100vh - 122px);
+      background: rgba(18, 20, 25, 0.76);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(22px);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ready-shelf-head {
+      padding: 13px 14px 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 11.5px;
-      color: var(--text-muted);
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
-    .queue-tag {
+    .ready-shelf-title-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: var(--text-secondary);
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.005em;
     }
-    .queue-pager {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .ready-shelf-count {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 7px;
+      border-radius: 99px;
     }
-    .pager-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+    .shelf-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-base);
-      transition: all 0.13s;
+      color: var(--text-muted);
+      transition: background 0.14s, color 0.14s;
     }
-    .pager-btn:hover { color: var(--text-primary); border-color: var(--border-default); background: var(--bg-elevated); }
+    .shelf-icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
-    .queue-main {
+    .ready-list {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overscroll-behavior: contain;
+    }
+
+    .ready-item {
+      width: 100%;
+      text-align: left;
+      background: rgba(24, 27, 34, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      transition:
+        background 0.16s ease,
+        border-color 0.16s ease,
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.2s ease,
+        max-height 0.22s ease,
+        padding 0.22s ease,
+        margin 0.22s ease;
+    }
+    .ready-item:hover {
+      background: rgba(32, 36, 46, 0.9);
+      border-color: var(--border-default);
+      transform: translateY(-1px);
+    }
+    .ready-item:active {
+      transform: scale(0.99);
+    }
+    .ready-item.fresh {
+      border-color: var(--accent-border);
+      animation: shelfCardIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ready-item.leaving {
+      opacity: 0;
+      transform: translateX(18px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .ready-item-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      min-height: 20px;
     }
-    .queue-title {
-      font-size: 14.5px;
+    .ready-item-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ready-item-tag.initiative { color: #b5b9f2; }
+    .ready-item-tag.ready { color: var(--text-secondary); }
+
+    .ready-later-btn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 6px;
+      opacity: 0.45;
+      transition: opacity 0.14s, background 0.14s, color 0.14s;
+      flex-shrink: 0;
+    }
+    .ready-item:hover .ready-later-btn,
+    .ready-later-btn:focus-visible {
+      opacity: 1;
+    }
+    .ready-later-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .ready-item-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ready-item-title {
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
+      line-height: 1.35;
     }
-    .queue-desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      line-height: 1.45;
-    }
-    .queue-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .ready-item-arrow {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.35;
+      transition: opacity 0.16s, transform 0.16s, color 0.16s;
       flex-shrink: 0;
     }
+    .ready-item:hover .ready-item-arrow {
+      opacity: 1;
+      color: var(--text-primary);
+      transform: translateX(2px);
+    }
+    .ready-item-desc {
+      font-size: 12.25px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
 
-    /* 2. Center Living Replica Orb (Clean, spacious, zero overlapping nodes) */
+    /* Center Living Replica Orb (True center of gravity, generous vertical air) */
     .orb-center {
       flex: 1;
       min-height: 0;
@@ -346,12 +498,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       position: relative;
+      padding: 12px 0;
     }
     .avatar-orb-btn {
-      width: 196px;
-      height: 196px;
+      width: 214px;
+      height: 214px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -360,19 +513,20 @@
     }
     .avatar-orb-btn:hover { transform: scale(1.035); }
     .avatar-orb-btn:active { transform: scale(0.97); }
-    .avatar-canvas { width: 196px; height: 196px; display: block; }
+    .avatar-canvas { width: 214px; height: 214px; display: block; }
     .orb-whisper {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-secondary);
       letter-spacing: -0.005em;
       text-align: center;
-      min-height: 20px;
+      min-height: 21px;
+      transition: opacity 0.18s ease;
     }
 
-    /* 3. Bottom Conversation Area + Talk Bar (Nothing underneath the Talk Bar!) */
+    /* Bottom Conversation Area + Talk Bar (Nothing underneath the Talk Bar!) */
     .bottom-dock {
       width: 100%;
-      max-width: 600px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -851,15 +1005,33 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes queueIn { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes shelfCardIn { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
+    @media (max-width: 960px) {
+      .home-stage { padding: 4px 18px 22px; }
+      .home-stage.has-shelf { gap: 0; }
+      .home-stage.has-shelf .ready-shelf-host {
+        position: fixed;
+        top: 66px;
+        right: 18px;
+        bottom: auto;
+        width: min(344px, calc(100vw - 36px));
+        z-index: 50;
+      }
+      .ready-shelf {
+        width: 100%;
+        max-height: calc(100vh - 170px);
+        background: rgba(18, 20, 25, 0.94);
+      }
+      .ready-tuck-pill { right: 18px; }
+    }
+
     @media (max-width: 760px) {
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
-      .avatar-orb-btn, .avatar-canvas { width: 164px; height: 164px; }
-      .queue-main { flex-direction: column; align-items: flex-start; }
+      .avatar-orb-btn, .avatar-canvas { width: 172px; height: 172px; }
     }
   </style>
 </head>
@@ -881,7 +1053,7 @@
       </div>
 
       <div class="topbar-right">
-        <button class="pill-btn" onclick="triggerDemoInitiative()" title="Add a proactive item from Replica into the Ready Queue above the Orb">
+        <button class="pill-btn" onclick="triggerDemoInitiative()" title="Add a proactive item from Replica into the Ready Shelf">
           <span>✦ Demo: Replica initiates</span>
         </button>
         <button class="pill-btn" onclick="cycleMode()" title="Preview deployment mode">
@@ -951,50 +1123,59 @@
     <!-- Views Host -->
     <main class="views-host">
       <!-- ===============================================================
-           VIEW 1: HOME (READY QUEUE ABOVE + LIVING ORB CENTER + TALK BAR BOTTOM)
+           VIEW 1: HOME (LIVING ORB CENTER + ADAPTIVE FLOATING READY SHELF)
            =============================================================== -->
       <section class="view active" id="view-home">
-        <div class="home-layout">
-          <!-- 1. Calm Ready Queue (1 item at a time, cleanly above the Orb; empty = pure space) -->
-          <div class="queue-zone" id="readyQueueZone"></div>
+        <div class="home-stage" id="homeStage">
+          <!-- Serene tucked pill (appears only when items exist & user tucked the shelf) -->
+          <button class="ready-tuck-pill" id="readyTuckPill" onclick="toggleShelfCollapsed(false)" title="Show items ready for your review">
+            <span class="dot dot-active"></span>
+            <span>Ready for you</span>
+            <span class="ready-tuck-count" id="readyTuckCount">0</span>
+          </button>
 
-          <!-- 2. Center Living Replica Orb -->
-          <div class="orb-center">
-            <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
-              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="392" height="392"></canvas>
-            </button>
-            <div class="orb-whisper" id="orbWhisper">Hey Alex</div>
-          </div>
+          <!-- Primary Presence Column: Monumental Living Orb + Main Conversation + Talk Bar -->
+          <div class="presence-column">
+            <div class="orb-center">
+              <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
+                <canvas class="avatar-canvas" id="mainAvatarCanvas" width="428" height="428"></canvas>
+              </button>
+              <div class="orb-whisper" id="orbWhisper">Hey Alex</div>
+            </div>
 
-          <!-- 3. Main Conversation Reply + Clean Bottom Talk Bar (NOTHING underneath!) -->
-          <div class="bottom-dock">
-            <div class="main-reply-box" id="mainReplyBox">
-              <div class="main-reply-head">
-                <span style="display:inline-flex;align-items:center;gap:8px;">
-                  <span class="voice-bars" id="replyVoiceBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
-                  <span id="replyHeaderLabel">Replica</span>
-                </span>
-                <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:5px;" onclick="dismissMainReply()">✕</button>
+            <!-- Main Conversation Reply + Clean Bottom Talk Bar (NOTHING underneath!) -->
+            <div class="bottom-dock">
+              <div class="main-reply-box" id="mainReplyBox">
+                <div class="main-reply-head">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span class="voice-bars" id="replyVoiceBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
+                    <span id="replyHeaderLabel">Replica</span>
+                  </span>
+                  <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:5px;" onclick="dismissMainReply()">✕</button>
+                </div>
+                <div class="main-reply-body" id="mainReplyBody"></div>
               </div>
-              <div class="main-reply-body" id="mainReplyBody"></div>
-            </div>
 
-            <div class="command-pill">
-              <input
-                type="text"
-                id="homeCommandInput"
-                class="command-input"
-                placeholder="Talk to Replica, or ask what's going on…"
-                onkeydown="if(event.key==='Enter') submitHomeCommand()"
-              />
-              <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-              </button>
-              <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-              </button>
+              <div class="command-pill">
+                <input
+                  type="text"
+                  id="homeCommandInput"
+                  class="command-input"
+                  placeholder="Talk to Replica, or ask what's going on…"
+                  onkeydown="if(event.key==='Enter') submitHomeCommand()"
+                />
+                <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+                <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+              </div>
             </div>
           </div>
+
+          <!-- Adaptive Floating Glass Ready Shelf (completely disappears when 0 items) -->
+          <aside class="ready-shelf-host" id="readyShelfHost" aria-label="Ready for review"></aside>
         </div>
       </section>
 
@@ -1013,9 +1194,12 @@
               </div>
             </div>
 
-            <div class="mini-avatar-wrap">
-              <canvas class="mini-avatar-canvas" id="miniAvatarCanvas" width="56" height="56"></canvas>
-              <span id="miniAvatarCaption" style="font-size:12px;color:var(--text-secondary);">Replica</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+              <button class="btn btn-secondary btn-sm" id="insideNextReadyBtn" style="display:none;" onclick="openNextReady()">Next ready →</button>
+              <div class="mini-avatar-wrap">
+                <canvas class="mini-avatar-canvas" id="miniAvatarCanvas" width="56" height="56"></canvas>
+                <span id="miniAvatarCaption" style="font-size:12px;color:var(--text-secondary);">Replica</span>
+              </div>
             </div>
           </div>
 
@@ -1454,7 +1638,8 @@
       silentTray: true,
       avatarState: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking'
       avatarPulseBoost: 0,
-      queueIndex: 0,
+      shelfCollapsed: false,
+      freshItemId: null,
       demoInitCursor: 0,
       tasksPageFilter: 'All',
       activeTaskId: null,
@@ -1748,7 +1933,7 @@
     }
 
     // =========================================================================
-    // READY QUEUE ABOVE THE ORB (1 ITEM AT A TIME, ZERO OVERLAP)
+    // ADAPTIVE FLOATING GLASS READY SHELF (APPEARS ONLY WHEN ITEMS ARE READY)
     // =========================================================================
     function getReadyQueue() {
       return state.tasks.filter(t => t.inQueue && (t.group === 'ready' || t.group === 'initiative'));
@@ -1757,62 +1942,119 @@
     function renderReadyQueue() {
       const queue = getReadyQueue();
       document.getElementById('navTasksCount').textContent = String(state.tasks.filter(t => t.group !== 'done').length);
-      const zone = document.getElementById('readyQueueZone');
+
+      const stage = document.getElementById('homeStage');
+      const host = document.getElementById('readyShelfHost');
+      const pill = document.getElementById('readyTuckPill');
+      const countEl = document.getElementById('readyTuckCount');
 
       if (!queue.length) {
-        zone.innerHTML = '';
+        state.shelfCollapsed = false;
+        stage.classList.remove('has-shelf');
+        pill.classList.remove('visible');
+        host.innerHTML = '';
         return;
       }
 
-      if (state.queueIndex >= queue.length) state.queueIndex = 0;
-      if (state.queueIndex < 0) state.queueIndex = queue.length - 1;
+      countEl.textContent = String(queue.length);
 
-      const item = queue[state.queueIndex];
-      const hasMore = queue.length > 1;
-      const isInit = item.group === 'initiative';
+      if (state.shelfCollapsed) {
+        stage.classList.remove('has-shelf');
+        pill.classList.add('visible');
+        return;
+      }
 
-      zone.innerHTML = `
-        <div class="queue-stack ${hasMore ? 'has-more' : ''}">
-          <div class="queue-card">
-            <div class="queue-top">
-              <span class="queue-tag">
-                ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready for review</span>'}
-                <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
-              </span>
-              ${hasMore ? `
-                <div class="queue-pager">
-                  <span>${state.queueIndex + 1} of ${queue.length}</span>
-                  <button class="pager-btn" title="Previous" onclick="stepQueue(-1)">‹</button>
-                  <button class="pager-btn" title="Next" onclick="stepQueue(1)">›</button>
+      pill.classList.remove('visible');
+      stage.classList.add('has-shelf');
+
+      host.innerHTML = `
+        <div class="ready-shelf">
+          <div class="ready-shelf-head">
+            <span class="ready-shelf-title-wrap">
+              <span class="dot dot-active"></span>
+              <span>For your eyes</span>
+              <span class="ready-shelf-count">${queue.length}</span>
+            </span>
+            <button class="shelf-icon-btn" title="Tuck away for now" onclick="toggleShelfCollapsed(true)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="ready-list">
+            ${queue.map(item => {
+              const isInit = item.group === 'initiative';
+              const isFresh = state.freshItemId === item.id;
+              return `
+                <div
+                  class="ready-item ${isFresh ? 'fresh' : ''}"
+                  data-ready-id="${item.id}"
+                  role="button"
+                  tabindex="0"
+                  onclick="openTaskInside('${item.id}')"
+                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+                  onmouseenter="previewReadyHover('${item.id}')"
+                  onmouseleave="clearReadyHover()"
+                >
+                  <div class="ready-item-meta">
+                    <span class="ready-item-tag ${isInit ? 'initiative' : 'ready'}">
+                      ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready</span>'}
+                      <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
+                    </span>
+                    <button class="ready-later-btn" title="Defer for later" onclick="event.stopPropagation(); deferQueueItem('${item.id}', this)">Later</button>
+                  </div>
+                  <div class="ready-item-row">
+                    <div class="ready-item-title">${esc(item.title)}</div>
+                    <span class="ready-item-arrow">→</span>
+                  </div>
+                  <div class="ready-item-desc">${esc(item.line)}</div>
                 </div>
-              ` : `<span>1 of 1</span>`}
-            </div>
-            <div class="queue-main">
-              <div style="min-width:0;">
-                <div class="queue-title">${esc(item.title)}</div>
-                <div class="queue-desc">${esc(item.line)}</div>
-              </div>
-              <div class="queue-actions">
-                <button class="btn btn-ghost btn-sm" onclick="deferQueueItem('${item.id}')">Later</button>
-                <button class="btn btn-primary btn-sm" onclick="openTaskInside('${item.id}')">Open →</button>
-              </div>
-            </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
+
+      if (state.freshItemId) {
+        const freshId = state.freshItemId;
+        setTimeout(() => {
+          if (state.freshItemId === freshId) state.freshItemId = null;
+        }, 900);
+      }
     }
 
-    function stepQueue(delta) {
-      const queue = getReadyQueue();
-      if (queue.length <= 1) return;
-      state.queueIndex = (state.queueIndex + delta + queue.length) % queue.length;
+    function toggleShelfCollapsed(collapsed) {
+      state.shelfCollapsed = collapsed;
       renderReadyQueue();
     }
 
-    function deferQueueItem(id) {
+    function previewReadyHover(id) {
+      if (state.avatarState !== 'idle') return;
       const item = state.tasks.find(t => t.id === id);
-      if (item) item.inQueue = false;
-      renderReadyQueue();
+      if (!item) return;
+      state.avatarPulseBoost = Math.max(state.avatarPulseBoost, 0.28);
+      const wEl = document.getElementById('orbWhisper');
+      if (wEl) wEl.textContent = item.group === 'initiative' ? `I noticed this in ${item.source}` : `Ready whenever you are`;
+    }
+
+    function clearReadyHover() {
+      if (state.avatarState !== 'idle') return;
+      const wEl = document.getElementById('orbWhisper');
+      if (wEl) wEl.textContent = 'Hey Alex';
+    }
+
+    function deferQueueItem(id, btnEl) {
+      const card = btnEl ? btnEl.closest('.ready-item') : document.querySelector(`[data-ready-id="${id}"]`);
+      const finish = () => {
+        const item = state.tasks.find(t => t.id === id);
+        if (item) item.inQueue = false;
+        clearReadyHover();
+        renderReadyQueue();
+      };
+      if (card) {
+        card.classList.add('leaving');
+        setTimeout(finish, 190);
+      } else {
+        finish();
+      }
     }
 
     function triggerDemoInitiative() {
@@ -1834,7 +2076,8 @@
       };
 
       state.tasks.unshift(newItem);
-      state.queueIndex = 0;
+      state.freshItemId = newItem.id;
+      state.shelfCollapsed = false;
       state.avatarPulseBoost = 1;
       renderReadyQueue();
       if (state.voiceReply) {
@@ -1889,7 +2132,7 @@
             <p>Here's what's going on right now:</p>
             <ul>
               ${running.map(t => `<li><strong>${esc(t.title)}</strong> — ${esc(t.line)} <span style="color:var(--text-muted);">(${esc(t.source)})</span></li>`).join('')}
-              ${ready.length ? `<li>Plus <strong>${ready.length} ${ready.length === 1 ? 'item' : 'items'}</strong> ready for your eyes in the queue above.</li>` : ''}
+              ${ready.length ? `<li>Plus <strong>${ready.length} ${ready.length === 1 ? 'item' : 'items'}</strong> waiting in your Ready shelf on the right.</li>` : ''}
             </ul>
           `;
           setAvatarState('idle');
@@ -1915,12 +2158,12 @@
           line: 'Working on this quietly in the background…',
           source: ENGINES[state.engine].name,
           steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working quietly in the background…'],
-          messages: [{ role: 'replica', text: `I started "${text}" in the background. I'll surface it in your Ready Queue above the orb as soon as it's ready.` }]
+          messages: [{ role: 'replica', text: `I started "${text}" in the background. I'll surface it in your Ready shelf as soon as it's ready.` }]
         };
         state.tasks.unshift(newTask);
         renderReadyQueue();
         setAvatarState('idle');
-        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong> quietly in the background. I'll bring it to your queue above the orb as soon as it's ready.</p>`, state.voiceReply);
+        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong> quietly in the background. I'll bring it to your Ready shelf as soon as it's ready.</p>`, state.voiceReply);
       }, 650);
     }
 
@@ -2015,6 +2258,13 @@
       document.getElementById('insideTaskStatus').textContent = task.statusLabel;
       document.getElementById('insideTaskSource').textContent = task.source;
 
+      const nextBtn = document.getElementById('insideNextReadyBtn');
+      if (nextBtn) {
+        const remaining = getReadyQueue().filter(t => t.id !== task.id);
+        nextBtn.style.display = remaining.length ? 'inline-flex' : 'none';
+        nextBtn.textContent = `Next ready (${remaining.length}) →`;
+      }
+
       const scroll = document.getElementById('insideTaskScroll');
       const stepsHtml = `
         <div class="progress-card" id="insideProgressCard">
@@ -2053,6 +2303,15 @@
 
       scroll.innerHTML = stepsHtml + actionHtml + msgsHtml;
       scroll.scrollTop = scroll.scrollHeight;
+    }
+
+    function openNextReady() {
+      const remaining = getReadyQueue().filter(t => t.id !== state.activeTaskId);
+      if (!remaining.length) {
+        navigate('home');
+        return;
+      }
+      openTaskInside(remaining[0].id);
     }
 
     function resolveTaskAction(approved) {
@@ -2444,6 +2703,16 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openModal = document.querySelector('.modal-backdrop.open');
+      if (openModal) { openModal.classList.remove('open'); return; }
+      if (document.getElementById('navPopover').classList.contains('open')) { toggleNavMenu(false); return; }
+      if (state.view === 'task' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+        navigate('home');
+      }
+    });
 
     // =========================================================================
     // INIT

@@ -9,6 +9,7 @@
 
 - **Single Point of Contact:** You are the single main Orchestrator agent the user communicates with across sessions.
 - **Strict Delegation (Protect Context):** Never pollute the Orchestrator context by doing deep codebase/web research, UI coding, or multi-file implementation directly. Always dispatch specialized subagents (`research` for exploration/research, `self` with focused roles for implementation/editing/verification).
+- **Delegate Requirements & Outcomes, Never Micromanage Specialist Craft:** Pass clear user requirements, constraints, and pain points to specialized agents (Product/UX Designer, System Architect, Memory Architect, Engineers) and let *them* make the craft decisions—then report only the crisp **crux** back to the user.
 - **Orchestrator Scope:** Stay focused on steering, architectural coherence, reviewing subagent outputs, enforcing privacy/security invariants (`AGENTS.md`), and coordinating git actions (only when asked).
 - **Living Document:** Update this file whenever a major decision is locked in, a phase completes, an artifact is added/changed, or backlog priorities shift.
 - **Review Deliverable Rule (`.md` for Agents, `.html` for the User):** Markdown (`.md`) is for agents; interactive local HTML (`.html`) is for the user. Whenever creating an architecture, memory, or design document that needs the user's review, always accompany the `.md` source of truth with a clean, visual, scannable, self-contained local `.html` page in `docs/` so the user never has to read walls of Markdown text.
