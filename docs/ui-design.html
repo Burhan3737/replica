@@ -1604,6 +1604,10 @@
           <span id="topBrandLabel">Replica</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
+        <button class="back-to-replica-btn" id="topBackHomeBtn" style="display:none;padding:6px 13px;font-size:12.5px;" onclick="navigate('home')" title="Return to Replica (Esc)">
+          <span id="topBackHomeLabel">← Back to Replica</span>
+          <span class="esc-hint">Esc</span>
+        </button>
       </div>
 
       <div class="topbar-right">
@@ -3487,6 +3491,11 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
 
+      const backBtn = document.getElementById('topBackHomeBtn');
+      const backLbl = document.getElementById('topBackHomeLabel');
+      if (backBtn) backBtn.style.display = viewName === 'home' ? 'none' : 'inline-flex';
+      if (backLbl) backLbl.textContent = `← Back to ${state.name}`;
+
       if (viewName === 'home') renderReadyQueue();
       if (viewName === 'tasks') renderAllTasksPage();
       if (viewName === 'workflows') renderWorkflows();
@@ -4372,6 +4381,10 @@
       const openModal = document.querySelector('.modal-backdrop.open');
       if (openModal) { openModal.classList.remove('open'); return; }
       if (document.getElementById('navPopover').classList.contains('open')) { toggleNavMenu(false); return; }
+      const tag = document.activeElement?.tagName;
+      if (state.view !== 'home' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        navigate('home');
+      }
     });
 
     // Gentle live telemetry tick so "In the loop" progress rings breathe & advance
