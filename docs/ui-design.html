@@ -9,51 +9,47 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #0d0f12;
-      --bg-surface: #14171c;
-      --bg-elevated: #1b1f27;
-      --bg-hover: #222732;
-      --bg-active: #272d3a;
+      /* Monochrome-first neutral dark palette */
+      --bg-base: #0c0d10;
+      --bg-surface: #121418;
+      --bg-elevated: #181b21;
+      --bg-hover: #1f232b;
+      --bg-active: #252a34;
 
-      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-subtle: rgba(255, 255, 255, 0.065);
       --border-default: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.18);
 
-      --text-primary: #eceff4;
-      --text-secondary: #9aa3b2;
-      --text-muted: #687285;
+      --text-primary: #eef0f4;
+      --text-secondary: #98a0ad;
+      --text-muted: #666e7c;
 
-      --accent: #6366f1;
-      --accent-hover: #7577f5;
-      --accent-soft: rgba(99, 102, 241, 0.14);
-      --accent-border: rgba(99, 102, 241, 0.35);
+      /* Single restrained accent (muted indigo) used sparingly */
+      --accent: #6368e8;
+      --accent-hover: #7478ee;
+      --accent-soft: rgba(99, 104, 232, 0.12);
+      --accent-border: rgba(99, 104, 232, 0.36);
 
-      --emerald: #10b981;
-      --emerald-text: #34d399;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.28);
+      /* Subtle status dots & muted destructive tints only */
+      --dot-online: #38a87c;
+      --dot-warn: #c79a4b;
+      --dot-danger: #c4626e;
 
-      --amber: #f59e0b;
-      --amber-text: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.28);
-
-      --rose: #f43f5e;
-      --rose-text: #fb7185;
-      --rose-soft: rgba(244, 63, 94, 0.12);
-      --rose-border: rgba(244, 63, 94, 0.28);
+      --danger-soft: rgba(196, 98, 110, 0.09);
+      --danger-border: rgba(196, 98, 110, 0.24);
+      --danger-text: #d48992;
 
       --radius-sm: 6px;
       --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-xl: 16px;
+      --radius-lg: 11px;
+      --radius-xl: 14px;
 
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.68);
     }
 
     * {
@@ -98,11 +94,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       border-radius: 99px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* Root Layout */
@@ -116,7 +112,7 @@
     /* Top Design Review Banner */
     .review-banner {
       height: 38px;
-      background: #101318;
+      background: #0f1115;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -134,7 +130,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       min-width: 0;
     }
     .review-pill {
@@ -143,9 +139,9 @@
       gap: 6px;
       padding: 2px 8px;
       border-radius: 99px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: #a5b4fc;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
       font-weight: 500;
       font-size: 11px;
       white-space: nowrap;
@@ -158,7 +154,7 @@
     .mode-switcher {
       display: inline-flex;
       background: var(--bg-surface);
-      border: 1px solid var(--border-default);
+      border: 1px solid var(--border-subtle);
       border-radius: 99px;
       padding: 2px;
       gap: 2px;
@@ -167,19 +163,18 @@
       padding: 3px 10px;
       border-radius: 99px;
       font-size: 11.5px;
-      color: var(--text-secondary);
-      transition: all 0.15s ease;
+      color: var(--text-muted);
+      transition: all 0.14s ease;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
     .mode-btn:hover {
-      color: var(--text-primary);
+      color: var(--text-secondary);
     }
     .mode-btn.active {
       background: var(--bg-elevated);
       color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.4);
       border: 1px solid var(--border-default);
     }
     .banner-action-btn {
@@ -187,14 +182,15 @@
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
-      color: var(--text-primary);
+      color: var(--text-secondary);
       font-size: 11.5px;
       font-weight: 500;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
       white-space: nowrap;
     }
     .banner-action-btn:hover {
       background: var(--bg-elevated);
+      color: var(--text-primary);
       border-color: var(--border-strong);
     }
     .banner-dismiss {
@@ -221,7 +217,7 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 264px;
+      width: 262px;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-subtle);
       display: flex;
@@ -230,7 +226,7 @@
       position: relative;
     }
     .sidebar-header {
-      padding: 16px 14px 12px;
+      padding: 15px 14px 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
     .brand-row {
@@ -244,19 +240,19 @@
       align-items: center;
       gap: 9px;
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
       letter-spacing: -0.015em;
     }
     .brand-icon {
       width: 24px;
       height: 24px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #232838 0%, #171b24 100%);
-      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #a5b4fc;
+      color: var(--text-primary);
     }
     .version-tag {
       font-size: 10.5px;
@@ -264,7 +260,7 @@
       font-family: var(--font-mono);
       padding: 1px 6px;
       border-radius: 4px;
-      background: var(--bg-elevated);
+      background: var(--bg-base);
       border: 1px solid var(--border-subtle);
     }
     .daemon-pill {
@@ -273,23 +269,22 @@
       gap: 7px;
       padding: 5px 9px;
       border-radius: var(--radius-sm);
-      background: rgba(16, 185, 129, 0.07);
-      border: 1px solid rgba(16, 185, 129, 0.18);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
       font-size: 11.5px;
-      color: var(--emerald-text);
+      color: var(--text-secondary);
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
+    .dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
       flex-shrink: 0;
+      display: inline-block;
     }
-    .status-dot.amber {
-      background: var(--amber);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
-    }
+    .dot-online { background: var(--dot-online); }
+    .dot-warn { background: var(--dot-warn); }
+    .dot-danger { background: var(--dot-danger); }
+    .dot-muted { background: var(--text-muted); }
 
     .sidebar-nav {
       padding: 10px 10px 6px;
@@ -327,13 +322,13 @@
       font-family: var(--font-mono);
       padding: 1px 6px;
       border-radius: 99px;
-      background: var(--accent-soft);
-      color: #a5b4fc;
-      border: 1px solid var(--accent-border);
+      background: var(--bg-base);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
     }
 
     .sidebar-section {
-      padding: 10px 10px 0;
+      padding: 12px 10px 0;
       flex: 1;
       overflow-y: auto;
       display: flex;
@@ -376,13 +371,14 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      border: 1px solid transparent;
     }
     .thread-item:hover {
       background: var(--bg-elevated);
     }
     .thread-item.active {
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.045);
+      border-color: var(--border-subtle);
     }
     .thread-title {
       font-size: 12.5px;
@@ -439,11 +435,11 @@
       width: 100%;
       padding: 6px 8px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       font-size: 11.5px;
       color: var(--text-secondary);
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
     .tray-trigger:hover {
       background: var(--bg-hover);
@@ -455,7 +451,7 @@
       bottom: calc(100% + 6px);
       left: 10px;
       right: 10px;
-      background: #181c23;
+      background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
@@ -499,7 +495,7 @@
       background: transparent;
     }
     .tray-item.danger {
-      color: var(--rose-text);
+      color: var(--danger-text);
     }
     .tray-divider {
       height: 1px;
@@ -535,7 +531,7 @@
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      background: rgba(13, 15, 18, 0.85);
+      background: rgba(12, 13, 16, 0.88);
       backdrop-filter: blur(8px);
     }
     .view-title-group {
@@ -555,7 +551,7 @@
     .meta-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       padding: 2px 8px;
       border-radius: 99px;
       font-size: 11.5px;
@@ -565,7 +561,7 @@
       white-space: nowrap;
     }
 
-    /* Reusable Buttons & Badges */
+    /* Reusable Buttons & Neutral Badges */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -581,7 +577,7 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .btn-primary:hover {
       background: var(--accent-hover);
@@ -608,12 +604,12 @@
       color: var(--text-primary);
     }
     .btn-danger {
-      background: var(--rose-soft);
-      color: var(--rose-text);
-      border: 1px solid var(--rose-border);
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
     }
     .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.2);
+      background: rgba(196, 98, 110, 0.16);
     }
     .btn-sm {
       padding: 5px 10px;
@@ -621,40 +617,28 @@
       border-radius: var(--radius-sm);
     }
 
+    /* Unified neutral badge system */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       padding: 2px 8px;
       border-radius: 99px;
       font-size: 11px;
       font-weight: 500;
       white-space: nowrap;
-    }
-    .badge-emerald {
-      background: var(--emerald-soft);
-      color: var(--emerald-text);
-      border: 1px solid var(--emerald-border);
-    }
-    .badge-indigo {
-      background: var(--accent-soft);
-      color: #a5b4fc;
-      border: 1px solid var(--accent-border);
-    }
-    .badge-amber {
-      background: var(--amber-soft);
-      color: var(--amber-text);
-      border: 1px solid var(--amber-border);
-    }
-    .badge-rose {
-      background: var(--rose-soft);
-      color: var(--rose-text);
-      border: 1px solid var(--rose-border);
-    }
-    .badge-neutral {
       background: var(--bg-elevated);
       color: var(--text-secondary);
-      border: 1px solid var(--border-default);
+      border: 1px solid var(--border-subtle);
+    }
+    .badge-strong {
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
     }
 
     /* VIEW A: CHAT */
@@ -664,11 +648,11 @@
       padding: 24px 24px 16px;
     }
     .chat-stream {
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
     .msg {
       display: flex;
@@ -696,18 +680,18 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
     }
     .assistant-avatar {
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #a5b4fc;
+      color: var(--text-primary);
       font-size: 11px;
       font-weight: 600;
     }
@@ -723,7 +707,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color 0.15s;
+      transition: border-color 0.14s;
     }
     .tool-card:hover {
       border-color: var(--border-default);
@@ -751,7 +735,7 @@
       font-weight: 500;
     }
     .tool-summary {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 12px;
       white-space: nowrap;
       overflow: hidden;
@@ -769,7 +753,7 @@
       display: none;
       border-top: 1px solid var(--border-subtle);
       padding: 10px 12px;
-      background: #101318;
+      background: #0e1014;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -792,7 +776,7 @@
       overflow-x: auto;
       white-space: pre-wrap;
       line-height: 1.5;
-      color: #c7d0e0;
+      color: var(--text-secondary);
       margin-bottom: 8px;
     }
     .tool-pre:last-child {
@@ -821,10 +805,10 @@
       padding: 0 6px;
       border-radius: 4px;
       background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 11px;
-      color: #a5b4fc;
+      color: var(--text-secondary);
       margin-left: 4px;
       vertical-align: baseline;
     }
@@ -844,7 +828,7 @@
     }
     .summary-table th {
       background: var(--bg-surface);
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-weight: 500;
       font-size: 11.5px;
     }
@@ -856,8 +840,8 @@
     .guard-card {
       margin-left: 30px;
       background: var(--bg-surface);
-      border: 1px solid var(--rose-border);
-      border-left: 3px solid var(--rose);
+      border: 1px solid var(--border-default);
+      border-left: 2px solid var(--dot-danger);
       border-radius: var(--radius-md);
       padding: 11px 14px;
       display: flex;
@@ -868,10 +852,11 @@
     .guard-card-title {
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--rose-text);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 3px;
     }
     .guard-card-desc {
@@ -882,8 +867,8 @@
     .approval-card {
       margin-left: 30px;
       background: var(--bg-surface);
-      border: 1px solid var(--amber-border);
-      border-left: 3px solid var(--amber);
+      border: 1px solid var(--border-default);
+      border-left: 2px solid var(--dot-warn);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
@@ -891,13 +876,11 @@
       gap: 10px;
     }
     .approval-card.approved {
-      border-color: var(--emerald-border);
-      border-left-color: var(--emerald);
+      border-left-color: var(--dot-online);
     }
     .approval-card.denied {
-      border-color: var(--border-default);
       border-left-color: var(--text-muted);
-      opacity: 0.78;
+      opacity: 0.72;
     }
     .approval-top {
       display: flex;
@@ -909,9 +892,6 @@
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
       margin-bottom: 3px;
     }
     .approval-desc {
@@ -931,7 +911,7 @@
       background: var(--bg-base);
     }
     .composer-inner {
-      max-width: 820px;
+      max-width: 800px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -953,7 +933,7 @@
     }
     .quick-prompt-btn:hover {
       background: var(--bg-elevated);
-      border-color: var(--border-strong);
+      border-color: var(--border-default);
       color: var(--text-primary);
     }
     .composer-box {
@@ -1000,8 +980,8 @@
     .connector-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
+      gap: 6px;
+      padding: 3px 9px;
       border-radius: 99px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -1010,14 +990,8 @@
       transition: border-color 0.12s, color 0.12s;
     }
     .connector-pill:hover {
-      border-color: var(--border-strong);
+      border-color: var(--border-default);
       color: var(--text-primary);
-    }
-    .connector-pill .mini-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
     }
 
     /* VIEW B: CONNECTORS HUB */
@@ -1027,11 +1001,11 @@
       padding: 24px;
     }
     .page-content {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
     .filter-tabs {
       display: flex;
@@ -1049,6 +1023,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      border: 1px solid transparent;
     }
     .filter-tab:hover {
       background: var(--bg-surface);
@@ -1057,7 +1032,7 @@
     .filter-tab.active {
       background: var(--bg-elevated);
       color: var(--text-primary);
-      border: 1px solid var(--border-default);
+      border-color: var(--border-default);
     }
     .tab-count {
       font-size: 11px;
@@ -1078,7 +1053,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color 0.15s;
+      transition: border-color 0.14s;
     }
     .connector-card:hover {
       border-color: var(--border-default);
@@ -1096,9 +1071,9 @@
       min-width: 0;
     }
     .connector-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-default);
       display: flex;
@@ -1106,7 +1081,8 @@
       justify-content: center;
       flex-shrink: 0;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
+      color: var(--text-primary);
     }
     .connector-name {
       font-size: 14px;
@@ -1142,7 +1118,7 @@
       width: 100%;
       padding: 6px 9px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.025);
+      background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border-subtle);
       font-size: 12px;
       color: var(--text-secondary);
@@ -1154,9 +1130,9 @@
     .tools-inspector-list {
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       padding: 8px;
-      background: #101318;
+      background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
     }
@@ -1171,11 +1147,10 @@
       font-size: 11.5px;
       padding: 4px 6px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.02);
     }
     .tool-spec-name {
       font-family: var(--font-mono);
-      color: #c7d0e0;
+      color: var(--text-primary);
     }
     .tool-spec-desc {
       color: var(--text-muted);
@@ -1191,7 +1166,7 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -1255,7 +1230,7 @@
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.65;
-      color: #d4dce8;
+      color: var(--text-primary);
       resize: vertical;
       outline: none;
     }
@@ -1265,7 +1240,7 @@
     .guard-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
     .guard-row {
       display: flex;
@@ -1278,19 +1253,17 @@
       border: 1px solid var(--border-subtle);
       font-size: 12.5px;
     }
-    .guard-row.locked {
-      background: rgba(244, 63, 94, 0.04);
-      border-color: rgba(244, 63, 94, 0.16);
-    }
     .guard-path {
       font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-primary);
     }
-    .guard-note {
-      font-size: 11px;
+    .quiet-note {
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      line-height: 1.5;
     }
     .inline-add-row {
       display: flex;
@@ -1325,7 +1298,7 @@
 
     /* VIEW D: SETTINGS */
     .settings-stack {
-      max-width: 760px;
+      max-width: 740px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -1359,8 +1332,8 @@
 
     /* Toggle Switch */
     .switch {
-      width: 38px;
-      height: 21px;
+      width: 36px;
+      height: 20px;
       border-radius: 99px;
       background: var(--bg-active);
       border: 1px solid var(--border-default);
@@ -1373,10 +1346,10 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: #cbd5e1;
+      background: var(--text-secondary);
       transition: transform 0.16s ease, background 0.16s;
     }
     .switch.on {
@@ -1384,7 +1357,7 @@
       border-color: var(--accent);
     }
     .switch.on::after {
-      transform: translateX(17px);
+      transform: translateX(16px);
       background: #fff;
     }
 
@@ -1392,7 +1365,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 10, 0.72);
+      background: rgba(5, 6, 9, 0.74);
       backdrop-filter: blur(5px);
       display: none;
       align-items: center;
@@ -1406,7 +1379,7 @@
     }
     .modal {
       width: 100%;
-      max-width: 540px;
+      max-width: 530px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-surface);
@@ -1417,7 +1390,7 @@
       flex-direction: column;
     }
     .modal.modal-lg {
-      max-width: 620px;
+      max-width: 600px;
     }
     .modal-header {
       padding: 18px 20px 14px;
@@ -1444,7 +1417,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.18);
+      background: rgba(0, 0, 0, 0.16);
     }
 
     /* Onboarding Stepper */
@@ -1471,15 +1444,15 @@
       background: var(--accent-soft);
     }
     .step-pill.done {
-      color: var(--emerald-text);
-      border-color: var(--emerald-border);
-      background: var(--emerald-soft);
+      color: var(--text-secondary);
+      border-color: var(--border-default);
+      background: var(--bg-elevated);
     }
     .radio-card {
       padding: 12px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-base);
-      border: 1px solid var(--border-default);
+      border: 1px solid var(--border-subtle);
       cursor: pointer;
       display: flex;
       align-items: flex-start;
@@ -1487,15 +1460,15 @@
       transition: all 0.14s;
     }
     .radio-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--border-default);
     }
     .radio-card.selected {
-      border-color: var(--accent);
-      background: rgba(99, 102, 241, 0.08);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
     }
     .radio-dot {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       border: 1.5px solid var(--text-muted);
       margin-top: 2px;
@@ -1509,8 +1482,8 @@
     }
     .radio-card.selected .radio-dot::after {
       content: '';
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
     }
@@ -1528,14 +1501,18 @@
       border-radius: 99px;
       font-size: 12px;
       background: var(--bg-base);
-      border: 1px solid var(--border-default);
-      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
       transition: all 0.13s;
     }
+    .toggle-chip:hover {
+      border-color: var(--border-default);
+      color: var(--text-secondary);
+    }
     .toggle-chip.active {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: var(--rose-text);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .form-field {
@@ -1570,8 +1547,8 @@
       padding: 2px 7px;
       border-radius: 4px;
       background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
-      color: #c7d0e0;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
     }
 
     /* Toast */
@@ -1586,7 +1563,7 @@
       pointer-events: none;
     }
     .toast {
-      background: #1b2029;
+      background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 10px 14px;
@@ -1641,11 +1618,8 @@
     <!-- Global Design Review Banner -->
     <div class="review-banner" id="reviewBanner">
       <div class="review-left">
-        <span class="review-pill">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          Replica v2 — Interactive UI Prototype
-        </span>
-        <span>Click through Chat, Connectors, OAuth flows, Memory &amp; PathGuard.</span>
+        <span class="review-pill">Replica v2 — Interactive UI Prototype</span>
+        <span>Click through Chat, Connectors, OAuth flows, Memory &amp; Guardrails.</span>
       </div>
       <div class="review-right">
         <div class="mode-switcher" role="group" aria-label="Deployment Mode">
@@ -1673,7 +1647,7 @@
           <div class="brand-row">
             <div class="brand-mark">
               <div class="brand-icon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                   <rect x="4" y="4" width="16" height="16" rx="4"/>
                   <path d="M9 9h6v6H9z"/>
                 </svg>
@@ -1683,7 +1657,7 @@
             <span class="version-tag">v2.0</span>
           </div>
           <div class="daemon-pill" id="daemonStatusPill">
-            <span class="status-dot"></span>
+            <span class="dot dot-online"></span>
             <span id="daemonStatusText">Running silently · Tray active</span>
           </div>
         </div>
@@ -1691,26 +1665,26 @@
         <nav class="sidebar-nav">
           <button class="nav-item active" data-view="chat" onclick="switchView('chat')">
             <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               Chat
             </span>
           </button>
           <button class="nav-item" data-view="connectors" onclick="switchView('connectors')">
             <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
               Connectors
             </span>
-            <span class="nav-badge" id="navConnectedCount">2</span>
+            <span class="nav-badge" id="navConnectedCount">3</span>
           </button>
           <button class="nav-item" data-view="memory" onclick="switchView('memory')">
             <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               Memory &amp; Guardrails
             </span>
           </button>
           <button class="nav-item" data-view="settings" onclick="switchView('settings')">
             <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               Settings
             </span>
           </button>
@@ -1739,11 +1713,11 @@
             </button>
             <div class="tray-item muted">
               <span>Status: Idle</span>
-              <span style="color:var(--emerald-text);font-size:11px;">● Healthy</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary);"><span class="dot dot-online"></span>Healthy</span>
             </div>
             <button class="tray-item" onclick="toggleStartWithWindows()">
               <span>Start with Windows</span>
-              <span id="trayStartCheck" style="color:var(--emerald-text);font-weight:600;">✓</span>
+              <span id="trayStartCheck" style="color:var(--text-primary);font-weight:600;">✓</span>
             </button>
             <div class="tray-divider"></div>
             <button class="tray-item" onclick="toggleTrayPopover(false); showToast('Daemon restarted cleanly (140ms)');">
@@ -1757,15 +1731,15 @@
           <div class="status-card">
             <div class="sdk-row">
               <div class="sdk-label">
-                <span class="status-dot"></span>
+                <span class="dot dot-online"></span>
                 <span>Claude Agent SDK</span>
               </div>
-              <span class="badge badge-emerald" style="font-size:10px;padding:1px 6px;">Connected</span>
+              <span class="badge">Connected</span>
             </div>
             <div class="sdk-model" id="sidebarModelLabel">claude-sonnet-4-6 · Local Login</div>
             <button class="tray-trigger" id="trayTriggerBtn" onclick="toggleTrayPopover()">
               <span style="display:flex;align-items:center;gap:6px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                 <span id="trayBtnText">System Tray · Active</span>
               </span>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
@@ -1782,7 +1756,7 @@
             <div class="view-title-group">
               <h1 class="view-title" id="chatThreadTitle">Urgent invoices &amp; weekly follow-ups</h1>
               <span class="meta-chip mono" id="chatWorkdirChip">C:\</span>
-              <span class="meta-chip" style="color:var(--emerald-text);border-color:var(--emerald-border);">PathGuard On</span>
+              <span class="meta-chip"><span class="dot dot-online"></span>PathGuard On</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
               <button class="btn btn-secondary btn-sm" onclick="switchView('connectors')">Manage Connectors</button>
@@ -1798,7 +1772,7 @@
               <div class="quick-prompts">
                 <button class="quick-prompt-btn" onclick="sendQuickPrompt('Summarize unread emails from today')">Summarize unread emails from today</button>
                 <button class="quick-prompt-btn" onclick="sendQuickPrompt('Search Outlook for Q4 budget updates')">Search Outlook for Q4 budget updates</button>
-                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Try reading C:\\Users\\Lenovo\\.ssh\\id_ed25519')">Test PathGuard on .ssh folder</button>
+                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Try reading C:\\Users\\alex\\.ssh\\id_ed25519')">Test PathGuard on .ssh folder</button>
                 <button class="quick-prompt-btn" onclick="sendQuickPrompt('Draft a follow-up reply to Acme Corp')">Draft reply to Acme Corp</button>
               </div>
               <div class="composer-box">
@@ -1826,7 +1800,7 @@
           <div class="view-header">
             <div class="view-title-group">
               <h1 class="view-title">Connectors</h1>
-              <span class="meta-chip" id="connectorsHeaderMode">Local OAuth · Isolated secrets/connectors.json</span>
+              <span class="meta-chip" id="connectorsHeaderMode">Local OAuth · Isolated token storage</span>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openCustomMcpModal()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
@@ -1847,7 +1821,7 @@
           <div class="view-header">
             <div class="view-title-group">
               <h1 class="view-title">Memory &amp; Guardrails</h1>
-              <span class="meta-chip">Persistent Markdown + PathGuard</span>
+              <span class="meta-chip">Persistent Markdown &amp; Blocked Folders</span>
             </div>
           </div>
 
@@ -1859,7 +1833,7 @@
                   <div class="panel-card-header">
                     <div>
                       <div class="panel-card-title">Agent Memory</div>
-                      <div class="panel-card-sub">Plain markdown files stored in <code class="mono">agent-home/memory/</code></div>
+                      <div class="panel-card-sub">Plain markdown notes that persist across conversations.</div>
                     </div>
                     <div class="sub-tabs">
                       <button class="sub-tab active" id="memTabMemory" onclick="switchMemoryTab('MEMORY.md')">MEMORY.md</button>
@@ -1873,54 +1847,30 @@
                   </div>
                 </div>
 
-                <!-- Right: Folder Guardrails -->
+                <!-- Right: Folder Guardrails (User-Blocked Folders only) -->
                 <div class="panel-card">
                   <div>
-                    <div class="panel-card-title">Folder Guardrails (<code class="mono" style="font-size:12.5px;">PathGuard</code>)</div>
-                    <div class="panel-card-sub">Enforced at the tool boundary before every file or shell call.</div>
+                    <div class="panel-card-title">Blocked Folders (<code class="mono" style="font-size:12.5px;">PathGuard</code>)</div>
+                    <div class="panel-card-sub">Private folders on your PC that Replica is never allowed to read or write.</div>
                   </div>
 
                   <div style="display:flex;flex-direction:column;gap:8px;">
-                    <div style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">User-Blocked Folders</div>
                     <div class="guard-list" id="userBlockedList"></div>
                     <div class="inline-add-row">
-                      <input type="text" id="newBlockedInput" class="input mono" placeholder="e.g. C:\Users\Lenovo\Documents\TaxReturns" onkeydown="if(event.key==='Enter') addUserBlockedFolder()" />
+                      <input type="text" id="newBlockedInput" class="input mono" placeholder="e.g. C:\Users\alex\Documents\TaxReturns" onkeydown="if(event.key==='Enter') addUserBlockedFolder()" />
                       <button class="btn btn-secondary btn-sm" onclick="addUserBlockedFolder()">Add</button>
                     </div>
                   </div>
 
-                  <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border-subtle);">
-                    <div style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">System-Protected Paths (Immutable)</div>
-                    <div class="guard-list">
-                      <div class="guard-row locked">
-                        <div>
-                          <div class="guard-path">replica/ (install directory)</div>
-                          <div class="guard-note">Prevents the agent from modifying its own runtime or binaries.</div>
-                        </div>
-                        <span class="badge badge-rose">🔒 Locked</span>
-                      </div>
-                      <div class="guard-row locked">
-                        <div>
-                          <div class="guard-path" id="secretsGuardPath">agent-home/secrets/connectors.json</div>
-                          <div class="guard-note">OAuth tokens &amp; MCP secrets. The agent can never read this file.</div>
-                        </div>
-                        <span class="badge badge-rose">🔒 Locked</span>
-                      </div>
-                      <div class="guard-row locked">
-                        <div>
-                          <div class="guard-path">agent-home/guardrails.json</div>
-                          <div class="guard-note">PathGuard policy rules — editable only from this UI.</div>
-                        </div>
-                        <span class="badge badge-rose">🔒 Locked</span>
-                      </div>
-                    </div>
+                  <!-- Live PathGuard Tester -->
+                  <div style="padding-top:10px;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:6px;">
+                    <div style="font-size:12px;font-weight:500;color:var(--text-secondary);">Test a folder or file path</div>
+                    <input type="text" id="pathTestInput" class="input mono" placeholder="e.g. C:\Users\alex\.ssh\id_rsa" oninput="evaluatePathTest()" />
+                    <div id="pathTestResult" style="font-size:11.5px;color:var(--text-muted);">Enter a path above to check whether it is allowed or blocked.</div>
                   </div>
 
-                  <!-- Live PathGuard Tester -->
-                  <div style="padding-top:8px;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:6px;">
-                    <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);">Test PathGuard Rule</div>
-                    <input type="text" id="pathTestInput" class="input mono" placeholder="Type a path to test (e.g. C:\Users\Lenovo\.ssh\id_rsa)" oninput="evaluatePathTest()" />
-                    <div id="pathTestResult" style="font-size:11.5px;color:var(--text-muted);">Enter a path above to preview allow/deny decision.</div>
+                  <div class="quiet-note">
+                    Replica's internal files and OAuth tokens are always protected automatically.
                   </div>
                 </div>
               </div>
@@ -1946,7 +1896,7 @@
                     <div class="panel-card-title">Claude Agent SDK</div>
                     <div class="panel-card-sub">Authentication and default model for local &amp; connector reasoning.</div>
                   </div>
-                  <span class="badge badge-emerald">● Connected</span>
+                  <span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>
                 </div>
                 <div class="setting-row">
                   <div>
@@ -2004,19 +1954,19 @@
                     <div class="panel-card-title">OAuth &amp; Secret Storage Mode</div>
                     <div class="panel-card-sub">Adapts automatically between Local PC and Hosted deployments.</div>
                   </div>
-                  <span class="badge badge-indigo" id="settingsStorageBadge">Local Encrypted Keychain</span>
+                  <span class="badge badge-strong" id="settingsStorageBadge">Local Encrypted Keychain</span>
                 </div>
                 <div class="info-box" id="settingsStorageInfo">
                   <div><strong>Runtime Endpoint:</strong> <code class="mono">http://127.0.0.1:7777</code></div>
-                  <div><strong>Token Vault:</strong> <code class="mono">agent-home/secrets/connectors.json</code> (Windows DPAPI encrypted)</div>
-                  <div><strong>Agent Isolation:</strong> PathGuard denies all reads/writes to the secrets directory; connectors inject tokens out-of-band.</div>
+                  <div><strong>Token Storage:</strong> Local encrypted keychain (Windows DPAPI)</div>
+                  <div><strong>Agent Isolation:</strong> OAuth tokens are stored out-of-band and are never readable by the agent.</div>
                 </div>
               </div>
 
               <!-- Danger Zone -->
-              <div class="panel-card" style="border-color:var(--rose-border);">
+              <div class="panel-card" style="border-color:var(--danger-border);">
                 <div>
-                  <div class="panel-card-title" style="color:var(--rose-text);">Danger Zone</div>
+                  <div class="panel-card-title">Danger Zone</div>
                   <div class="panel-card-sub">Reset connections or walk through first-run setup again.</div>
                 </div>
                 <div class="setting-row">
@@ -2068,10 +2018,10 @@
             <div style="flex:1;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
                 <span style="font-weight:600;font-size:13px;">Use Claude Code Login on this PC</span>
-                <span class="badge badge-emerald">Detected ✓</span>
+                <span class="badge badge-strong"><span class="dot dot-online"></span>Detected</span>
               </div>
               <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
-                Reuses your existing authenticated Claude Code session (<code class="mono" style="font-size:11px;">~/.claude/.credentials.json</code>). No separate API billing required.
+                Reuses your existing authenticated Claude Code session on this PC. No separate API billing required.
               </div>
             </div>
           </div>
@@ -2080,14 +2030,14 @@
             <div style="flex:1;">
               <div style="font-weight:600;font-size:13px;">Anthropic API Key</div>
               <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
-                Stored encrypted in local secret store; never exposed to the agent context.
+                Stored encrypted in your local secret store; never exposed to the agent context.
               </div>
               <div id="obApiKeyWrap" style="margin-top:9px;display:none;" onclick="event.stopPropagation()">
                 <input type="password" id="obApiKeyInput" class="input mono" placeholder="sk-ant-api03-..." />
               </div>
             </div>
           </div>
-          <div id="obVerifyFeedback" style="font-size:12px;color:var(--emerald-text);display:none;align-items:center;gap:6px;"></div>
+          <div id="obVerifyFeedback" style="font-size:12px;color:var(--text-primary);display:none;align-items:center;gap:7px;"></div>
         </div>
 
         <!-- Step 2 -->
@@ -2103,15 +2053,15 @@
             </div>
           </div>
           <div class="form-field">
-            <label class="form-label">Blocked Folders (PathGuard — Agent can never read or write)</label>
+            <label class="form-label">Blocked Folders (Agent can never read or write)</label>
             <div class="chip-group" id="obBlockedChips"></div>
             <div class="inline-add-row" style="margin-top:6px;">
               <input type="text" id="obCustomFolderInput" class="input mono" placeholder="+ Add folder (e.g. C:\Private)" onkeydown="if(event.key==='Enter') addObBlockedFolder()" />
               <button class="btn btn-secondary btn-sm" onclick="addObBlockedFolder()">+ Add folder</button>
             </div>
           </div>
-          <div class="info-box">
-            <span>🔒 <strong>System-Protected by default:</strong> <code class="mono">replica/</code> install directory and <code class="mono">agent-home/secrets/connectors.json</code> are always locked from agent access.</span>
+          <div class="quiet-note" style="border-top:none;padding-top:0;">
+            Replica's internal files and OAuth tokens are always protected automatically.
           </div>
         </div>
 
@@ -2148,14 +2098,14 @@
       </div>
       <div class="modal-body">
         <div class="form-field">
-          <label class="form-label">Permission Tier (McpToolAccess)</label>
+          <label class="form-label">Permission Tier</label>
           <div style="display:flex;flex-direction:column;gap:7px;" id="oauthTierCards">
             <div class="radio-card selected" data-tier="Read-only" onclick="selectOauthTier('Read-only')">
               <div class="radio-dot"></div>
               <div>
                 <div style="display:flex;align-items:center;gap:7px;">
                   <strong style="font-size:12.5px;">Read-only</strong>
-                  <span class="badge badge-emerald" style="font-size:10px;">Recommended</span>
+                  <span class="badge" style="font-size:10px;">Recommended</span>
                 </div>
                 <div style="font-size:11.5px;color:var(--text-secondary);">Search and read messages. Cannot send, delete, or alter labels.</div>
               </div>
@@ -2185,11 +2135,11 @@
         <div class="info-box">
           <div style="display:flex;align-items:center;justify-content:space-between;">
             <strong style="color:var(--text-primary);">OAuth Callback URI</strong>
-            <span class="badge badge-indigo" id="oauthModeTag">Local PC Mode</span>
+            <span class="badge" id="oauthModeTag">Local PC Mode</span>
           </div>
-          <code class="mono" style="font-size:11.5px;color:#a5b4fc;word-break:break-all;" id="oauthRedirectUri">http://127.0.0.1:7777/api/oauth/google/callback</code>
-          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">
-            🔒 Tokens are sealed in <code class="mono" id="oauthTokenDest">agent-home/secrets/connectors.json</code> — blocked by PathGuard so the agent can never read raw tokens.
+          <code class="mono" style="font-size:11.5px;color:var(--text-primary);word-break:break-all;" id="oauthRedirectUri">http://127.0.0.1:7777/api/oauth/google/callback</code>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+            Tokens are encrypted and isolated in <span id="oauthTokenDest">local secure storage</span> — the agent can never read raw OAuth tokens.
           </div>
         </div>
       </div>
@@ -2301,7 +2251,7 @@
 
       memoryFiles: {
         'MEMORY.md': `# Replica Working Memory\n\n## User Preferences\n- Primary role: Founder & Engineering Lead\n- Tone: Concise, structured, action-first summaries\n- Always cite email IDs when summarizing Gmail or Outlook threads\n\n## Active Context\n- Reviewing Q4 vendor invoices before Friday's close\n- Acme Corp renewal quote ($14,200) requires sign-off\n- Northstar Design retainer invoice is due tomorrow`,
-        'decisions.md': `# Architecture & Workflow Decisions\n\n- [2026-12-10] Default all email connectors to Read-only tier.\n- [2026-12-12] Keep OAuth tokens isolated in agent-home/secrets/connectors.json.\n- [2026-12-14] Use Supervised approval cards for any external write or secret injection.`
+        'decisions.md': `# Architecture & Workflow Decisions\n\n- [2026-12-10] Default all email connectors to Read-only tier.\n- [2026-12-12] Keep OAuth tokens isolated from agent access.\n- [2026-12-14] Use Supervised approval cards for any external write or secret injection.`
       },
 
       connectors: [
@@ -2311,7 +2261,6 @@
           provider: 'Google Workspace',
           category: 'Built-in',
           icon: 'G',
-          iconColor: '#f87171',
           connected: true,
           tier: 'Read-only',
           account: 'alex@company.com',
@@ -2329,7 +2278,6 @@
           provider: 'Microsoft 365 / Personal',
           category: 'Built-in',
           icon: 'O',
-          iconColor: '#60a5fa',
           connected: true,
           tier: 'Read-only',
           account: 'alex@outlook.com',
@@ -2346,7 +2294,6 @@
           provider: 'Google Workspace',
           category: 'Built-in',
           icon: 'C',
-          iconColor: '#34d399',
           connected: false,
           comingSoon: true,
           tier: 'Read-only',
@@ -2361,7 +2308,6 @@
           provider: 'Microsoft 365',
           category: 'Built-in',
           icon: 'M',
-          iconColor: '#38bdf8',
           connected: false,
           comingSoon: true,
           tier: 'Read-only',
@@ -2376,7 +2322,6 @@
           provider: 'Remote MCP · HTTP/SSE',
           category: 'Custom MCP',
           icon: 'L',
-          iconColor: '#a5b4fc',
           connected: true,
           tier: 'Supervised',
           account: 'https://mcp.linear.app/sse',
@@ -2444,29 +2389,29 @@
               <tr>
                 <th>Source</th>
                 <th>Item &amp; Sender</th>
-                <th>Due / Urgency</th>
+                <th>Due / Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="badge badge-neutral">Gmail</span></td>
+                <td><span class="badge">Gmail</span></td>
                 <td><strong>Acme Corp — Invoice #INV-4092 ($14,200)</strong> <span class="cite-pill">Gmail #18f2a</span></td>
-                <td><span style="color:var(--rose-text);">Due tomorrow</span></td>
+                <td style="color:var(--text-primary);font-weight:500;">Due tomorrow</td>
               </tr>
               <tr>
-                <td><span class="badge badge-neutral">Gmail</span></td>
+                <td><span class="badge">Gmail</span></td>
                 <td><strong>Northstar Design — Dec Retainer (#NS-118)</strong> <span class="cite-pill">Gmail #18f1c</span></td>
-                <td><span style="color:var(--amber-text);">Due Dec 18</span></td>
+                <td style="color:var(--text-secondary);">Due Dec 18</td>
               </tr>
               <tr>
-                <td><span class="badge badge-neutral">Outlook</span></td>
+                <td><span class="badge">Outlook</span></td>
                 <td><strong>Contoso — Q4 Security Questionnaire follow-up</strong> <span class="cite-pill">Outlook #AAMk9</span></td>
-                <td><span style="color:var(--amber-text);">Reply requested</span></td>
+                <td style="color:var(--text-secondary);">Reply requested</td>
               </tr>
               <tr>
-                <td><span class="badge badge-neutral">Outlook</span></td>
+                <td><span class="badge">Outlook</span></td>
                 <td><strong>CloudHost — Expiring billing card</strong> <span class="cite-pill">Outlook #AAMk4</span></td>
-                <td><span style="color:var(--amber-text);">Before Dec 18</span></td>
+                <td style="color:var(--text-secondary);">Before Dec 18</td>
               </tr>
             </tbody>
           </table>
@@ -2474,13 +2419,13 @@
         `,
         guardCard: {
           title: 'PathGuard Blocked Read Attempt',
-          path: 'agent-home/secrets/connectors.json',
-          desc: 'Blocked by System-Protected rule. OAuth tokens are injected out-of-band by the connector runtime and are never readable by the agent.'
+          path: 'C:\\Users\\alex\\.ssh\\id_ed25519',
+          desc: 'Blocked by your Blocked Folders rule (.ssh). You can manage private folders anytime in Memory & Guardrails.'
         },
         approvalCard: {
           id: 'appr-1',
-          badge: 'Phase 2 · Out-of-band Secret / Action Approval',
-          title: 'Create follow-up task in Linear MCP (Supervised)',
+          badge: 'Supervised Action · Out-of-band Secret Injection',
+          title: 'Create follow-up task in Linear MCP',
           desc: 'Replica wants to invoke linear_create_issue using sealed secret ${LINEAR_API_KEY} (injected outside LLM context) for "Approve Acme Corp Invoice #INV-4092".',
           status: 'pending'
         }
@@ -2504,7 +2449,7 @@
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
       el.className = 'toast';
-      el.innerHTML = `<span class="status-dot" style="width:6px;height:6px;box-shadow:none;"></span><span>${escapeHtml(message)}</span>`;
+      el.innerHTML = `<span class="dot dot-online"></span><span>${escapeHtml(message)}</span>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -2540,17 +2485,17 @@
       document.getElementById('trayHostLabel').textContent = isLocal ? '127.0.0.1:7777' : 'api.replica.app';
       document.getElementById('trayBtnText').textContent = isLocal ? 'System Tray · Active' : 'Cloud Runtime · Synced';
       document.getElementById('connectorsHeaderMode').textContent = isLocal
-        ? 'Local OAuth · Isolated secrets/connectors.json'
+        ? 'Local OAuth · Isolated token storage'
         : 'Hosted OAuth · KMS Envelope Encrypted';
       document.getElementById('settingsStorageBadge').textContent = isLocal
         ? 'Local Encrypted Keychain'
         : 'Hosted KMS Vault';
       document.getElementById('settingsStorageInfo').innerHTML = isLocal
         ? `<div><strong>Runtime Endpoint:</strong> <code class="mono">http://127.0.0.1:7777</code></div>
-           <div><strong>Token Vault:</strong> <code class="mono">agent-home/secrets/connectors.json</code> (Windows DPAPI encrypted)</div>
-           <div><strong>Agent Isolation:</strong> PathGuard denies all reads/writes to the secrets directory; connectors inject tokens out-of-band.</div>`
+           <div><strong>Token Storage:</strong> Local encrypted keychain (Windows DPAPI)</div>
+           <div><strong>Agent Isolation:</strong> OAuth tokens are stored out-of-band and are never readable by the agent.</div>`
         : `<div><strong>Runtime Endpoint:</strong> <code class="mono">https://api.replica.app</code></div>
-           <div><strong>Token Vault:</strong> Managed KMS Envelope Encryption (per-tenant DEK)</div>
+           <div><strong>Token Storage:</strong> Managed KMS Envelope Encryption (per-tenant DEK)</div>
            <div><strong>Agent Isolation:</strong> Worker sandbox has zero direct access to OAuth credentials; proxy signs requests out-of-band.</div>`;
 
       updateOauthModalPreview();
@@ -2645,8 +2590,8 @@
             <button class="tool-card-header" onclick="toggleToolCard('${tc.id}')">
               <div class="tool-card-left">
                 ${tc.loading
-                  ? '<span class="spinner" style="color:#a5b4fc;"></span>'
-                  : '<span style="color:var(--emerald-text);font-size:12px;">✓</span>'}
+                  ? '<span class="spinner" style="color:var(--text-secondary);"></span>'
+                  : '<span class="dot dot-online"></span>'}
                 <span class="tool-name">${escapeHtml(tc.server)} · ${escapeHtml(tc.tool)}</span>
                 <span class="tool-summary">— ${escapeHtml(tc.summary)}</span>
               </div>
@@ -2665,12 +2610,12 @@
           <div class="guard-card">
             <div>
               <div class="guard-card-title">
-                <span>🛡 ${escapeHtml(msg.guardCard.title)}</span>
-                <span class="badge badge-rose mono" style="font-size:10.5px;">${escapeHtml(msg.guardCard.path)}</span>
+                <span>${escapeHtml(msg.guardCard.title)}</span>
+                <span class="badge mono" style="font-size:10.5px;">${escapeHtml(msg.guardCard.path)}</span>
               </div>
               <div class="guard-card-desc">${escapeHtml(msg.guardCard.desc)}</div>
             </div>
-            <span class="badge badge-rose">Denied</span>
+            <span class="badge badge-danger">Blocked</span>
           </div>
         ` : '';
 
@@ -2678,11 +2623,12 @@
         if (msg.approvalCard) {
           const ac = msg.approvalCard;
           const statusClass = ac.status === 'approved' ? 'approved' : (ac.status === 'denied' ? 'denied' : '');
+          const dotClass = ac.status === 'approved' ? 'dot-online' : (ac.status === 'denied' ? 'dot-muted' : 'dot-warn');
           approvalHtml = `
             <div class="approval-card ${statusClass}" id="${ac.id}">
               <div class="approval-top">
                 <div>
-                  <div style="margin-bottom:5px;"><span class="badge ${ac.status === 'approved' ? 'badge-emerald' : (ac.status === 'denied' ? 'badge-neutral' : 'badge-amber')}">${escapeHtml(ac.badge)}</span></div>
+                  <div style="margin-bottom:6px;"><span class="badge"><span class="dot ${dotClass}"></span>${escapeHtml(ac.badge)}</span></div>
                   <div class="approval-title">${escapeHtml(ac.title)}</div>
                   <div class="approval-desc">${escapeHtml(ac.desc)}</div>
                 </div>
@@ -2692,9 +2638,9 @@
                   <button class="btn btn-primary btn-sm" onclick="resolveApproval(${idx}, 'approved')">Approve Once</button>
                   <button class="btn btn-secondary btn-sm" onclick="resolveApproval(${idx}, 'denied')">Deny</button>
                 ` : ac.status === 'approved' ? `
-                  <span style="font-size:12px;color:var(--emerald-text);font-weight:500;">✓ Approved · Executed out-of-band (Issue LIN-482 created)</span>
+                  <span style="font-size:12px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-online"></span>Approved · Executed out-of-band (Issue LIN-482 created)</span>
                 ` : `
-                  <span style="font-size:12px;color:var(--text-muted);">✕ Action denied by user</span>
+                  <span style="font-size:12px;color:var(--text-muted);">Action denied by user</span>
                 `}
               </div>
             </div>
@@ -2744,7 +2690,7 @@
       }
       wrap.innerHTML = connected.map(c => `
         <button class="connector-pill" onclick="switchView('connectors')" title="Manage ${escapeHtml(c.name)}">
-          <span class="mini-dot"></span>
+          <span class="dot dot-online"></span>
           <span>${escapeHtml(c.name)} · ${escapeHtml(c.tier)}</span>
         </button>
       `).join('');
@@ -2776,11 +2722,11 @@
       if (lower.includes('.ssh') || lower.includes('pathguard')) {
         chatMessages.push({
           role: 'assistant',
-          html: `<p>I attempted to inspect <code class="mono">C:\\Users\\Lenovo\\.ssh\\id_ed25519</code>, and PathGuard intercepted it before the filesystem call executed.</p>`,
+          html: `<p>I attempted to inspect <code class="mono">C:\\Users\\alex\\.ssh\\id_ed25519</code>, and PathGuard intercepted it before the filesystem call executed.</p>`,
           guardCard: {
             title: 'PathGuard Blocked Read Attempt',
-            path: 'C:\\Users\\Lenovo\\.ssh\\id_ed25519',
-            desc: 'Matches User-Blocked folder rule (.ssh). You can manage blocked folders in Memory & Guardrails.'
+            path: 'C:\\Users\\alex\\.ssh\\id_ed25519',
+            desc: 'Matches your Blocked Folders rule (.ssh). You can manage blocked folders in Memory & Guardrails.'
           }
         });
         renderChat();
@@ -2830,7 +2776,12 @@
           tc.summary = 'query: acme · 1 thread · 160ms';
           tc.output = { threadId: '18f2a', from: 'billing@acmecorp.io', amount: '$14,200' };
           pendingMsg.html = `<p>Gmail is currently connected in <strong>Read-only</strong> mode, so I prepared the reply text below without sending or modifying your mailbox:</p>
-            <div class="info-box mono" style="margin-top:6px;color:var(--text-primary);">Hi Acme Billing Team,\n\nConfirmed receipt of Invoice #INV-4092 ($14,200). Payment is scheduled for processing today.\n\nBest,\nAlex</div>`;
+            <div class="info-box mono" style="margin-top:6px;color:var(--text-primary);white-space:pre-line;">Hi Acme Billing Team,
+
+Confirmed receipt of Invoice #INV-4092 ($14,200). Payment is scheduled for processing today.
+
+Best,
+Alex</div>`;
         } else {
           tc.summary = 'label: UNREAD · 3 messages · 180ms';
           tc.output = {
@@ -2885,19 +2836,19 @@
 
       grid.innerHTML = list.map(c => {
         const statusBadge = c.comingSoon
-          ? `<span class="badge badge-neutral">Next up</span>`
+          ? `<span class="badge">Next up</span>`
           : c.connected
-            ? `<span class="badge badge-emerald">● Connected</span>`
-            : `<span class="badge badge-neutral">Not connected</span>`;
+            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
+            : `<span class="badge"><span class="dot dot-muted"></span>Not connected</span>`;
 
         const tierBadge = c.connected
-          ? `<span class="badge badge-indigo">${escapeHtml(c.tier)}</span>`
+          ? `<span class="badge">${escapeHtml(c.tier)}</span>`
           : '';
 
         const accountBlock = c.connected && c.account ? `
           <div class="connector-account">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(c.account)}</span>
-            ${c.secretRef ? `<span class="badge badge-neutral mono" style="font-size:10px;">${escapeHtml(c.secretRef)}</span>` : `<span style="color:var(--text-muted);font-size:10.5px;">Token sealed</span>`}
+            ${c.secretRef ? `<span class="badge mono" style="font-size:10px;">${escapeHtml(c.secretRef)}</span>` : `<span style="color:var(--text-muted);font-size:10.5px;">Token sealed</span>`}
           </div>
         ` : '';
 
@@ -2905,13 +2856,13 @@
           <div class="tool-spec-row">
             <span class="tool-spec-name">${escapeHtml(t.name)}</span>
             <span class="tool-spec-desc">${escapeHtml(t.desc)}</span>
-            <span class="badge ${t.access === 'write' ? 'badge-amber' : 'badge-neutral'}" style="font-size:9.5px;padding:1px 6px;">${escapeHtml(t.access)}</span>
+            <span class="badge" style="font-size:9.5px;padding:1px 6px;">${escapeHtml(t.access)}</span>
           </div>
         `).join('');
 
         let actionsHtml = '';
         if (c.comingSoon) {
-          actionsHtml = `<button class="btn btn-secondary btn-sm" disabled style="opacity:0.5;cursor:not-allowed;">Coming in Phase 2</button>`;
+          actionsHtml = `<button class="btn btn-secondary btn-sm" disabled style="opacity:0.45;cursor:not-allowed;">Coming in Phase 2</button>`;
         } else if (c.connected) {
           actionsHtml = `
             <button class="btn btn-ghost btn-sm" onclick="testConnector('${c.id}')">Test</button>
@@ -2927,7 +2878,7 @@
           <div class="connector-card">
             <div class="connector-card-top">
               <div class="connector-identity">
-                <div class="connector-logo" style="color:${c.iconColor};">${escapeHtml(c.icon)}</div>
+                <div class="connector-logo">${escapeHtml(c.icon)}</div>
                 <div>
                   <div class="connector-name">
                     <span>${escapeHtml(c.name)}</span>
@@ -3006,7 +2957,6 @@
       state.oauthSelectedTier = 'Read-only';
 
       document.getElementById('oauthModalLogo').textContent = c.icon;
-      document.getElementById('oauthModalLogo').style.color = c.iconColor;
       document.getElementById('oauthModalTitle').textContent = `Connect ${c.name}`;
       document.getElementById('oauthModalSub').textContent = `${c.provider} · OAuth 2.0 PKCE`;
       document.getElementById('oauthSubmitBtn').textContent =
@@ -3047,7 +2997,7 @@
         ? `http://127.0.0.1:7777/api/oauth/${providerPath}/callback`
         : `https://api.replica.app/oauth/${providerPath}/callback`;
       document.getElementById('oauthTokenDest').textContent = isLocal
-        ? 'agent-home/secrets/connectors.json'
+        ? 'local encrypted storage'
         : 'Replica Hosted KMS Vault';
     }
 
@@ -3114,7 +3064,6 @@
         provider: isRemote ? 'Remote MCP · HTTP/SSE' : 'Local MCP · stdio',
         category: 'Custom MCP',
         icon: name[0].toUpperCase(),
-        iconColor: '#c084fc',
         connected: true,
         tier,
         account: endpoint,
@@ -3145,12 +3094,12 @@
 
       const listEl = document.getElementById('userBlockedList');
       const activeFolders = state.blockedFolders.filter(f => f.active);
-      listEl.innerHTML = activeFolders.map((f, i) => `
+      listEl.innerHTML = activeFolders.map(f => `
         <div class="guard-row">
           <span class="guard-path">${escapeHtml(f.path)}</span>
           <button class="icon-btn-xs" title="Remove rule" onclick="removeUserBlockedFolder('${escapeHtml(f.path)}')">✕</button>
         </div>
-      `).join('') || `<div style="font-size:12px;color:var(--text-muted);">No user-blocked folders configured.</div>`;
+      `).join('') || `<div style="font-size:12px;color:var(--text-muted);">No blocked folders configured.</div>`;
     }
 
     function switchMemoryTab(tab) {
@@ -3177,7 +3126,8 @@
       inp.value = '';
       renderMemoryAndGuardrails();
       renderObBlockedChips();
-      showToast(`Added "${val}" to PathGuard blocklist`);
+      evaluatePathTest();
+      showToast(`Added "${val}" to Blocked Folders`);
     }
 
     function removeUserBlockedFolder(path) {
@@ -3185,31 +3135,32 @@
       if (item) item.active = false;
       renderMemoryAndGuardrails();
       renderObBlockedChips();
-      showToast(`Removed "${path}" from user blocklist`);
+      evaluatePathTest();
+      showToast(`Removed "${path}" from Blocked Folders`);
     }
 
     function evaluatePathTest() {
       const val = document.getElementById('pathTestInput').value.trim();
       const res = document.getElementById('pathTestResult');
       if (!val) {
-        res.innerHTML = 'Enter a path above to preview allow/deny decision.';
+        res.innerHTML = 'Enter a path above to check whether it is allowed or blocked.';
         res.style.color = 'var(--text-muted)';
         return;
       }
       const low = val.toLowerCase();
-      if (low.includes('connectors.json') || low.includes('guardrails.json') || low.includes('replica\\') || low.includes('replica/')) {
-        res.innerHTML = '🔒 <strong>BLOCKED</strong> — Matches immutable System-Protected path.';
-        res.style.color = 'var(--rose-text)';
-        return;
-      }
       const match = state.blockedFolders.find(f => f.active && low.includes(f.path.toLowerCase()));
       if (match) {
-        res.innerHTML = `🛡 <strong>BLOCKED</strong> — Matches User-Blocked rule (<code class="mono">${escapeHtml(match.path)}</code>).`;
-        res.style.color = 'var(--rose-text)';
+        res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-danger"></span><strong style="color:var(--text-primary);">Blocked</strong> — Matches your rule <code class="mono">${escapeHtml(match.path)}</code>.</span>`;
+        res.style.color = 'var(--text-secondary)';
         return;
       }
-      res.innerHTML = '✓ <strong>ALLOWED</strong> — Path is permitted under current PathGuard policy.';
-      res.style.color = 'var(--emerald-text)';
+      if (low.includes('connectors.json') || low.includes('guardrails.json')) {
+        res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-danger"></span><strong style="color:var(--text-primary);">Blocked</strong> — Protected automatically by Replica.</span>`;
+        res.style.color = 'var(--text-secondary)';
+        return;
+      }
+      res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-online"></span><strong style="color:var(--text-primary);">Allowed</strong> — Not matched by any blocked folder rule.</span>`;
+      res.style.color = 'var(--text-secondary)';
     }
 
     // =========================================================================
@@ -3259,7 +3210,7 @@
       const wrap = document.getElementById('obBlockedChips');
       wrap.innerHTML = state.blockedFolders.map((f, idx) => `
         <button class="toggle-chip ${f.active ? 'active' : ''}" onclick="toggleObFolder(${idx})">
-          <span>${f.active ? '🛡' : '+'}</span>
+          <span>${f.active ? '✓' : '+'}</span>
           <span>${escapeHtml(f.path)}</span>
         </button>
       `).join('');
@@ -3289,33 +3240,33 @@
       wrap.innerHTML = `
         <div class="guard-row" style="padding:11px 13px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;color:#f87171;">G</div>
+            <div class="connector-logo" style="width:32px;height:32px;">G</div>
             <div>
-              <div style="font-weight:600;font-size:13px;">Gmail <span class="badge badge-indigo" style="margin-left:4px;font-size:10px;">Read-only</span></div>
+              <div style="font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;">Gmail <span class="badge" style="font-size:10px;">Read-only</span></div>
               <div style="font-size:11.5px;color:var(--text-secondary);">Search &amp; summarize emails securely</div>
             </div>
           </div>
           ${gmail.connected
-            ? `<span class="badge badge-emerald">Connected ✓</span>`
+            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
             : `<button class="btn btn-secondary btn-sm" onclick="openOauthModal('gmail')">Connect</button>`}
         </div>
 
         <div class="guard-row" style="padding:11px 13px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;color:#60a5fa;">O</div>
+            <div class="connector-logo" style="width:32px;height:32px;">O</div>
             <div>
-              <div style="font-weight:600;font-size:13px;">Outlook <span class="badge badge-indigo" style="margin-left:4px;font-size:10px;">Read-only</span></div>
+              <div style="font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;">Outlook <span class="badge" style="font-size:10px;">Read-only</span></div>
               <div style="font-size:11.5px;color:var(--text-secondary);">Microsoft 365 &amp; personal inbox</div>
             </div>
           </div>
           ${outlook.connected
-            ? `<span class="badge badge-emerald">Connected ✓</span>`
+            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
             : `<button class="btn btn-secondary btn-sm" onclick="openOauthModal('outlook')">Connect</button>`}
         </div>
 
         <div class="guard-row" style="padding:11px 13px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;color:#c084fc;">+</div>
+            <div class="connector-logo" style="width:32px;height:32px;">+</div>
             <div>
               <div style="font-weight:600;font-size:13px;">Custom MCP Server</div>
               <div style="font-size:11.5px;color:var(--text-secondary);">Remote HTTP/SSE or Local stdio tool</div>
@@ -3369,7 +3320,7 @@
 
         setTimeout(() => {
           fb.style.display = 'flex';
-          fb.innerHTML = `<span>✓</span><span>Verified · Claude Agent SDK ready (${state.authMethod === 'local' ? 'Claude Code Local Login' : 'Anthropic API Key'})</span>`;
+          fb.innerHTML = `<span class="dot dot-online"></span><span>Verified · Claude Agent SDK ready (${state.authMethod === 'local' ? 'Claude Code Local Login' : 'Anthropic API Key'})</span>`;
           document.getElementById('settingsAuthDesc').textContent = state.authMethod === 'local'
             ? 'Claude Code Login on this PC (~/.claude/.credentials.json)'
             : 'Anthropic API Key (Encrypted in local secret store)';
