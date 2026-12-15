@@ -344,12 +344,12 @@
       z-index: 18;
     }
     .spatial-zone.zone-left {
-      left: 28px;
-      width: 268px;
+      left: 24px;
+      width: clamp(290px, 24vw, 368px);
     }
     .spatial-zone.zone-right {
-      right: 28px;
-      width: 248px;
+      right: 24px;
+      width: clamp(290px, 24vw, 368px);
     }
     .zone-header {
       display: flex;
@@ -387,26 +387,26 @@
     }
     .node-entity.leaving { opacity: 0; transform: scale(0.96); pointer-events: none; }
 
-    /* 1. RUNNING CURRENT — Dashed translucent orbital pill + live hairline progress */
+    /* 1. RUNNING CURRENT — Sleek translucent dashed capsule + live hairline progress */
     .entity-running { width: 100%; }
     .running-core {
       position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 5px;
-      padding: 12px 18px 13px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 50% 35%, rgba(102, 107, 224, 0.13), rgba(14, 16, 22, 0.72) 76%);
-      border: 1px dashed rgba(138, 144, 240, 0.36);
+      align-items: stretch;
+      text-align: left;
+      gap: 6px;
+      padding: 12px 15px 13px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 20%, rgba(102, 107, 224, 0.13), rgba(14, 16, 22, 0.76) 78%);
+      border: 1px dashed rgba(138, 144, 240, 0.34);
       backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
       transition: border-color 0.22s ease, background 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .entity-running:hover .running-core {
       border-color: rgba(154, 160, 248, 0.72);
-      background: radial-gradient(circle at 50% 35%, rgba(102, 107, 224, 0.2), rgba(18, 20, 28, 0.88) 78%);
+      background: radial-gradient(circle at 20% 20%, rgba(102, 107, 224, 0.2), rgba(18, 20, 28, 0.9) 80%);
       transform: translateY(-2px);
     }
     .entity-running.just-arrived .running-core {
@@ -417,34 +417,33 @@
     .running-kind {
       font-family: var(--font-mono);
       font-size: 9.5px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #a8aef2;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
     .running-title {
       font-size: 13.5px;
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--text-primary);
-      line-height: 1.25;
-      max-width: 196px;
+      line-height: 1.28;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .running-telemetry {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-secondary);
-      max-width: 196px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .running-progress-track {
-      width: 112px;
+      width: 100%;
       height: 2.5px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
@@ -1147,7 +1146,7 @@
       .aperture-chat-pane { min-height: 360px; }
     }
 
-    /* Center 3D Living Replica Orb (True center of gravity, generous vertical air) */
+    /* Center 3D Living Replica Orb (Gracefully adapts height when live chat is active) */
     .orb-center {
       flex: 1;
       min-height: 0;
@@ -1155,39 +1154,98 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       position: relative;
-      padding: 12px 0;
+      padding: 8px 0;
+      transition: flex 0.34s cubic-bezier(0.16, 1, 0.3, 1), padding 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .presence-column.in-chat .orb-center {
+      flex: 0 0 auto;
+      padding: 4px 0 0;
     }
     .avatar-orb-btn {
-      width: 236px;
-      height: 236px;
+      width: 228px;
+      height: 228px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        width 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
+    }
+    .presence-column.in-chat .avatar-orb-btn,
+    .presence-column.in-chat .avatar-canvas {
+      width: 142px;
+      height: 142px;
     }
     .avatar-orb-btn:hover { transform: scale(1.03); }
     .avatar-orb-btn:active { transform: scale(0.975); }
-    .avatar-canvas { width: 236px; height: 236px; display: block; }
+    .avatar-canvas {
+      width: 228px;
+      height: 228px;
+      display: block;
+      transition: width 0.34s cubic-bezier(0.16, 1, 0.3, 1), height 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
     .orb-whisper {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       letter-spacing: -0.005em;
       text-align: center;
-      min-height: 21px;
+      min-height: 19px;
       transition: opacity 0.18s ease;
     }
 
-    /* Bottom Conversation Area + Talk Bar (Nothing underneath the Talk Bar!) */
+    /* Persistent, Scrollable Live Conversation Stream (No fleeting x popup!) */
+    .home-thread {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      padding: 14px 6px 10px;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: auto;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 18px, black 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18px, black 100%);
+    }
+    .presence-column.in-chat .home-thread {
+      display: flex;
+    }
+    .home-msg-replica {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 92%;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-primary);
+      animation: fadeUp 0.18s ease-out;
+    }
+    .home-msg-replica ul {
+      margin: 6px 0 2px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .home-msg-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Talk Bar (Nothing underneath the Talk Bar!) */
     .bottom-dock {
       width: 100%;
       max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .main-reply-box {
@@ -1795,8 +1853,8 @@
           <!-- Serene spatial visibility pill (lets user hide/show floating entities anytime) -->
           <button class="ready-tuck-pill" id="readyTuckPill" onclick="toggleShelfCollapsed()" title="Toggle floating tasks on the Home stage"></button>
 
-          <!-- Primary Presence Column: Permanently Dead-Center 3D Orb + Talk Bar -->
-          <div class="presence-column">
+          <!-- Primary Presence Column: Permanently Dead-Center 3D Orb + Live Chat + Talk Bar -->
+          <div class="presence-column" id="presenceColumn">
             <div class="orb-center">
               <button class="avatar-orb-btn" id="mainOrbBtn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
                 <canvas class="avatar-canvas" id="mainAvatarCanvas" width="472" height="472"></canvas>
@@ -1804,19 +1862,11 @@
               <div class="orb-whisper" id="orbWhisper">Hey Alex</div>
             </div>
 
-            <!-- Main Conversation Reply + Clean Bottom Talk Bar (NOTHING underneath!) -->
-            <div class="bottom-dock">
-              <div class="main-reply-box" id="mainReplyBox">
-                <div class="main-reply-head">
-                  <span style="display:inline-flex;align-items:center;gap:8px;">
-                    <span class="voice-bars" id="replyVoiceBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
-                    <span id="replyHeaderLabel">Replica</span>
-                  </span>
-                  <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:5px;" onclick="dismissMainReply()">✕</button>
-                </div>
-                <div class="main-reply-body" id="mainReplyBody"></div>
-              </div>
+            <!-- Real, Persistent Scrollable Live Conversation with Replica -->
+            <div class="home-thread" id="homeThread" aria-label="Live conversation with Replica"></div>
 
+            <!-- Clean Bottom Talk Bar (NOTHING underneath!) -->
+            <div class="bottom-dock">
               <div class="command-pill">
                 <input
                   type="text"
@@ -2323,6 +2373,7 @@
       obStep: 1,
       speakTimer: null,
       listenTimer: null,
+      homeMessages: [],
 
       memoryText: `# Personal Notes\n\n- Keep email summaries brief and list due dates first.\n- Reviewing Q4 vendor invoices before Friday.\n- Acme Corp renewal quote ($14,200) needs approval.`,
 
@@ -2445,7 +2496,7 @@
         },
         {
           id: 'task-5',
-          title: 'Weekly inbox scan',
+          title: 'Weekly inbox triage',
           group: 'running',
           inQueue: false,
           statusLabel: 'Working',
@@ -2458,6 +2509,57 @@
           ],
           messages: [
             { role: 'replica', text: 'Scanning both inboxes from the past 7 days to make sure nothing slipped through.' }
+          ]
+        },
+        {
+          id: 'task-6',
+          title: 'Q1 vendor renewal research',
+          group: 'running',
+          inQueue: false,
+          statusLabel: 'Working',
+          progress: 66,
+          line: 'Comparing Northstar & Acme renewal pricing tiers…',
+          source: 'Gmail + Web',
+          steps: [
+            'Pulled Northstar and Acme quote PDFs from Gmail',
+            'Normalizing seat counts and annual discount tiers…'
+          ],
+          messages: [
+            { role: 'replica', text: 'I\'m comparing the Northstar and Acme quotes side-by-side so you have a clear recommendation before Friday.' }
+          ]
+        },
+        {
+          id: 'task-7',
+          title: 'Thursday sync brief',
+          group: 'running',
+          inQueue: false,
+          statusLabel: 'Working',
+          progress: 38,
+          line: 'Pulling Elena\'s agenda & 3 open action items…',
+          source: 'Outlook + Memory',
+          steps: [
+            'Read Elena\'s agenda email in Outlook',
+            'Cross-referencing open items from your Personal Notes…'
+          ],
+          messages: [
+            { role: 'replica', text: 'Putting together a crisp 1-page brief for Thursday\'s sync with Elena.' }
+          ]
+        },
+        {
+          id: 'task-8',
+          title: 'Client proposal draft',
+          group: 'running',
+          inQueue: false,
+          statusLabel: 'Working',
+          progress: 22,
+          line: 'Drafting executive summary for Meridian kickoff…',
+          source: 'Claude',
+          steps: [
+            'Reviewed Meridian scope notes from last week',
+            'Drafting executive summary and timeline milestones…'
+          ],
+          messages: [
+            { role: 'replica', text: 'Drafting the Meridian kickoff proposal in your usual concise tone.' }
           ]
         }
       ],
@@ -3160,7 +3262,10 @@
             onmouseleave="clearReadyHover()"
           >
             <div class="running-core">
-              <div class="running-kind"><span class="dot dot-pulse"></span><span>Running · ${pct}%</span></div>
+              <div class="running-kind">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-pulse"></span><span>Running · ${pct}%</span></span>
+                <span style="color:var(--text-muted);text-transform:none;letter-spacing:0;">${esc(item.source)}</span>
+              </div>
               <div class="running-title">${esc(item.title)}</div>
               <div class="running-telemetry">${esc(item.line)}</div>
               <div class="running-progress-track"><div class="running-progress-fill" style="width:${pct}%"></div></div>
@@ -3338,32 +3443,52 @@
     }
 
     // =========================================================================
-    // MAIN REPLICA CONVERSATION (CLEANLY BETWEEN ORB AND TALK BAR)
+    // PERSISTENT LIVE CONVERSATION WITH REPLICA (CENTER COLUMN)
     // =========================================================================
+    function renderHomeChat() {
+      const col = document.getElementById('presenceColumn');
+      const thread = document.getElementById('homeThread');
+      if (!col || !thread) return;
+
+      const hasMsgs = state.homeMessages.length > 0;
+      col.classList.toggle('in-chat', hasMsgs);
+      if (!hasMsgs) {
+        thread.innerHTML = '';
+        return;
+      }
+
+      thread.innerHTML = state.homeMessages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`;
+        }
+        const isSpeaking = m.speaking && idx === state.homeMessages.length - 1;
+        return `
+          <div class="home-msg-replica">
+            <div class="home-msg-meta">
+              ${isSpeaking ? `<span class="voice-bars" style="display:inline-flex;"><span></span><span></span><span></span><span></span></span><span>Speaking locally</span>` : `<span>${esc(state.name)}</span>`}
+            </div>
+            <div>${m.html}</div>
+          </div>
+        `;
+      }).join('');
+      thread.scrollTop = thread.scrollHeight;
+    }
+
     function showMainReply(html, speaking) {
-      const box = document.getElementById('mainReplyBox');
-      const bars = document.getElementById('replyVoiceBars');
-      const lbl = document.getElementById('replyHeaderLabel');
-      document.getElementById('mainReplyBody').innerHTML = html;
-      bars.style.display = speaking ? 'inline-flex' : 'none';
-      lbl.textContent = speaking ? 'Speaking · Local neural voice preview' : state.name;
-      box.classList.toggle('speaking', !!speaking);
-      box.classList.add('visible');
+      state.homeMessages.forEach(m => { m.speaking = false; });
+      const msg = { role: 'replica', html, speaking: !!speaking };
+      state.homeMessages.push(msg);
+      renderHomeChat();
 
       if (speaking) {
         if (state.speakTimer) clearTimeout(state.speakTimer);
         setAvatarState('speaking', 'Speaking locally…');
         state.speakTimer = setTimeout(() => {
-          box.classList.remove('speaking');
-          lbl.textContent = state.name;
+          msg.speaking = false;
+          renderHomeChat();
           if (state.avatarState === 'speaking') setAvatarState('idle');
         }, 4200);
       }
-    }
-
-    function dismissMainReply() {
-      document.getElementById('mainReplyBox').classList.remove('visible', 'speaking');
-      if (state.avatarState === 'speaking') setAvatarState('idle');
     }
 
     function submitHomeCommand() {
@@ -3372,6 +3497,9 @@
       if (!text) return;
       inp.value = '';
 
+      state.homeMessages.push({ role: 'user', text });
+      renderHomeChat();
+
       state.avatarPulseBoost = 1;
       setAvatarState('thinking', 'Thinking…');
 
@@ -3379,12 +3507,12 @@
         const low = text.toLowerCase();
         if (low.includes('running') || low.includes('pending') || low.includes('tasks') || low.includes('going on')) {
           const running = state.tasks.filter(t => t.group === 'running');
-          const ready = state.tasks.filter(t => t.group === 'ready' || t.group === 'initiative');
+          const ready = state.tasks.filter(t => t.inQueue && (t.group === 'ready' || t.group === 'initiative'));
           const html = `
-            <p>Here's what's going on right now:</p>
+            <p>Here's what's active right now:</p>
             <ul>
               ${running.map(t => `<li><strong>${esc(t.title)}</strong> — ${esc(t.line)} <span style="color:var(--text-muted);">(${esc(t.source)})</span></li>`).join('')}
-              ${ready.length ? `<li>Plus <strong>${ready.length} ${ready.length === 1 ? 'item' : 'items'}</strong> waiting in your Ready shelf on the right.</li>` : ''}
+              ${ready.length ? `<li>Plus <strong>${ready.length} ${ready.length === 1 ? 'item' : 'items'}</strong> waiting for you on the left.</li>` : ''}
             </ul>
           `;
           setAvatarState('idle');
@@ -3400,7 +3528,13 @@
           return;
         }
 
-        // Dispatch as an active Working task visible immediately in the Working section
+        if (low.includes('hey') || low.includes('hello') || low.includes('hi ') || low === 'hi' || low.includes('how are you')) {
+          setAvatarState('idle');
+          showMainReply(`<p>Hey Alex — everything's calm and moving smoothly. Ask me anything, or hand me something to run in the background.</p>`, state.voiceReply);
+          return;
+        }
+
+        // Dispatch as an active Running task right into the Right Zone while keeping live chat intact!
         const newTask = {
           id: 'task-' + Date.now(),
           title: text,
@@ -3411,7 +3545,7 @@
           line: 'Picked up — analyzing context & steps…',
           source: ENGINES[state.engine].name,
           steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working in the background…'],
-          messages: [{ role: 'replica', text: `I started "${text}". You can follow it under In the loop now, and I'll move it to Ready as soon as it's done.` }]
+          messages: [{ role: 'replica', text: `I started "${text}". You can follow it under Running on the right, and I'll move it to Ready on the left as soon as it's done.` }]
         };
         state.tasks.unshift(newTask);
         state.freshItemId = newTask.id;
@@ -3419,8 +3553,8 @@
         playPing('working');
         requestAnimationFrame(() => launchOrbTransfer('fromDock', newTask.id, 'indigo'));
         setAvatarState('idle');
-        showMainReply(`<p>On it — I've pulled <strong>${esc(text)}</strong> into the loop. Watch it live on the right, and I'll ping you the moment it's ready.</p>`, state.voiceReply);
-      }, 650);
+        showMainReply(`<p>On it — I've spun up <strong>${esc(text)}</strong> under <strong>Running</strong> on the right. I'll ping you and move it to the left as soon as it's ready.</p>`, state.voiceReply);
+      }, 600);
     }
 
     // =========================================================================
