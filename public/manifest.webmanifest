@@ -1,0 +1,9 @@
+{
+  "name": "Replica",
+  "short_name": "Replica",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#161c26",
+  "theme_color": "#161c26",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

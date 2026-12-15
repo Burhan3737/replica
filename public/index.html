@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#161c26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<title>Replica</title>
+<style>
+  :root {
+    --night: #161c26;      /* base */
+    --deck: #1f2733;       /* raised surfaces */
+    --paper: #e9e3d6;      /* primary text */
+    --fog: #8d96a3;        /* secondary text */
+    --amber: #f0b54a;      /* the line: agent alive */
+    --ink: #2b3552;        /* owner's messages */
+    --rose: #ee7470;       /* blocked / stop */
+    --wire-x: 18px;
+    --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--paper); }
+  body { font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  .app { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100dvh; max-width: 760px; margin: 0 auto; }
+
+  header {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: calc(14px + env(safe-area-inset-top)) 20px 12px;
+    border-bottom: 1px solid #ffffff12;
+  }
+  header h1 { margin: 0; font: 600 1.5rem/1.1 var(--serif); letter-spacing: 0.01em; }
+  .state { display: flex; align-items: center; gap: 8px; color: var(--fog); font-size: 0.875rem; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fog); }
+  .state[data-s="idle"] .dot { background: var(--amber); }
+  .state[data-s="busy"] .dot { background: var(--amber); box-shadow: 0 0 0 0 var(--amber); animation: ping 1.4s ease-out infinite; }
+  .state[data-s="off"] .dot { background: var(--rose); }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 #f0b54a88; } 100% { box-shadow: 0 0 0 10px #f0b54a00; } }
+
+  /* The line: a wire down the left; the agent speaks along it. */
+  .log {
+    --wire: #f0b54a55;
+    overflow-y: auto; padding: 16px 16px 24px calc(var(--wire-x) + 22px); overscroll-behavior: contain;
+    /* "local" makes the wire scroll with the conversation */
+    background: linear-gradient(var(--wire), var(--wire)) no-repeat local;
+    background-size: 2px 100%; background-position: var(--wire-x) 0;
+  }
+  .app[data-busy="1"] .log { --wire: var(--amber); }
+
+  .entry { position: relative; margin: 0 0 14px; max-width: 62ch; overflow-wrap: anywhere; }
+  .entry .from { display: block; color: var(--fog); font-size: 0.75rem; margin-bottom: 2px; }
+
+  .agent::before { /* node where a reply joins the wire */
+    content: ""; position: absolute; left: -28px; top: 0.45em;
+    width: 14px; height: 14px; border-radius: 50%; background: var(--night); border: 2px solid var(--amber);
+  }
+  .agent.error::before { border-color: var(--rose); }
+  .agent .body { white-space: pre-wrap; }
+  .agent .meta { color: var(--fog); font-size: 0.75rem; margin-top: 4px; }
+
+  .owner { margin-left: auto; width: fit-content; max-width: min(85%, 52ch); background: var(--ink); padding: 9px 13px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
+  .owner .from { color: #aab5d8; }
+
+  .tick { position: relative; margin: -6px 0 10px; font: 0.8125rem/1.4 var(--mono); color: var(--fog); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tick { overflow: visible; }
+  .tick span { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .tick::before { content: ""; position: absolute; left: -20px; top: 0.65em; width: 12px; height: 2px; background: #f0b54a88; }
+  .tick b { color: var(--paper); font-weight: 500; }
+  .tick.denied { color: var(--rose); white-space: normal; }
+  .tick.denied::before { background: var(--rose); }
+
+  .note { color: var(--fog); font-size: 0.8125rem; margin: 0 0 12px; }
+  .reply { color: var(--paper); background: var(--deck); border-radius: 10px; padding: 8px 12px; font-size: 0.875rem; white-space: pre-wrap; margin: 0 0 14px; max-width: 62ch; }
+
+  .agent :not(pre) > code, .reply code { overflow-wrap: anywhere; }
+  .agent code, .reply code { font: 0.875em var(--mono); background: #ffffff10; padding: 1px 5px; border-radius: 4px; }
+  .agent pre { font: 0.8125rem/1.45 var(--mono); background: var(--deck); padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: pre; }
+  .agent pre code { background: none; padding: 0; }
+  .agent a { color: var(--amber); }
+
+  .empty { color: var(--fog); margin-top: 18vh; max-width: 34ch; }
+  .empty strong { display: block; color: var(--paper); font: 600 1.25rem/1.3 var(--serif); margin-bottom: 6px; }
+
+  footer { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid #ffffff12; background: var(--night); }
+  .chips { display: flex; gap: 8px; margin-bottom: 8px; overflow-x: auto; }
+  .chip { flex: none; border: 1px solid #ffffff22; background: none; border-radius: 999px; padding: 4px 12px; font-size: 0.8125rem; color: var(--fog); cursor: pointer; }
+  .chip:active { background: var(--deck); }
+  .chip.stop { color: var(--rose); border-color: #ee747055; }
+  form.compose { display: flex; gap: 8px; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; min-height: 44px; max-height: 40vh; padding: 10px 12px;
+    background: var(--deck); border: 1px solid #ffffff1a; border-radius: 12px; outline: none;
+  }
+  textarea:focus { border-color: #f0b54a88; }
+  .send { height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--amber); color: #1b1404; font-weight: 600; cursor: pointer; }
+  .send:disabled { opacity: 0.5; }
+
+  /* Login */
+  .login { display: grid; place-content: center; height: 100dvh; padding: 24px; }
+  .login h1 { font: 600 2rem/1.1 var(--serif); margin: 0 0 8px; }
+  .login p { color: var(--fog); max-width: 36ch; margin: 0 0 20px; }
+  .login form { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+  .login input { height: 46px; padding: 0 12px; background: var(--deck); border: 1px solid #ffffff1a; border-radius: 10px; }
+  .login code { font-family: var(--mono); color: var(--paper); }
+  .login .err { color: var(--rose); font-size: 0.875rem; min-height: 1.3em; margin: 0; }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) { .state[data-s="busy"] .dot { animation: none; } }
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <h1>Replica</h1>
+  <p>Scan the QR code in Replica's terminal window on your PC, or paste the access token shown there. Need a new code? Type <code>/link</code> in that window.</p>
+  <form id="loginForm">
+    <input id="token" type="password" autocomplete="current-password" placeholder="Access token" aria-label="Access token" required>
+    <button class="send" type="submit">Log in</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <header>
+    <h1 id="name">Replica</h1>
+    <div class="state" id="state" data-s="off" aria-live="polite"><span class="dot"></span><span id="stateText">Connecting</span></div>
+  </header>
+  <main class="log" id="log" aria-live="polite"></main>
+  <footer>
+    <div class="chips">
+      <button class="chip" data-cmd="/status">Status</button>
+      <button class="chip stop" data-cmd="/stop">Stop</button>
+      <button class="chip" data-cmd="/new">New conversation</button>
+      <button class="chip" data-cmd="/memory">Memory</button>
+      <button class="chip" data-cmd="/blocked">Blocked folders</button>
+    </div>
+    <form class="compose" id="compose">
+      <textarea id="input" rows="1" placeholder="Message Replica" aria-label="Message"></textarea>
+      <button class="send" id="send" type="submit">Send</button>
+    </form>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const log = $("log");
+let agentName = "Replica";
+let busySince = 0, busyTimer = null, lastAgentEl = null;
+const SOURCE = { telegram: "Telegram", whatsapp: "WhatsApp", terminal: "the PC", web: "this app" };
+
+function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+// Small, safe Markdown subset: fenced code, inline code, bold, links.
+function md(text) {
+  const parts = text.split(/```[^\n]*\n?([\s\S]*?)```/g);
+  return parts.map((p, i) => {
+    if (i % 2) return `<pre><code>${esc(p.replace(/\n$/, ""))}</code></pre>`;
+    return esc(p)
+      .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }).join("");
+}
+
+function nearBottom() { return log.scrollHeight - log.scrollTop - log.clientHeight < 120; }
+function add(el) {
+  const stick = nearBottom();
+  log.querySelector(".empty")?.remove();
+  log.append(el);
+  if (stick) log.scrollTop = log.scrollHeight;
+  return el;
+}
+function el(tag, cls, html) { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; }
+function srcName(source) { return esc(String(SOURCE[source] ?? source)); }
+function fromLabel(source) { return source && source !== "web" ? `<span class="from">from ${srcName(source)}</span>` : ""; }
+
+function render(e) {
+  switch (e.kind) {
+    case "user": return add(el("div", "entry owner", fromLabel(e.source) + esc(e.text)));
+    case "tool": return add(el("div", "tick", `<span><b>${esc(e.name)}</b> ${esc(e.summary || "")}</span>`));
+    case "denied": return add(el("div", "tick denied", `Blocked: ${esc(e.reason)}`));
+    case "notice": return add(el("p", "note", esc(e.text)));
+    case "reply": return add(el("div", "reply", esc(e.text)));
+    case "done": {
+      const err = e.error && e.error !== "aborted";
+      const cost = typeof e.costUsd === "number" ? `${e.costUsd.toFixed(3)}` : "";
+      const meta = [cost, e.source && e.source !== "web" ? `to ${srcName(e.source)}` : ""].filter(Boolean).join(", ");
+      lastAgentEl = add(el("div", "entry agent" + (err ? " error" : ""), `<div class="body">${md(e.text)}</div>${meta ? `<div class="meta">${meta}</div>` : ""}`));
+      return lastAgentEl;
+    }
+  }
+}
+
+function setBusy(b) {
+  $("app").dataset.busy = b ? "1" : "0";
+  clearInterval(busyTimer);
+  if (b) {
+    busySince = busySince || Date.now();
+    const tick = () => setState("busy", `Working ${Math.round((Date.now() - busySince) / 1000)}s`);
+    tick(); busyTimer = setInterval(tick, 1000);
+  } else { busySince = 0; setState("idle", "On the line"); }
+}
+function setState(s, text) { $("state").dataset.s = s; $("stateText").textContent = text; }
+
+function showEmpty() {
+  if (!log.children.length) log.append(el("div", "empty", `<strong>Nothing yet today.</strong>Ask ${esc(agentName)} to do something on your PC. It remembers what matters between conversations.`));
+}
+
+function connect() {
+  const es = new EventSource("/api/events");
+  es.addEventListener("history", (m) => {
+    const { events, busy } = JSON.parse(m.data);
+    log.innerHTML = "";
+    events.forEach(render);
+    showEmpty();
+    log.scrollTop = log.scrollHeight;
+    setBusy(busy);
+  });
+  es.onmessage = (m) => {
+    const e = JSON.parse(m.data);
+    if (e.kind === "start") return setBusy(true);
+    if (e.kind === "done") setBusy(false);
+    render(e);
+  };
+  es.onerror = () => {
+    setState("off", "Reconnecting");
+    // If the session expired, EventSource keeps failing; re-check auth.
+    fetch("/api/me").then((r) => { if (r.status === 401) { es.close(); showLogin(); } });
+  };
+}
+
+async function send(text) {
+  text = text.trim();
+  if (!text) return;
+  const r = await fetch("/api/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+  if (r.status === 401) return showLogin();
+  if (!r.ok) render({ kind: "notice", text: `Message not sent: ${(await r.json()).error}` });
+}
+
+const input = $("input");
+input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
+input.addEventListener("keydown", (e) => {
+  // Enter sends on desktop; on phones the return key inserts a newline.
+  if (e.key === "Enter" && !e.shiftKey && matchMedia("(pointer: fine)").matches) { e.preventDefault(); $("compose").requestSubmit(); }
+});
+$("compose").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = input.value; input.value = ""; input.style.height = "auto";
+  send(t);
+});
+document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => send(b.dataset.cmd)));
+
+function showLogin(msg) {
+  $("app").hidden = true; $("login").hidden = false;
+  $("loginErr").textContent = msg || "";
+}
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: $("token").value }) });
+  if (r.ok) start();
+  else $("loginErr").textContent = r.status === 429 ? "Too many attempts. Try again in 10 minutes." : "That token doesn't match. Copy it again from the PC terminal.";
+});
+
+async function start() {
+  const r = await fetch("/api/me");
+  if (r.status === 401) return showLogin(new URLSearchParams(location.search).has("login") ? "That login link has expired or was already used. Type /link in the PC terminal for a new one, or paste the token." : "");
+  const me = await r.json();
+  agentName = me.name;
+  document.title = me.name; $("name").textContent = me.name; input.placeholder = `Message ${me.name}`;
+  history.replaceState(null, "", "/");
+  $("login").hidden = true; $("app").hidden = false;
+  connect();
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+.agentTempWork/
+# The agent's own home: config (bot tokens, API key), memory, logs. Never commit.
+agent-home/
+.env
+*.log
+test/.tmp/
+# Claude Code session files
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
