@@ -1,10 +1,38 @@
+# Dependencies & build output
 node_modules/
+dist/
+build/
+
+# Temporary agent/scratch work — NEVER commit
 .agentTempWork/
-# The agent's own home: config (bot tokens, API key), memory, logs. Never commit.
+
+# Personal runtime data: config, OAuth tokens, memory, logs, local DBs — NEVER commit
 agent-home/
+secrets/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Environment files & credentials — NEVER commit
 .env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*credentials*.json
+*client_secret*.json
+*oauth*token*.json
+tokens.json
+cookies.json
+
+# Logs & test temp files
 *.log
 test/.tmp/
-# Claude Code session files
-.claude/settings.local.json
-.claude/scheduled_tasks.lock
+
+# Local AI editor / session state
+.claude/
