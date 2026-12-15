@@ -45,11 +45,11 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 - **UI Philosophy:**
   - Simple, abstract, calm, monochrome-first design.
   - Hide internal/technical plumbing: no loud red/yellow alerts, no raw SDK jargon in main chrome, and no internal app folders exposed in Guardrails.
-- **Avatar-First, Sidebar-Free, Spatial Task Stage:**
-  - **No permanent left sidebar:** Open, spacious main canvas with a temporary top menu trigger for secondary views (`Workflows`, `Apps`, `Memory`, `History`, `Settings`).
+- **Avatar-First, Sidebar-Free, Serene Stage:**
+  - **No permanent left sidebar & no permanent task cards on Home:** Open, spacious main canvas centered on the Living Replica Avatar, talk bar, and a single whisper-quiet running indicator (`2 running quietly`). All tasks and secondary views (`Tasks`, `Workflows`, `Apps`, `Memory`, `History`, `Settings`) live behind a temporary top menu trigger.
   - **Living Replica Avatar centerpiece:** Interactive presence in the center of the main view reacting to idle, listening (local voice STT), thinking/dispatching, and speaking (toggleable local voice TTS).
-  - **Tasks front-and-center on the main stage:** Tasks organized directly in front of the user (*Needs Attention*, *Running*, *Backlog*) rather than hidden in a side drawer.
-  - **Task Inside View:** Clicking any task opens a focused view with Replica right beside the user to inspect progress, approve/decline, and talk specifically about that task, while the main view handles general conversation and bringing back old history on demand.
+  - **Calm "Returned to you" surfacing:** A calm **"Returned to you"** card surfaces *only* when a background task finishes or needs the user's eyes, offering `Dive in →` (into the focused Task Inside View) or `Later`.
+  - **Task Inside View:** Opening a surfaced or menu-selected task launches a focused view with Replica right beside the user to inspect progress, approve/decline, and talk specifically about that task, while the main view handles general conversation and bringing back old history on demand.
 - **Continuous Human-Like Stream (No Disposable Chat Threads):**
   - One continuous conversation with Replica (searchable history under the hood), with background tasks/projects dispatched silently and brought back to the user when finished so only the current focus is in view.
 - **Workflows Integrated into Core UI:**
@@ -58,6 +58,7 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
   - One Primary Engine talks to the user and can delegate specialized tasks (e.g., heavy coding or background routines) to other connected harnesses (Claude / OpenCode / Codex).
 - **Local Voice (STT + TTS):**
   - On-device speech-to-text dictation (user talking to Replica) and local text-to-speech talk-back (Replica speaking back) included as a core UX capability.
+  - **Researched Recommendation (zero-compile Windows/Node.js CPU stack):** `sherpa-onnx-node` (all-in-one prebuilt `win32-x64` runtime) running **Kokoro-82M** (Apache-2.0, ~90 MB `q8`, human-sounding neural TTS) + **NVIDIA Parakeet TDT 0.6B `int8`** (~640 MB, SOTA fast CPU STT; or **Moonshine Base** ~100 MB Lite Mode) + **Silero VAD** (~2 MB), with optional GPU sidecar (Chatterbox / Orpheus) later.
 
 ---
 
@@ -96,7 +97,7 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 ## 7. Open Questions & Decisions Tracker
 
 - [ ] Finalize UI & Workflows prototype (`docs/ui-design.html`)
-- [ ] Local Voice stack selection (e.g., on-device Whisper.cpp / Sherpa-ONNX for STT + Kokoro / Piper for TTS vs Web Speech fallback)
+- [ ] Local Voice stack selection — **Researched (ready for user sign-off):** `sherpa-onnx-node` (`win32-x64`) + Kokoro-82M TTS + Parakeet TDT 0.6B `int8` STT (or Moonshine Base Lite Mode) + Silero VAD; optional GPU sidecar (Chatterbox / Orpheus) later
 - [ ] First-ship deployment topology confirmation (Local PC first with `workspace_id` ready for 24/7 Family Server)
 - [ ] Personal OAuth app onboarding UX for Gmail & Outlook (local credentials helper vs future hosted verified OAuth)
 - [ ] Multi-engine delegation UX (automatic delegation by Primary Engine vs explicit user routing rules per task type)

@@ -10,7 +10,7 @@
   <style>
     :root {
       /* Calm obsidian monochrome palette with subtle luminous depth */
-      --bg-base: #0c0d10;
+      --bg-base: #0b0c0f;
       --bg-surface: #13151a;
       --bg-elevated: #1a1d24;
       --bg-hover: #21252e;
@@ -41,9 +41,8 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
-      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.72);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.74);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -72,20 +71,20 @@
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.09); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
 
-    /* Full-width Open Canvas Shell (ZERO permanent sidebar) */
+    /* Full-Width Open Atmospheric Canvas */
     .shell {
       display: flex;
       flex-direction: column;
       height: 100vh;
       width: 100vw;
       position: relative;
-      background: radial-gradient(640px 380px at 50% 10%, rgba(108, 114, 232, 0.085), transparent 72%), var(--bg-base);
+      background: radial-gradient(760px 480px at 50% 34%, rgba(108, 114, 232, 0.095), transparent 72%), var(--bg-base);
     }
 
     /* Floating Minimal Top Bar */
     .topbar {
-      height: 58px;
-      padding: 0 22px;
+      height: 60px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -102,7 +101,7 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 99px;
       background: rgba(26, 29, 36, 0.72);
       border: 1px solid var(--border-default);
@@ -110,12 +109,9 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--text-primary);
-      transition: background 0.14s, border-color 0.14s, transform 0.14s;
+      transition: background 0.14s, border-color 0.14s;
     }
-    .menu-trigger:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
+    .menu-trigger:hover { background: var(--bg-hover); border-color: var(--border-strong); }
     .brand-pip {
       width: 18px;
       height: 18px;
@@ -140,16 +136,8 @@
       color: var(--text-secondary);
       transition: all 0.14s ease;
     }
-    .pill-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-default);
-      color: var(--text-primary);
-    }
-    .pill-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--text-primary);
-    }
+    .pill-btn:hover { background: var(--bg-hover); border-color: var(--border-default); color: var(--text-primary); }
+    .pill-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--text-primary); }
 
     .dot {
       width: 6px;
@@ -160,12 +148,9 @@
     }
     .dot-active { background: var(--dot-active); }
     .dot-muted { background: var(--text-muted); }
-    .dot-pulse {
-      background: var(--text-primary);
-      animation: pulse 1.6s ease-in-out infinite;
-    }
+    .dot-pulse { background: var(--text-primary); animation: pulse 1.6s ease-in-out infinite; }
 
-    /* Floating Temporary Navigation Drawer (opens on Menu click, closes on select) */
+    /* Temporary Floating Top-Left Navigation Drawer */
     .nav-backdrop {
       position: fixed;
       inset: 0;
@@ -177,8 +162,8 @@
     .nav-backdrop.open { display: block; animation: fadeIn 0.14s ease-out; }
     .nav-popover {
       position: fixed;
-      top: 58px;
-      left: 22px;
+      top: 60px;
+      left: 24px;
       width: 248px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -207,6 +192,7 @@
     .nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
     .nav-item.active { background: var(--bg-active); color: var(--text-primary); }
     .nav-item-left { display: flex; align-items: center; gap: 10px; }
+    .nav-count { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
     .nav-divider { height: 1px; background: var(--border-subtle); margin: 6px 4px; }
     .nav-meta-row {
       display: flex;
@@ -217,7 +203,7 @@
       color: var(--text-muted);
     }
 
-    /* Views Container */
+    /* Views Host */
     .views-host {
       flex: 1;
       min-height: 0;
@@ -232,116 +218,99 @@
       min-height: 0;
       overflow-y: auto;
     }
-    .view.active { display: flex; animation: fadeIn 0.18s ease-out; }
+    .view.active { display: flex; animation: fadeIn 0.2s ease-out; }
 
     /* =====================================================================
-       HOME STAGE: LIVING AVATAR + FLOATING COMMAND BAR + TASKS IN FRONT
+       HOME: RADICALLY CALM, CENTERED LIVING AVATAR STAGE
        ===================================================================== */
-    .home-stage {
+    .home-center-stage {
+      flex: 1;
       width: 100%;
-      max-width: 940px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 6px 24px 56px;
+      padding: 0 24px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      justify-content: center;
+      gap: 22px;
     }
 
-    /* Living Replica Avatar Centerpiece */
     .avatar-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
-      padding-top: 4px;
+      gap: 14px;
     }
     .avatar-orb-btn {
       position: relative;
-      width: 152px;
-      height: 152px;
+      width: 204px;
+      height: 204px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .avatar-orb-btn:hover { transform: scale(1.035); }
+    .avatar-orb-btn:hover { transform: scale(1.03); }
     .avatar-orb-btn:active { transform: scale(0.97); }
     .avatar-canvas {
-      width: 152px;
-      height: 152px;
+      width: 204px;
+      height: 204px;
       display: block;
     }
-    .avatar-state-pill {
-      display: inline-flex;
+
+    .avatar-status-line {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.4;
+      max-width: 540px;
+    }
+    .avatar-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    /* Local Neural Voice Preview Bar (zero robotic browser speechSynthesis) */
+    .voice-live-bar {
+      display: none;
       align-items: center;
-      gap: 7px;
-      padding: 3px 11px;
+      gap: 10px;
+      padding: 6px 14px;
       border-radius: 99px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      letter-spacing: 0.01em;
-    }
-    .avatar-greeting {
-      font-size: 21px;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      max-width: 580px;
-      line-height: 1.35;
-    }
-    .avatar-subtitle {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      max-width: 560px;
-      min-height: 21px;
-      transition: opacity 0.2s;
-    }
-
-    /* Live Reply Bubble right under Avatar (when user talks on Home) */
-    .home-reply-card {
-      width: 100%;
-      max-width: 660px;
-      background: var(--bg-surface);
       border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      padding: 14px 18px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      animation: fadeUp 0.2s ease-out;
-    }
-    .home-reply-card.visible { display: flex; }
-    .home-reply-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      animation: fadeUp 0.18s ease-out;
     }
-    .home-reply-text {
-      font-size: 14px;
-      color: var(--text-primary);
-      line-height: 1.65;
-    }
+    .voice-live-bar.visible { display: inline-flex; }
+    .voice-bars { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; }
+    .voice-bars span { width: 2px; height: 5px; border-radius: 2px; background: var(--text-muted); }
+    .voice-live-bar.playing .voice-bars span { background: var(--text-primary); animation: eq 0.85s ease-in-out infinite; }
+    .voice-live-bar.playing .voice-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .voice-live-bar.playing .voice-bars span:nth-child(3) { animation-delay: 0.32s; }
+    .voice-live-bar.playing .voice-bars span:nth-child(4) { animation-delay: 0.12s; }
 
-    /* Floating Command Pill */
+    /* Floating Talk / Dictate Pill */
     .command-wrap {
       width: 100%;
-      max-width: 660px;
+      max-width: 600px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      gap: 14px;
     }
     .command-pill {
+      width: 100%;
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
       border-radius: 99px;
-      padding: 7px 8px 7px 18px;
+      padding: 7px 8px 7px 20px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -371,7 +340,7 @@
       align-items: center;
       justify-content: center;
       color: var(--text-secondary);
-      transition: background 0.14s, color 0.14s, transform 0.12s;
+      transition: background 0.14s, color 0.14s;
       flex-shrink: 0;
     }
     .round-icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
@@ -394,158 +363,140 @@
     }
     .round-send-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
 
-    .quick-chips {
+    /* Whisper-Quiet Background Status Row (NO permanent task grid!) */
+    .quiet-status-row {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
-    .quick-chips.hidden { display: none; }
-    .quick-chip {
+    .whisper-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       padding: 5px 12px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border-subtle);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-secondary);
-      transition: all 0.14s;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
-    .quick-chip:hover {
+    .whisper-pill:hover {
       background: var(--bg-elevated);
       border-color: var(--border-default);
       color: var(--text-primary);
-      transform: translateY(-1px);
     }
-
-    /* Tasks Stage Directly on Main Canvas */
-    .tasks-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      padding-top: 6px;
-    }
-    .stage-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .stage-tabs {
-      display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 99px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .stage-tab {
-      padding: 5px 13px;
-      border-radius: 99px;
+    .whisper-link {
       font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.14s;
-    }
-    .stage-tab:hover { color: var(--text-primary); }
-    .stage-tab.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .tab-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
       color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 99px;
+      transition: color 0.14s, background 0.14s;
     }
+    .whisper-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
 
-    .task-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Single Focused "Returned to You" Card (only appears when something returns or replies) */
+    .returned-slot {
+      width: 100%;
+      max-width: 560px;
+      min-height: 1px;
     }
-    .task-group-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding-left: 4px;
-    }
-    .task-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .task-card {
+    .returned-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-lg);
       padding: 16px 18px;
-      text-align: left;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s, background 0.16s;
+      box-shadow: var(--shadow-md);
+      animation: slideReturn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .task-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      background: var(--bg-elevated);
-    }
-    .task-card.running::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 2px;
-      width: 40%;
-      background: linear-gradient(90deg, transparent, rgba(108, 114, 232, 0.65), transparent);
-      animation: shimmer 2.4s ease-in-out infinite;
-    }
-    .task-card-top {
+    .returned-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
-    .task-title {
-      font-size: 14.5px;
+    .returned-title {
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
     }
-    .task-status-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 9px;
-      border-radius: 99px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      font-size: 11px;
+    .returned-desc {
+      font-size: 13.5px;
       color: var(--text-secondary);
-      white-space: nowrap;
-      flex-shrink: 0;
+      line-height: 1.55;
     }
-    .task-line {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-    .task-foot {
+    .returned-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-muted);
+      gap: 10px;
       padding-top: 4px;
+    }
+
+    /* Temporary Background Tasks Sheet (opens when clicking "2 running quietly") */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 10, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 85;
+    }
+    .sheet-backdrop.open { display: flex; animation: fadeIn 0.14s ease-out; }
+    .sheet {
+      width: 370px;
+      max-width: 92vw;
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-default);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sheet-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sheet-item {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s;
+    }
+    .sheet-item:hover { border-color: var(--border-default); }
+    .sheet-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* =====================================================================
@@ -555,13 +506,13 @@
       display: flex;
       flex-direction: column;
       height: 100%;
-      max-width: 780px;
+      max-width: 760px;
       width: 100%;
       margin: 0 auto;
       padding: 0 24px;
     }
     .task-inside-header {
-      padding: 8px 0 16px;
+      padding: 6px 0 16px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -569,27 +520,18 @@
       gap: 14px;
       flex-shrink: 0;
     }
-    .task-inside-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .task-inside-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .mini-avatar-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       padding: 5px 12px 5px 6px;
       border-radius: 99px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       flex-shrink: 0;
     }
-    .mini-avatar-canvas {
-      width: 30px;
-      height: 30px;
-      display: block;
-    }
+    .mini-avatar-canvas { width: 28px; height: 28px; display: block; }
     .task-inside-scroll {
       flex: 1;
       overflow-y: auto;
@@ -613,7 +555,6 @@
       justify-content: space-between;
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-primary);
     }
     .progress-steps {
       display: none;
@@ -653,35 +594,11 @@
       gap: 8px;
       font-size: 14.5px;
       line-height: 1.65;
-      color: var(--text-primary);
     }
-
-    .voice-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 5px 12px;
-      border-radius: 99px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      color: var(--text-secondary);
-      align-self: flex-start;
-    }
-    .voice-bar:hover { border-color: var(--border-default); color: var(--text-primary); }
-    .voice-bars { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
-    .voice-bars span { width: 2px; height: 5px; border-radius: 2px; background: var(--text-muted); }
-    .voice-bar.playing .voice-bars span { background: var(--text-primary); animation: eq 0.9s ease-in-out infinite; }
-    .voice-bar.playing .voice-bars span:nth-child(2) { animation-delay: 0.18s; }
-    .voice-bar.playing .voice-bars span:nth-child(3) { animation-delay: 0.34s; }
-
-    .task-inside-composer {
-      padding: 12px 0 22px;
-      flex-shrink: 0;
-    }
+    .task-inside-composer { padding: 12px 0 22px; flex-shrink: 0; }
 
     /* =====================================================================
-       SECONDARY PAGES (Workflows, Apps, Memory, History, Settings)
+       SECONDARY PAGES (Tasks, Workflows, Apps, Memory, History, Settings)
        ===================================================================== */
     .page-wrap {
       width: 100%;
@@ -692,21 +609,59 @@
       flex-direction: column;
       gap: 22px;
     }
-    .page-head {
-      display: flex;
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .page-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .page-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 3px; }
+
+    .stage-tabs {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .stage-tab {
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 6px;
+    }
+    .stage-tab:hover { color: var(--text-primary); }
+    .stage-tab.active { background: var(--bg-elevated); color: var(--text-primary); }
+
+    .task-grid, .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    .page-title {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s, border-color 0.16s, background 0.16s;
     }
-    .page-sub {
-      font-size: 13.5px;
+    .task-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--bg-elevated); }
+    .task-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
       color: var(--text-secondary);
-      margin-top: 3px;
+      white-space: nowrap;
     }
 
     .card {
@@ -721,11 +676,6 @@
     .card-title { font-size: 14.5px; font-weight: 600; }
     .card-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
     .app-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -735,9 +685,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color 0.14s, transform 0.14s;
     }
-    .app-card:hover { border-color: var(--border-default); transform: translateY(-1px); }
     .app-icon {
       width: 38px;
       height: 38px;
@@ -751,7 +699,6 @@
       font-size: 14px;
       flex-shrink: 0;
     }
-
     .workflow-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -763,7 +710,6 @@
       gap: 16px;
     }
     .workflow-card.paused { opacity: 0.58; }
-
     .history-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -775,7 +721,7 @@
       gap: 14px;
     }
 
-    /* Buttons, Inputs, Switches, Modals */
+    /* Controls */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -790,7 +736,6 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary {
       background: var(--bg-elevated);
       color: var(--text-primary);
@@ -810,7 +755,6 @@
       font-size: 13px;
       color: var(--text-primary);
       outline: none;
-      transition: border-color 0.14s;
     }
     .textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
     .editor { min-height: 270px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; resize: vertical; }
@@ -864,7 +808,6 @@
       align-items: flex-start;
       gap: 12px;
       cursor: pointer;
-      transition: border-color 0.14s, background 0.14s;
     }
     .choice-row:hover { border-color: var(--border-default); }
     .choice-row.selected { border-color: var(--accent-border); background: var(--accent-soft); }
@@ -880,13 +823,7 @@
       justify-content: center;
     }
     .choice-row.selected .radio-dot { border-color: var(--accent); }
-    .choice-row.selected .radio-dot::after {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .choice-row.selected .radio-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
     .folder-row {
       display: flex;
@@ -899,15 +836,7 @@
       font-size: 13px;
     }
     .accordion { border-top: 1px solid var(--border-subtle); padding-top: 12px; }
-    .accordion-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .accordion-trigger:hover { color: var(--text-secondary); }
+    .accordion-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 12.5px; color: var(--text-muted); }
     .accordion-body {
       display: none;
       margin-top: 10px;
@@ -923,19 +852,8 @@
     .accordion.open .accordion-body { display: flex; }
 
     .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-    }
-    .chip.active {
-      background: var(--bg-elevated);
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
+    .chip { padding: 5px 11px; border-radius: 99px; font-size: 12.5px; background: var(--bg-base); border: 1px solid var(--border-subtle); color: var(--text-muted); }
+    .chip.active { background: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary); }
     .quiet-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-label { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
@@ -965,82 +883,36 @@
       display: flex;
       flex-direction: column;
     }
-    .modal-header {
-      padding: 18px 22px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .modal-header { padding: 18px 22px 14px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; }
     .modal-title { font-size: 15.5px; font-weight: 600; }
     .modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
-    .modal-footer {
-      padding: 14px 22px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .modal-footer { padding: 14px 22px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .step-dots { display: flex; gap: 6px; margin-top: 8px; }
     .step-dot { width: 22px; height: 3px; border-radius: 99px; background: var(--bg-active); }
     .step-dot.active { background: var(--text-primary); }
 
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 200;
-      pointer-events: none;
-    }
-    .toast {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--text-primary);
-      box-shadow: var(--shadow-md);
-      animation: fadeUp 0.16s ease-out;
-    }
+    .toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 200; pointer-events: none; }
+    .toast { background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 10px 14px; font-size: 13px; color: var(--text-primary); box-shadow: var(--shadow-md); animation: fadeUp 0.16s ease-out; }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popDown {
-      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 0.35; transform: scale(0.88); }
-      50% { opacity: 1; transform: scale(1.18); }
-    }
-    @keyframes shimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(350%); }
-    }
-    @keyframes eq {
-      0%, 100% { height: 4px; }
-      50% { height: 12px; }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideReturn { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.18); } }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
     @media (max-width: 760px) {
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
-      .avatar-greeting { font-size: 18px; }
+      .avatar-orb-btn, .avatar-canvas { width: 168px; height: 168px; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <!-- Minimal Floating Top Bar (No Permanent Sidebar!) -->
+    <!-- Minimal Floating Top Bar -->
     <header class="topbar">
       <div class="topbar-left">
-        <button class="menu-trigger" id="menuTriggerBtn" onclick="toggleNavMenu()">
+        <button class="menu-trigger" onclick="toggleNavMenu()">
           <span class="brand-pip">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <rect x="4" y="4" width="16" height="16" rx="4"/>
@@ -1053,7 +925,7 @@
       </div>
 
       <div class="topbar-right">
-        <button class="pill-btn" id="modePillBtn" onclick="cycleMode()" title="Click to preview deployment modes">
+        <button class="pill-btn" onclick="cycleMode()" title="Preview deployment mode">
           <span class="dot dot-active"></span>
           <span id="modePillText">Local PC</span>
         </button>
@@ -1064,7 +936,7 @@
       </div>
     </header>
 
-    <!-- Temporary Floating Navigation Drawer -->
+    <!-- Temporary Floating Navigation Menu -->
     <div class="nav-backdrop" id="navBackdrop" onclick="toggleNavMenu(false)"></div>
     <nav class="nav-popover" id="navPopover">
       <button class="nav-item active" data-view="home" onclick="navigate('home')">
@@ -1072,6 +944,13 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
           Home
         </span>
+      </button>
+      <button class="nav-item" data-view="tasks" onclick="navigate('tasks')">
+        <span class="nav-item-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Tasks
+        </span>
+        <span class="nav-count" id="navTasksCount">6</span>
       </button>
       <button class="nav-item" data-view="workflows" onclick="navigate('workflows')">
         <span class="nav-item-left">
@@ -1113,34 +992,28 @@
     <!-- Views Host -->
     <main class="views-host">
       <!-- ===============================================================
-           VIEW 1: HOME (LIVING AVATAR + COMMAND PILL + TASKS IN FRONT)
+           VIEW 1: SERENE CENTERED AVATAR HOME (ZERO PERMANENT TASK GRID)
            =============================================================== -->
       <section class="view active" id="view-home">
-        <div class="home-stage">
-          <!-- Living Interactive Avatar -->
+        <div class="home-center-stage">
+          <!-- True Centerpiece: Larger Breathing Replica Avatar -->
           <div class="avatar-hero">
-            <button class="avatar-orb-btn" id="avatarOrbBtn" title="Click to talk or interact with Replica" onclick="handleAvatarTap()">
-              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="304" height="304"></canvas>
+            <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
+              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="408" height="408"></canvas>
             </button>
-            <div class="avatar-state-pill" id="avatarStatePill">
-              <span class="dot dot-active" id="avatarStateDot"></span>
-              <span id="avatarStateText">Ready · Tap orb or speak</span>
+
+            <h1 class="avatar-status-line" id="avatarStatusLine">Hey Alex — I'm here whenever you're ready.</h1>
+            <p class="avatar-caption" id="avatarCaption">Tap the orb to speak, or type anything below.</p>
+
+            <!-- Local Neural Voice Preview Bar (clean visual waveform, no robotic browser TTS) -->
+            <div class="voice-live-bar" id="voiceLiveBar">
+              <span class="voice-bars"><span></span><span></span><span></span><span></span></span>
+              <span id="voiceLiveLabel">Speaking · Local neural voice preview</span>
+              <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:99px;" id="voicePauseBtn" onclick="toggleVoicePreviewPause()">Pause</button>
             </div>
-            <h1 class="avatar-greeting" id="avatarGreeting">Hey Alex — 2 things need your eyes, 2 running quietly.</h1>
-            <p class="avatar-subtitle" id="avatarSubtitle">Click any task below to step inside, or tell me what to handle next.</p>
           </div>
 
-          <!-- Live Reply Bubble (appears when you talk on Home) -->
-          <div class="home-reply-card" id="homeReplyCard">
-            <div class="home-reply-top">
-              <span id="homeReplyLabel">Replica</span>
-              <button class="btn-ghost" style="font-size:12px;padding:2px 6px;border-radius:5px;" onclick="dismissHomeReply()">Dismiss</button>
-            </div>
-            <div class="home-reply-text" id="homeReplyText"></div>
-            <div id="homeReplyAudioWrap"></div>
-          </div>
-
-          <!-- Floating Talk / Assign Command Pill -->
+          <!-- Floating Talk / Dictate Pill -->
           <div class="command-wrap">
             <div class="command-pill">
               <input
@@ -1148,13 +1021,12 @@
                 id="homeCommandInput"
                 class="command-input"
                 placeholder="Talk to Replica, or assign a task…"
-                oninput="handleHomeInput()"
                 onkeydown="if(event.key==='Enter') submitHomeCommand()"
               />
               <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
               </button>
-              <button class="round-icon-btn" title="Past conversations" onclick="navigate('history')">
+              <button class="round-icon-btn" title="History" onclick="navigate('history')">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
               </button>
               <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
@@ -1162,21 +1034,19 @@
               </button>
             </div>
 
-            <div class="quick-chips" id="homeQuickChips">
-              <button class="quick-chip" onclick="runHomeQuick('Check my Gmail for flight confirmations')">Check Gmail for flight confirmations</button>
-              <button class="quick-chip" onclick="runHomeQuick('Summarize today\'s unread emails')">Summarize today's unread emails</button>
-              <button class="quick-chip" onclick="runHomeQuick('Start a background code review on the checkout module')">Start background code review</button>
+            <!-- Whisper-Quiet Background Status Pill + Demo Return Trigger -->
+            <div class="quiet-status-row">
+              <button class="whisper-pill" onclick="toggleRunningSheet(true)">
+                <span class="dot dot-pulse"></span>
+                <span id="whisperRunningText">2 running quietly</span>
+              </button>
+              <span style="opacity:0.35;">·</span>
+              <button class="whisper-link" onclick="surfaceNextReturningTask()">Simulate task returning</button>
             </div>
           </div>
 
-          <!-- Tasks Right in Front of You -->
-          <div class="tasks-stage">
-            <div class="stage-toolbar">
-              <div class="stage-tabs" id="taskFilterTabs"></div>
-              <button class="btn btn-ghost btn-sm" onclick="simulateNewReadyTask()" style="font-size:12px;">+ Demo task update</button>
-            </div>
-            <div id="tasksContainer" style="display:flex;flex-direction:column;gap:20px;"></div>
-          </div>
+          <!-- Single Focused "Returned to You" Card (only appears when a task returns or Replica replies) -->
+          <div class="returned-slot" id="returnedSlot"></div>
         </div>
       </section>
 
@@ -1188,17 +1058,15 @@
           <div class="task-inside-header">
             <div class="task-inside-left">
               <button class="btn btn-secondary btn-sm" onclick="navigate('home')">← Back</button>
-              <div style="min-width:0;">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <h2 id="insideTaskTitle" style="font-size:16px;font-weight:600;letter-spacing:-0.015em;">Task</h2>
-                  <span class="task-status-tag" id="insideTaskStatus">Ready</span>
-                  <span class="task-status-tag" id="insideTaskSource">Gmail</span>
-                </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                <h2 id="insideTaskTitle" style="font-size:16px;font-weight:600;letter-spacing:-0.015em;">Task</h2>
+                <span class="task-status-tag" id="insideTaskStatus">Ready</span>
+                <span class="task-status-tag" id="insideTaskSource">Outlook</span>
               </div>
             </div>
 
             <div class="mini-avatar-wrap">
-              <canvas class="mini-avatar-canvas" id="miniAvatarCanvas" width="60" height="60"></canvas>
+              <canvas class="mini-avatar-canvas" id="miniAvatarCanvas" width="56" height="56"></canvas>
               <span id="miniAvatarCaption" style="font-size:12px;color:var(--text-secondary);">Replica</span>
             </div>
           </div>
@@ -1226,7 +1094,23 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 3: WORKFLOWS
+           VIEW 3: ALL TASKS (Accessible via Top Menu when you want the full list)
+           =============================================================== -->
+      <section class="view" id="view-tasks">
+        <div class="page-wrap">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Tasks</h1>
+              <p class="page-sub">Everything Replica is handling in the background, waiting on you, or queued for later.</p>
+            </div>
+            <div class="stage-tabs" id="allTasksTabs"></div>
+          </div>
+          <div id="allTasksContainer" class="task-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           VIEW 4: WORKFLOWS
            =============================================================== -->
       <section class="view" id="view-workflows">
         <div class="page-wrap">
@@ -1242,7 +1126,7 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 4: APPS
+           VIEW 5: APPS
            =============================================================== -->
       <section class="view" id="view-apps">
         <div class="page-wrap">
@@ -1258,7 +1142,7 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 5: MEMORY & PRIVATE FOLDERS
+           VIEW 6: MEMORY & PRIVATE FOLDERS
            =============================================================== -->
       <section class="view" id="view-memory">
         <div class="page-wrap">
@@ -1302,7 +1186,7 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 6: HISTORY
+           VIEW 7: HISTORY
            =============================================================== -->
       <section class="view" id="view-history">
         <div class="page-wrap">
@@ -1318,14 +1202,14 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 7: SETTINGS
+           VIEW 8: SETTINGS
            =============================================================== -->
       <section class="view" id="view-settings">
         <div class="page-wrap" style="max-width:700px;">
           <div class="page-head">
             <div>
               <h1 class="page-title">Settings</h1>
-              <p class="page-sub">AI engines, local voice, and background preferences.</p>
+              <p class="page-sub">AI engines, local neural voice, and background preferences.</p>
             </div>
           </div>
 
@@ -1346,8 +1230,8 @@
 
           <div class="card">
             <div>
-              <div class="card-title">Voice (Local)</div>
-              <div class="card-sub">Speak to Replica and hear replies processed directly on your device.</div>
+              <div class="card-title">Voice (Local Neural)</div>
+              <div class="card-sub">Natural-sounding speech processed directly on your device.</div>
             </div>
             <div class="setting-row">
               <div>
@@ -1359,7 +1243,7 @@
             <div class="setting-row">
               <div>
                 <div class="setting-label">Replica voice replies</div>
-                <div class="setting-desc">Have Replica talk back when replying.</div>
+                <div class="setting-desc">Speak replies using a natural local neural voice (Kokoro).</div>
               </div>
               <button class="switch" id="swVoiceReply" onclick="toggleVoiceReply()"></button>
             </div>
@@ -1397,7 +1281,25 @@
     </main>
   </div>
 
-  <!-- MODAL: ONBOARDING (Closed by default so user lands on Living Avatar!) -->
+  <!-- TEMPORARY SHEET: BACKGROUND RUNNING & BACKLOG TASKS -->
+  <div class="sheet-backdrop" id="runningSheet" onclick="if(event.target===this) toggleRunningSheet(false)">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <div style="font-size:14.5px;font-weight:600;">Running quietly</div>
+          <div style="font-size:12px;color:var(--text-secondary);">Staying out of your way until ready</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="toggleRunningSheet(false)">✕</button>
+      </div>
+      <div class="sheet-body" id="runningSheetBody"></div>
+      <div class="sheet-foot">
+        <button class="btn btn-ghost btn-sm" onclick="toggleRunningSheet(false); navigate('tasks');">View all tasks →</button>
+        <button class="btn btn-secondary btn-sm" onclick="toggleRunningSheet(false); surfaceNextReturningTask();">Simulate return</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ONBOARDING -->
   <div class="modal-backdrop" id="onboardingModal">
     <div class="modal">
       <div class="modal-header">
@@ -1569,7 +1471,7 @@
 
   <script>
     // =========================================================================
-    // DATA & STATE (Strictly fictional placeholder data)
+    // STATE (Strictly fictional placeholder data; zero browser speechSynthesis)
     // =========================================================================
     const ENGINES = {
       claude: { id: 'claude', name: 'Claude', subtitle: 'Signed in on this PC · Ready', models: ['Claude Sonnet 4.6', 'Claude Opus 4.6', 'Claude Haiku 4.5'] },
@@ -1590,12 +1492,15 @@
       engine: 'claude',
       model: 'Claude Sonnet 4.6',
       voiceReply: false,
+      voicePaused: false,
       localStt: true,
       startWithWindows: true,
       silentTray: true,
       avatarState: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking'
       avatarPulseBoost: 0,
-      taskFilter: 'All',
+      returnedCard: null, // { type: 'task' | 'reply', taskId?, label, title, desc }
+      returnDemoCursor: 0,
+      tasksPageFilter: 'All',
       activeTaskId: null,
       activeAppId: null,
       selectedAppTier: 'Read-only',
@@ -1615,7 +1520,7 @@
       tasks: [
         {
           id: 'task-1',
-          title: 'Q4 budget summary',
+          title: 'Q4 budget summary is ready',
           group: 'attention',
           statusLabel: 'Ready to review',
           line: 'Spend is tracking 4.2% under budget ($18,400 remaining).',
@@ -1628,7 +1533,7 @@
           ],
           action: {
             title: 'Mark Q4 budget summary as reviewed?',
-            desc: 'Everything is under forecast. Confirm to archive this task from Needs Attention.',
+            desc: 'Everything is under forecast. Confirm to archive this task.',
             confirmLabel: 'Approve & archive',
             resolved: false
           },
@@ -1638,10 +1543,10 @@
         },
         {
           id: 'task-2',
-          title: 'Invoice from Acme ($420)',
+          title: 'Invoice from Acme ($420) needs your OK',
           group: 'attention',
-          statusLabel: 'Confirm action',
-          line: 'Due tomorrow · Waiting for your okay before logging in Linear.',
+          statusLabel: 'Needs OK',
+          line: 'Due tomorrow · Waiting for your confirmation before logging in Linear.',
           source: 'Gmail',
           updated: '8m ago',
           steps: [
@@ -1673,7 +1578,7 @@
             'Running unit test suite (14/18 passed so far)…'
           ],
           messages: [
-            { role: 'replica', text: 'I handed the auth middleware refactor to Codex so it doesn\'t block us. It\'s running the local test suite now — I\'ll move this to Needs Attention as soon as it passes.' }
+            { role: 'replica', text: 'I handed the auth middleware refactor to Codex so it doesn\'t block us. It\'s running the local test suite now — I\'ll surface it on your home screen as soon as it passes.' }
           ]
         },
         {
@@ -1722,7 +1627,7 @@
 
       workflows: [
         { id: 'wf-1', name: 'Morning Brief', desc: 'Scans Gmail & Outlook and prepares a 5-bullet brief every weekday.', trigger: 'Weekdays at 8:00 AM', autonomy: 'Run automatically', enabled: true },
-        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and puts it in Needs Attention.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
+        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and brings it to your screen.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
         { id: 'wf-3', name: 'Project Check-in', desc: 'Summarizes changes when a background coding task finishes.', trigger: 'When a coding task finishes', autonomy: 'Notify only', enabled: true }
       ],
 
@@ -1754,15 +1659,15 @@
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.2s';
         setTimeout(() => el.remove(), 200);
-      }, 2400);
+      }, 2300);
     }
 
     // =========================================================================
-    // LIVING AVATAR CANVAS ENGINE (60fps organic morphing orb — 4 live states)
+    // LIVING AVATAR CANVAS ENGINE (60fps organic morphing orb)
     // =========================================================================
     const avatarCanvases = [
-      { id: 'mainAvatarCanvas', size: 152 },
-      { id: 'miniAvatarCanvas', size: 30 }
+      { id: 'mainAvatarCanvas', base: 408 },
+      { id: 'miniAvatarCanvas', base: 56 }
     ];
 
     let animTime = 0;
@@ -1778,94 +1683,92 @@
         const h = canvas.height;
         const cx = w / 2;
         const cy = h / 2;
-        const scale = w / 304;
+        const scale = w / 408;
 
         ctx.clearRect(0, 0, w, h);
 
-        const mode = state.avatarState;
-        const speed = mode === 'thinking' ? 2.6 : (mode === 'listening' ? 1.8 : (mode === 'speaking' ? 2.1 : 0.7));
+        const mode = (state.avatarState === 'speaking' && state.voicePaused) ? 'idle' : state.avatarState;
+        const speed = mode === 'thinking' ? 2.5 : (mode === 'listening' ? 1.85 : (mode === 'speaking' ? 2.15 : 0.65));
         const t = animTime * speed;
         const boost = state.avatarPulseBoost;
 
-        // Soft outer ambient halo
-        const haloR = (124 + Math.sin(t * 1.4) * (mode === 'idle' ? 5 : 13) + boost * 16) * scale;
-        const halo = ctx.createRadialGradient(cx, cy, 18 * scale, cx, cy, haloR);
-        const accentAlpha = mode === 'idle' ? 0.16 : 0.28;
-        halo.addColorStop(0, `rgba(130, 138, 245, ${accentAlpha})`);
-        halo.addColorStop(0.55, 'rgba(195, 202, 225, 0.05)');
-        halo.addColorStop(1, 'rgba(12, 13, 16, 0)');
+        // Ambient halo
+        const haloR = (168 + Math.sin(t * 1.35) * (mode === 'idle' ? 7 : 16) + boost * 18) * scale;
+        const halo = ctx.createRadialGradient(cx, cy, 24 * scale, cx, cy, haloR);
+        halo.addColorStop(0, `rgba(132, 140, 246, ${mode === 'idle' ? 0.17 : 0.28})`);
+        halo.addColorStop(0.55, 'rgba(200, 206, 232, 0.05)');
+        halo.addColorStop(1, 'rgba(11, 12, 15, 0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Listening / Speaking reactive concentric rings
+        // Concentric reactive rings for Listening & Speaking
         if (mode === 'listening' || mode === 'speaking') {
-          const ringCount = 3;
-          for (let r = 0; r < ringCount; r++) {
-            const phase = (t * 0.55 + r / ringCount) % 1;
-            const radius = (62 + phase * 76) * scale;
-            const alpha = (1 - phase) * (mode === 'listening' ? 0.36 : 0.32);
-            ctx.strokeStyle = `rgba(210, 214, 245, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = (1.6 - phase * 0.8) * scale;
+          for (let r = 0; r < 3; r++) {
+            const phase = (t * 0.52 + r / 3) % 1;
+            const radius = (82 + phase * 102) * scale;
+            const alpha = (1 - phase) * 0.34;
+            ctx.strokeStyle = `rgba(216, 220, 248, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = Math.max(1, (1.8 - phase * 0.9) * scale);
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.stroke();
           }
         }
 
-        // Organic morphing fluid rings (3 layered curves)
+        // Organic fluid morphing rings
         const layers = [
-          { baseR: 72, amp: mode === 'idle' ? 3.5 : 8.5, freq: 3, phase: 0, alpha: 0.24, width: 1.5 },
-          { baseR: 62, amp: mode === 'idle' ? 3.0 : 7.5, freq: 4, phase: 2.1, alpha: 0.34, width: 1.8 },
-          { baseR: 52, amp: mode === 'idle' ? 2.2 : 6.0, freq: 5, phase: 4.2, alpha: 0.52, width: 1.6 }
+          { baseR: 98, amp: mode === 'idle' ? 4.5 : 10.5, freq: 3, phase: 0, alpha: 0.22, width: 1.7 },
+          { baseR: 84, amp: mode === 'idle' ? 3.8 : 9.2, freq: 4, phase: 2.1, alpha: 0.34, width: 1.9 },
+          { baseR: 70, amp: mode === 'idle' ? 2.8 : 7.5, freq: 5, phase: 4.2, alpha: 0.52, width: 1.7 }
         ];
 
         for (const l of layers) {
           ctx.beginPath();
-          const pts = 72;
+          const pts = 80;
           for (let i = 0; i <= pts; i++) {
             const a = (i / pts) * Math.PI * 2;
             const wave =
               Math.sin(a * l.freq + t + l.phase) * l.amp +
               Math.cos(a * (l.freq - 1) - t * 0.8) * (l.amp * 0.55);
-            const r = (l.baseR + wave + boost * 10) * scale;
+            const r = (l.baseR + wave + boost * 12) * scale;
             const x = cx + Math.cos(a) * r;
             const y = cy + Math.sin(a) * r;
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
           ctx.closePath();
-          ctx.strokeStyle = `rgba(220, 224, 248, ${l.alpha})`;
+          ctx.strokeStyle = `rgba(224, 228, 250, ${l.alpha})`;
           ctx.lineWidth = Math.max(1, l.width * scale);
           ctx.stroke();
         }
 
-        // Thinking orbital arc
+        // Thinking orbital arcs
         if (mode === 'thinking') {
-          ctx.strokeStyle = 'rgba(165, 172, 255, 0.72)';
-          ctx.lineWidth = Math.max(1.5, 2.5 * scale);
+          ctx.strokeStyle = 'rgba(168, 174, 255, 0.72)';
+          ctx.lineWidth = Math.max(1.5, 2.8 * scale);
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(cx, cy, 86 * scale, t * 1.4, t * 1.4 + 1.35);
+          ctx.arc(cx, cy, 116 * scale, t * 1.4, t * 1.4 + 1.35);
           ctx.stroke();
 
-          ctx.strokeStyle = 'rgba(230, 232, 245, 0.38)';
+          ctx.strokeStyle = 'rgba(232, 234, 248, 0.36)';
           ctx.beginPath();
-          ctx.arc(cx, cy, 94 * scale, -t * 1.1, -t * 1.1 + 0.9);
+          ctx.arc(cx, cy, 128 * scale, -t * 1.1, -t * 1.1 + 0.9);
           ctx.stroke();
         }
 
-        // Luminous fluid inner core
-        const coreR = (44 + Math.sin(t * 1.7) * (mode === 'speaking' ? 4.5 : 2.2) + boost * 6) * scale;
+        // Luminous fluid core
+        const coreR = (58 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5.5 : 2.8) + boost * 7) * scale;
         const coreGrad = ctx.createRadialGradient(
-          cx - 10 * scale, cy - 12 * scale, 4 * scale,
+          cx - 14 * scale, cy - 16 * scale, 5 * scale,
           cx, cy, coreR
         );
-        coreGrad.addColorStop(0, 'rgba(244, 245, 255, 0.92)');
-        coreGrad.addColorStop(0.42, 'rgba(138, 144, 236, 0.65)');
-        coreGrad.addColorStop(0.82, 'rgba(34, 38, 56, 0.88)');
-        coreGrad.addColorStop(1, 'rgba(20, 22, 30, 0.25)');
+        coreGrad.addColorStop(0, 'rgba(246, 247, 255, 0.94)');
+        coreGrad.addColorStop(0.42, 'rgba(138, 144, 236, 0.66)');
+        coreGrad.addColorStop(0.84, 'rgba(30, 34, 52, 0.9)');
+        coreGrad.addColorStop(1, 'rgba(18, 20, 28, 0.2)');
         ctx.fillStyle = coreGrad;
         ctx.beginPath();
         ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
@@ -1874,15 +1777,15 @@
         // Speaking harmonic waveform inside core (large canvas only)
         if (mode === 'speaking' && w > 120) {
           const bars = 7;
-          const barW = 3.5 * scale;
-          const gap = 6 * scale;
+          const barW = 4.5 * scale;
+          const gap = 8 * scale;
           const totalW = bars * barW + (bars - 1) * gap;
           const startX = cx - totalW / 2;
-          ctx.fillStyle = 'rgba(245, 246, 255, 0.9)';
+          ctx.fillStyle = 'rgba(246, 247, 255, 0.92)';
           for (let b = 0; b < bars; b++) {
-            const bh = (10 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 24) * scale;
+            const bh = (12 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 32) * scale;
             ctx.beginPath();
-            ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 4 * scale);
+            ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 5 * scale);
             ctx.fill();
           }
         }
@@ -1891,23 +1794,50 @@
       requestAnimationFrame(renderAvatarLoop);
     }
 
-    function setAvatarState(newState, label) {
+    function setAvatarState(newState, caption) {
       state.avatarState = newState;
-      const pillText = document.getElementById('avatarStateText');
-      const pillDot = document.getElementById('avatarStateDot');
+      const capEl = document.getElementById('avatarCaption');
       const miniCap = document.getElementById('miniAvatarCaption');
+      const liveBar = document.getElementById('voiceLiveBar');
 
       const defaults = {
-        idle: 'Ready · Tap orb or speak',
+        idle: 'Tap the orb to speak, or type anything below.',
         listening: 'Listening locally…',
-        thinking: 'Thinking & dispatching…',
+        thinking: 'Thinking…',
         speaking: 'Speaking locally…'
       };
-      pillText.textContent = label || defaults[newState];
-      pillDot.className = 'dot ' + (newState === 'idle' ? 'dot-active' : 'dot-pulse');
-      if (miniCap) {
-        miniCap.textContent = newState === 'idle' ? state.name : (newState === 'listening' ? 'Listening…' : (newState === 'thinking' ? 'Thinking…' : 'Speaking…'));
+      if (capEl) capEl.textContent = caption || defaults[newState];
+      if (miniCap) miniCap.textContent = newState === 'idle' ? state.name : (newState === 'listening' ? 'Listening…' : (newState === 'thinking' ? 'Thinking…' : 'Speaking…'));
+
+      if (newState === 'speaking') {
+        state.voicePaused = false;
+        liveBar.classList.add('visible', 'playing');
+        document.getElementById('voicePauseBtn').textContent = 'Pause';
+      } else {
+        liveBar.classList.remove('visible', 'playing');
       }
+    }
+
+    // Visual Local Neural Voice Preview (ZERO window.speechSynthesis!)
+    function startVisualVoiceSpeak(subtitleText) {
+      if (!state.voiceReply) return;
+      if (state.speakTimer) clearTimeout(state.speakTimer);
+      setAvatarState('speaking', subtitleText ? `"${subtitleText.slice(0, 88)}${subtitleText.length > 88 ? '…' : ''}"` : 'Speaking locally…');
+      state.speakTimer = setTimeout(() => {
+        if (state.avatarState === 'speaking' && !state.voicePaused) {
+          setAvatarState('idle');
+        }
+      }, 4200);
+    }
+
+    function toggleVoicePreviewPause() {
+      const liveBar = document.getElementById('voiceLiveBar');
+      state.voicePaused = !state.voicePaused;
+      liveBar.classList.toggle('playing', !state.voicePaused);
+      document.getElementById('voicePauseBtn').textContent = state.voicePaused ? 'Resume' : 'Pause';
+      document.getElementById('voiceLiveLabel').textContent = state.voicePaused
+        ? 'Paused · Local neural voice preview'
+        : 'Speaking · Local neural voice preview';
     }
 
     function handleAvatarTap() {
@@ -1917,28 +1847,6 @@
       } else {
         triggerVoiceDictation('home');
       }
-    }
-
-    function speakText(text) {
-      if (!state.voiceReply) return;
-      if (state.speakTimer) clearTimeout(state.speakTimer);
-      setAvatarState('speaking', 'Speaking locally…');
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.rate = 1.03;
-          utter.onend = () => {
-            if (state.avatarState === 'speaking') setAvatarState('idle');
-          };
-          window.speechSynthesis.speak(utter);
-        }
-      } catch (_) {
-        // Safe fallback to visual speaking state
-      }
-      state.speakTimer = setTimeout(() => {
-        if (state.avatarState === 'speaking') setAvatarState('idle');
-      }, 3600);
     }
 
     // =========================================================================
@@ -1959,6 +1867,7 @@
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
 
       if (viewName === 'home') renderHome();
+      if (viewName === 'tasks') renderAllTasksPage();
       if (viewName === 'workflows') renderWorkflows();
       if (viewName === 'apps') renderApps();
       if (viewName === 'memory') renderMemory();
@@ -1977,95 +1886,91 @@
 
     function toggleVoiceReply() {
       state.voiceReply = !state.voiceReply;
-      const btn = document.getElementById('topVoiceBtn');
-      btn.classList.toggle('active', state.voiceReply);
+      document.getElementById('topVoiceBtn').classList.toggle('active', state.voiceReply);
       document.getElementById('topVoiceText').textContent = state.voiceReply ? 'Voice: On' : 'Voice: Off';
       document.getElementById('swVoiceReply').classList.toggle('on', state.voiceReply);
-      if (!state.voiceReply) {
-        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
-        if (state.avatarState === 'speaking') setAvatarState('idle');
+      if (!state.voiceReply && state.avatarState === 'speaking') {
+        setAvatarState('idle');
       }
-      showToast(state.voiceReply ? 'Replica voice replies enabled' : 'Replica voice replies muted');
+      showToast(state.voiceReply ? 'Local neural voice replies on' : 'Voice replies off');
     }
 
     // =========================================================================
-    // HOME STAGE: TASKS + COMMAND BAR + VOICE
+    // SERENE HOME STAGE (NO PERMANENT TASK GRID)
     // =========================================================================
     function renderHome() {
-      const attentionCount = state.tasks.filter(t => t.group === 'attention').length;
       const runningCount = state.tasks.filter(t => t.group === 'running').length;
-      const backlogCount = state.tasks.filter(t => t.group === 'backlog').length;
+      document.getElementById('whisperRunningText').textContent = runningCount
+        ? `${runningCount} running quietly`
+        : 'Nothing running right now';
+      document.getElementById('navTasksCount').textContent = String(state.tasks.length);
 
-      const greetingParts = [];
-      if (attentionCount) greetingParts.push(`${attentionCount} ${attentionCount === 1 ? 'thing needs' : 'things need'} your eyes`);
-      if (runningCount) greetingParts.push(`${runningCount} running quietly`);
-      document.getElementById('avatarGreeting').textContent = greetingParts.length
-        ? `Hey Alex — ${greetingParts.join(', ')}.`
-        : `Hey Alex — everything is calm and caught up.`;
+      const slot = document.getElementById('returnedSlot');
+      if (!state.returnedCard) {
+        slot.innerHTML = '';
+        return;
+      }
 
-      const tabs = [
-        { id: 'All', label: 'All', count: state.tasks.length },
-        { id: 'attention', label: 'Needs Attention', count: attentionCount },
-        { id: 'running', label: 'Running', count: runningCount },
-        { id: 'backlog', label: 'Backlog', count: backlogCount }
-      ];
-      document.getElementById('taskFilterTabs').innerHTML = tabs.map(t => `
-        <button class="stage-tab ${state.taskFilter === t.id ? 'active' : ''}" onclick="setTaskFilter('${t.id}')">
-          <span>${t.label}</span>
-          <span class="tab-num">${t.count}</span>
-        </button>
-      `).join('');
-
-      const container = document.getElementById('tasksContainer');
-      const groups = [
-        { key: 'attention', label: 'Needs Attention' },
-        { key: 'running', label: 'Running' },
-        { key: 'backlog', label: 'Backlog' }
-      ].filter(g => state.taskFilter === 'All' || state.taskFilter === g.key);
-
-      container.innerHTML = groups.map(g => {
-        const items = state.tasks.filter(t => t.group === g.key);
-        if (!items.length) return '';
-        return `
-          <div class="task-group">
-            <div class="task-group-label">${g.label}</div>
-            <div class="task-grid">
-              ${items.map(task => `
-                <button class="task-card ${task.group === 'running' ? 'running' : ''}" onclick="openTaskInside('${task.id}')">
-                  <div class="task-card-top">
-                    <div class="task-title">${esc(task.title)}</div>
-                    <span class="task-status-tag">
-                      <span class="dot ${task.group === 'running' ? 'dot-pulse' : (task.group === 'attention' ? 'dot-active' : 'dot-muted')}"></span>
-                      ${esc(task.statusLabel)}
-                    </span>
-                  </div>
-                  <div class="task-line">${esc(task.line)}</div>
-                  <div class="task-foot">
-                    <span>${esc(task.source)}</span>
-                    <span>${esc(task.updated)} →</span>
-                  </div>
-                </button>
-              `).join('')}
+      const rc = state.returnedCard;
+      if (rc.type === 'task') {
+        slot.innerHTML = `
+          <div class="returned-card">
+            <div class="returned-top">
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-active"></span>Returned to you · ${esc(rc.source)}</span>
+              <span>${esc(rc.statusLabel)}</span>
+            </div>
+            <div class="returned-title">${esc(rc.title)}</div>
+            <div class="returned-desc">${esc(rc.desc)}</div>
+            <div class="returned-actions">
+              <button class="btn btn-ghost btn-sm" onclick="dismissReturnedCard()">Later</button>
+              <button class="btn btn-primary btn-sm" onclick="openTaskInside('${rc.taskId}')">Dive in →</button>
             </div>
           </div>
         `;
-      }).join('') || `<div class="quiet-note" style="text-align:center;padding:32px 0;">No tasks here yet. Ask Replica above to start something.</div>`;
+      } else {
+        slot.innerHTML = `
+          <div class="returned-card">
+            <div class="returned-top">
+              <span>${esc(state.name)}</span>
+              <button class="btn-ghost" style="font-size:12px;padding:1px 6px;border-radius:5px;" onclick="dismissReturnedCard()">Dismiss</button>
+            </div>
+            <div class="returned-desc" style="color:var(--text-primary);">${esc(rc.desc)}</div>
+          </div>
+        `;
+      }
     }
 
-    function setTaskFilter(f) {
-      state.taskFilter = f;
+    function surfaceNextReturningTask() {
+      const candidates = state.tasks.filter(t => t.group === 'attention' || t.group === 'running');
+      if (!candidates.length) {
+        showToast('Everything is caught up');
+        return;
+      }
+      const task = candidates[state.returnDemoCursor % candidates.length];
+      state.returnDemoCursor++;
+      if (task.group === 'running') {
+        task.group = 'attention';
+        task.statusLabel = 'Ready to review';
+        task.line = 'Finished cleanly — ready whenever you want to take a look.';
+      }
+      state.avatarPulseBoost = 1;
+      state.returnedCard = {
+        type: 'task',
+        taskId: task.id,
+        source: task.source,
+        statusLabel: task.statusLabel,
+        title: task.title,
+        desc: task.line
+      };
       renderHome();
+      if (state.voiceReply) {
+        startVisualVoiceSpeak(`${task.title}. ${task.line}`);
+      }
     }
 
-    function handleHomeInput() {
-      const hasText = document.getElementById('homeCommandInput').value.trim().length > 0;
-      document.getElementById('homeQuickChips').classList.toggle('hidden', hasText);
-    }
-
-    function runHomeQuick(text) {
-      document.getElementById('homeCommandInput').value = text;
-      handleHomeInput();
-      submitHomeCommand();
+    function dismissReturnedCard() {
+      state.returnedCard = null;
+      renderHome();
     }
 
     function submitHomeCommand() {
@@ -2073,112 +1978,78 @@
       const text = inp.value.trim();
       if (!text) return;
       inp.value = '';
-      document.getElementById('homeQuickChips').classList.remove('hidden');
 
       state.avatarPulseBoost = 1;
-      setAvatarState('thinking', 'Thinking & dispatching…');
-      document.getElementById('avatarSubtitle').textContent = `"${text}"`;
+      setAvatarState('thinking', `"${text}"`);
 
       setTimeout(() => {
         const low = text.toLowerCase();
-        let replyText = '';
-        let spawnedTask = null;
-
         if (low.includes('flight') || low.includes('gmail')) {
-          spawnedTask = {
+          const newTask = {
             id: 'task-' + Date.now(),
-            title: 'Flight confirmations in Gmail',
+            title: 'Flight confirmation found in Gmail',
             group: 'attention',
             statusLabel: 'Ready to review',
-            line: 'Found 1 upcoming itinerary — departing Friday at 9:20 AM.',
+            line: 'Departing Friday at 9:20 AM (Confirmation #AX92K).',
             source: 'Gmail',
             updated: 'Just now',
-            steps: ['Searched Gmail for flight confirmations', 'Extracted itinerary and gate details'],
+            steps: ['Searched Gmail for flight confirmations', 'Extracted itinerary and confirmation code'],
             action: {
-              title: 'Add flight to your notes?',
-              desc: 'Save Friday 9:20 AM departure details into your Memory notes.',
-              confirmLabel: 'Save to Memory',
+              title: 'Save flight details to Memory?',
+              desc: 'Add Friday 9:20 AM departure to your personal notes.',
+              confirmLabel: 'Save',
               resolved: false
             },
             messages: [
-              { role: 'replica', text: 'I found your Friday flight confirmation in Gmail (9:20 AM departure, confirmation #AX92K). I put it right on your stage so you can review or save it.' }
+              { role: 'replica', text: 'I found your Friday 9:20 AM flight confirmation in Gmail (#AX92K). Want me to save it to your notes or check return flights too?' }
             ]
           };
-          state.tasks.unshift(spawnedTask);
-          replyText = 'I checked Gmail and found your Friday 9:20 AM flight confirmation. I added a card under Needs Attention so you can open the details anytime.';
-        } else if (low.includes('code') || low.includes('review') || low.includes('background')) {
-          spawnedTask = {
-            id: 'task-' + Date.now(),
-            title: 'Checkout module code review',
-            group: 'running',
-            statusLabel: 'Running',
-            line: 'Scanning diff and checking edge cases via Codex…',
-            source: 'via Codex',
-            updated: 'Live · just started',
-            steps: ['Dispatched review to OpenAI Codex', 'Reading recent commits in checkout/…'],
-            messages: [
-              { role: 'replica', text: 'I started a background code review on the checkout module via Codex. I\'ll move it to Needs Attention when it finishes.' }
-            ]
+          state.tasks.unshift(newTask);
+          state.returnedCard = {
+            type: 'task',
+            taskId: newTask.id,
+            source: 'Gmail',
+            statusLabel: 'Ready to review',
+            title: newTask.title,
+            desc: newTask.line
           };
-          state.tasks.unshift(spawnedTask);
-          replyText = 'Started the checkout module code review in the background via Codex. You can watch it live under Running.';
+          renderHome();
+          if (state.voiceReply) startVisualVoiceSpeak('I found your Friday 9:20 AM flight confirmation in Gmail.');
+          else setAvatarState('idle');
         } else {
-          replyText = 'You have 3 unread emails today: Elena shared Thursday\'s sync agenda, Acme reminded you about Invoice #4092, and GitHub confirmed PR #142 was merged.';
-          state.history.unshift({
-            id: 'h-' + Date.now(),
-            title: text,
-            when: 'Just now',
-            snippet: replyText
-          });
+          const reply = 'You have 3 unread emails today: Elena shared Thursday\'s sync agenda, Acme reminded you about Invoice #420, and GitHub confirmed PR #142 was merged.';
+          state.history.unshift({ id: 'h-' + Date.now(), title: text, when: 'Just now', snippet: reply });
+          state.returnedCard = { type: 'reply', desc: reply };
+          renderHome();
+          if (state.voiceReply) startVisualVoiceSpeak(reply);
+          else setAvatarState('idle');
         }
-
-        renderHome();
-        showHomeReply(replyText);
-
-        if (state.voiceReply) {
-          speakText(replyText);
-        } else {
-          setAvatarState('idle');
-        }
-      }, 750);
+      }, 700);
     }
 
-    function showHomeReply(text) {
-      document.getElementById('homeReplyText').textContent = text;
-      document.getElementById('homeReplyAudioWrap').innerHTML = state.voiceReply
-        ? `<button class="voice-bar playing" onclick="this.classList.toggle('playing')">
-             <span>▶</span>
-             <span class="voice-bars"><span></span><span></span><span></span></span>
-             <span>Local voice reply · 0:06</span>
-           </button>`
-        : '';
-      document.getElementById('homeReplyCard').classList.add('visible');
+    // =========================================================================
+    // TEMPORARY RUNNING SHEET
+    // =========================================================================
+    function toggleRunningSheet(open) {
+      document.getElementById('runningSheet').classList.toggle('open', open);
+      if (open) renderRunningSheet();
     }
 
-    function dismissHomeReply() {
-      document.getElementById('homeReplyCard').classList.remove('visible');
-      document.getElementById('avatarSubtitle').textContent = 'Click any task below to step inside, or tell me what to handle next.';
-    }
-
-    function simulateNewReadyTask() {
-      const running = state.tasks.find(t => t.group === 'running');
-      if (running) {
-        running.group = 'attention';
-        running.statusLabel = 'Ready to review';
-        running.line = 'Completed cleanly — all 18 tests passing. Ready for your review.';
-        running.updated = 'Just finished';
-        running.action = {
-          title: 'Mark task complete?',
-          desc: 'All checks passed cleanly. Archive this task when you\'re done reviewing.',
-          confirmLabel: 'Done',
-          resolved: false
-        };
-        state.avatarPulseBoost = 1;
-        renderHome();
-        showToast(`"${running.title}" moved to Needs Attention`);
-      } else {
-        showToast('All running tasks are already ready to review');
-      }
+    function renderRunningSheet() {
+      const items = state.tasks.filter(t => t.group === 'running' || t.group === 'attention');
+      document.getElementById('runningSheetBody').innerHTML = items.map(t => `
+        <div class="sheet-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:13.5px;">${esc(t.title)}</strong>
+            <span class="dot ${t.group === 'running' ? 'dot-pulse' : 'dot-active'}"></span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-secondary);">${esc(t.line)}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
+            <span style="font-size:11.5px;color:var(--text-muted);">${esc(t.source)} · ${esc(t.statusLabel)}</span>
+            <button class="btn btn-secondary btn-sm" onclick="toggleRunningSheet(false); openTaskInside('${t.id}');">Dive in →</button>
+          </div>
+        </div>
+      `).join('') || `<div class="quiet-note" style="padding:20px 0;text-align:center;">All quiet right now.</div>`;
     }
 
     // =========================================================================
@@ -2203,13 +2074,10 @@
       setAvatarState('idle');
 
       if (target === 'home') {
-        const inp = document.getElementById('homeCommandInput');
-        inp.value = 'Check my Gmail for flight confirmations';
-        handleHomeInput();
+        document.getElementById('homeCommandInput').value = 'Check my Gmail for flight confirmations';
         submitHomeCommand();
       } else {
-        const inp = document.getElementById('insideTaskInput');
-        inp.value = 'Can you summarize the key takeaway in one sentence?';
+        document.getElementById('insideTaskInput').value = 'Can you summarize the key takeaway in one sentence?';
         sendTaskMessage();
       }
     }
@@ -2232,7 +2100,6 @@
       document.getElementById('insideTaskSource').textContent = task.source;
 
       const scroll = document.getElementById('insideTaskScroll');
-
       const stepsHtml = `
         <div class="progress-card" id="insideProgressCard">
           <button class="progress-head" onclick="document.getElementById('insideProgressCard').classList.toggle('open')">
@@ -2263,17 +2130,10 @@
         `;
       }
 
-      const msgsHtml = task.messages.map(m => {
-        if (m.role === 'user') {
-          return `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`;
-        }
-        return `
-          <div class="msg-replica">
-            <div>${esc(m.text)}</div>
-            ${m.audio ? `<button class="voice-bar" onclick="this.classList.toggle('playing')"><span>▶</span><span class="voice-bars"><span></span><span></span><span></span></span><span>Play locally · 0:05</span></button>` : ''}
-          </div>
-        `;
-      }).join('');
+      const msgsHtml = task.messages.map(m => m.role === 'user'
+        ? `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`
+        : `<div class="msg-replica"><div>${esc(m.text)}</div></div>`
+      ).join('');
 
       scroll.innerHTML = stepsHtml + actionHtml + msgsHtml;
       scroll.scrollTop = scroll.scrollHeight;
@@ -2284,12 +2144,13 @@
       if (!task || !task.action) return;
       task.action.resolved = true;
       task.action.resultText = approved ? 'Approved and completed' : 'Declined';
-      task.group = 'backlog';
+      task.group = 'done';
       task.statusLabel = approved ? 'Done' : 'Declined';
       task.line = approved ? 'Completed and archived.' : 'Declined by you.';
+      if (state.returnedCard?.taskId === task.id) state.returnedCard = null;
       task.messages.push({
         role: 'replica',
-        text: approved ? 'Done! I\'ve taken care of that and cleared it from Needs Attention.' : 'Got it — I\'ve canceled that action and left everything untouched.'
+        text: approved ? 'Done! I\'ve taken care of that for you.' : 'Got it — canceled and left everything untouched.'
       });
       renderTaskInside();
       showToast(approved ? 'Action approved' : 'Action declined');
@@ -2308,16 +2169,47 @@
 
       setAvatarState('thinking', 'Thinking…');
       setTimeout(() => {
-        const reply = `Got it — for "${task.title}", I\'ve updated my notes and kept everything on track. Let me know if you want me to run the next step.`;
-        task.messages.push({ role: 'replica', text: reply, audio: state.voiceReply });
+        const reply = `Got it — for "${task.title}", I've updated my notes and kept everything on track.`;
+        task.messages.push({ role: 'replica', text: reply });
         renderTaskInside();
-        if (state.voiceReply) speakText(reply);
+        if (state.voiceReply) startVisualVoiceSpeak(reply);
         else setAvatarState('idle');
-      }, 620);
+      }, 600);
     }
 
     // =========================================================================
-    // WORKFLOWS
+    // FULL TASKS PAGE (via Menu → Tasks)
+    // =========================================================================
+    function renderAllTasksPage() {
+      const tabs = ['All', 'attention', 'running', 'backlog', 'done'];
+      const labels = { All: 'All', attention: 'Needs Attention', running: 'Running', backlog: 'Backlog', done: 'Done' };
+      document.getElementById('allTasksTabs').innerHTML = tabs.map(t => `
+        <button class="stage-tab ${state.tasksPageFilter === t ? 'active' : ''}" onclick="state.tasksPageFilter='${t}'; renderAllTasksPage();">
+          ${labels[t]}
+        </button>
+      `).join('');
+
+      const list = state.tasks.filter(t => state.tasksPageFilter === 'All' || t.group === state.tasksPageFilter);
+      document.getElementById('allTasksContainer').innerHTML = list.map(task => `
+        <button class="task-card" onclick="openTaskInside('${task.id}')">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <strong style="font-size:14.5px;">${esc(task.title)}</strong>
+            <span class="task-status-tag">
+              <span class="dot ${task.group === 'running' ? 'dot-pulse' : (task.group === 'attention' ? 'dot-active' : 'dot-muted')}"></span>
+              ${esc(task.statusLabel)}
+            </span>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary);">${esc(task.line)}</div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);padding-top:4px;">
+            <span>${esc(task.source)}</span>
+            <span>Dive in →</span>
+          </div>
+        </button>
+      `).join('') || `<div class="quiet-note" style="grid-column:1/-1;text-align:center;padding:30px 0;">No tasks in this category.</div>`;
+    }
+
+    // =========================================================================
+    // WORKFLOWS, APPS, MEMORY, HISTORY, SETTINGS, ONBOARDING
     // =========================================================================
     function renderWorkflows() {
       document.getElementById('workflowList').innerHTML = state.workflows.map(wf => `
@@ -2366,9 +2258,6 @@
       showToast(`Created "${name}"`);
     }
 
-    // =========================================================================
-    // APPS
-    // =========================================================================
     function renderApps() {
       document.getElementById('appsGrid').innerHTML = state.apps.map(app => `
         <div class="app-card">
@@ -2485,9 +2374,6 @@
       showToast(`${name} connected`);
     }
 
-    // =========================================================================
-    // MEMORY, HISTORY, SETTINGS, ONBOARDING
-    // =========================================================================
     function switchMemoryTab(tab) {
       document.getElementById('memTabNotesBtn').classList.toggle('active', tab === 'memory');
       document.getElementById('memTabFoldersBtn').classList.toggle('active', tab === 'private');
@@ -2546,9 +2432,9 @@
     function bringHistoryToStage(id) {
       const h = state.history.find(x => x.id === id);
       if (!h) return;
+      state.returnedCard = { type: 'reply', desc: `${h.title} — ${h.snippet}` };
       navigate('home');
-      showHomeReply(`${h.title} — ${h.snippet}`);
-      showToast('Restored to Home stage');
+      showToast('Restored to Home');
     }
 
     function renderSettings() {
@@ -2653,6 +2539,7 @@
     // INIT
     // =========================================================================
     renderHome();
+    renderAllTasksPage();
     renderWorkflows();
     renderApps();
     renderMemory();
