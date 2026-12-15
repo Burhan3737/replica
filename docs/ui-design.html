@@ -312,44 +312,83 @@
     }
 
     /* =====================================================================
-       SPATIAL LIVING ENTITIES (3 DISTINCT PHYSICAL FORMS IN OBSIDIAN-INDIGO)
-       Replaces the old right-hand task list panel; zero layout shift for Orb
+       SPATIAL LEFT / RIGHT FRAMELESS LINEAR ZONES (ZERO OVERLAP, ZERO DRIFT)
+       - Left Zone: Ready for review & Proactive initiatives
+       - Right Zone: Running / active tasks
+       - Center: Permanently dead-center 3D Orb + Talk Bar (zero layout shift)
        ===================================================================== */
     .spatial-layer {
       position: absolute;
       inset: 0;
       z-index: 16;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
     .spatial-layer.hidden-field {
       opacity: 0;
       pointer-events: none;
     }
-    .spatial-layer.hidden-field .node-entity {
+    .spatial-layer.hidden-field .spatial-zone {
       pointer-events: none;
     }
 
-    .node-entity {
+    .spatial-zone {
       position: absolute;
-      left: 0;
-      top: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-height: calc(100vh - 144px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       pointer-events: auto;
-      cursor: grab;
-      will-change: transform;
-      touch-action: none;
-      user-select: none;
-      transition: opacity 0.24s ease;
+      z-index: 18;
     }
-    .node-entity:active { cursor: grabbing; }
-    .node-entity.dragging { z-index: 38; }
-    .node-entity.leaving { opacity: 0; pointer-events: none; }
+    .spatial-zone.zone-left {
+      left: 28px;
+      width: 268px;
+    }
+    .spatial-zone.zone-right {
+      right: 28px;
+      width: 248px;
+    }
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .zone-header-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .zone-flow {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 4px 10px;
+      overscroll-behavior: contain;
+    }
+
+    .node-entity {
+      position: relative;
+      width: 100%;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .node-entity.leaving { opacity: 0; transform: scale(0.96); pointer-events: none; }
 
     /* 1. RUNNING CURRENT — Dashed translucent orbital pill + live hairline progress */
-    .entity-running {
-      width: 222px;
-      transform: translate(-50%, -50%);
-    }
+    .entity-running { width: 100%; }
     .running-core {
       position: relative;
       display: flex;
@@ -368,11 +407,12 @@
     .entity-running:hover .running-core {
       border-color: rgba(154, 160, 248, 0.72);
       background: radial-gradient(circle at 50% 35%, rgba(102, 107, 224, 0.2), rgba(18, 20, 28, 0.88) 78%);
-      transform: scale(1.03);
+      transform: translateY(-2px);
     }
     .entity-running.just-arrived .running-core {
       border-color: rgba(154, 160, 248, 0.85);
       box-shadow: 0 0 28px rgba(102, 107, 224, 0.28), 0 12px 32px rgba(0, 0, 0, 0.45);
+      animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .running-kind {
       font-family: var(--font-mono);
@@ -390,7 +430,7 @@
       letter-spacing: -0.01em;
       color: var(--text-primary);
       line-height: 1.25;
-      max-width: 184px;
+      max-width: 196px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -398,13 +438,13 @@
     .running-telemetry {
       font-size: 11px;
       color: var(--text-secondary);
-      max-width: 184px;
+      max-width: 196px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .running-progress-track {
-      width: 104px;
+      width: 112px;
       height: 2.5px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
@@ -418,10 +458,7 @@
     }
 
     /* 2. READY SPECIMEN — Sculpted chamfered obsidian-glass card with mint luminous edge */
-    .entity-ready {
-      width: 248px;
-      transform: translate(-50%, -50%);
-    }
+    .entity-ready { width: 100%; }
     .specimen-slab {
       position: relative;
       background: linear-gradient(155deg, rgba(26, 29, 38, 0.94), rgba(17, 19, 25, 0.92));
@@ -508,10 +545,7 @@
     }
 
     /* 3. PROACTIVE INITIATIVE — Asymmetric organic obsidian-indigo glass lens */
-    .entity-proactive {
-      width: 244px;
-      transform: translate(-50%, -50%);
-    }
+    .entity-proactive { width: 100%; }
     .anomaly-shell {
       position: relative;
       padding: 14px 16px 13px;
@@ -1645,14 +1679,15 @@
 
     @media (max-width: 1180px) {
       .ready-tuck-pill { right: 18px; }
+      .spatial-zone.zone-left { left: 16px; width: 224px; }
+      .spatial-zone.zone-right { right: 16px; width: 210px; }
     }
 
     @media (max-width: 760px) {
       .home-stage { padding: 4px 18px 22px; }
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
       .avatar-orb-btn, .avatar-canvas { width: 186px; height: 186px; }
-      .entity-ready, .entity-proactive { width: 214px; }
-      .entity-running { width: 196px; }
+      .spatial-zone.zone-left, .spatial-zone.zone-right { width: 44vw; top: 14px; transform: none; max-height: 46vh; }
     }
   </style>
 </head>
@@ -2996,7 +3031,6 @@
       const masterCanvas = document.getElementById('masterReplicaOrbCanvas');
       const masterBtn = document.getElementById('masterReplicaBtn');
       if (masterCanvas && masterBtn && masterBtn.classList.contains('visible')) drawVolumetricOrb(masterCanvas, false);
-      stepSpatialPhysics();
       stepFxCanvas();
 
       requestAnimationFrame(frameLoop);
@@ -3023,7 +3057,7 @@
     }
 
     // =========================================================================
-    // SPATIAL LIVING ENTITIES (3 PHYSICAL FORMS AROUND THE CENTERED 3D ORB)
+    // SPATIAL LEFT / RIGHT FRAMELESS LINEAR ZONES (READY LEFT, RUNNING RIGHT)
     // =========================================================================
     function getReadyQueue() {
       return state.tasks.filter(t => t.inQueue && (t.group === 'ready' || t.group === 'initiative'));
@@ -3033,159 +3067,15 @@
       return state.tasks.filter(t => t.group === 'running');
     }
 
-    function getHomeEntities() {
-      return [...getReadyQueue(), ...getRunningTasks()];
-    }
-
-    const spatialPos = {}; // id -> { x, y, vx, vy, phase }
-    let dragState = null;
-
-    function getPerimeterSlot(index, w, h) {
-      // Balanced perimeter anchors strictly outside the centered 3D Orb & above Talk bar
-      const leftX = Math.max(150, Math.min(w * 0.19, w / 2 - 310));
-      const rightX = Math.min(w - 150, Math.max(w * 0.81, w / 2 + 310));
-      const safeBottom = h - 156;
-      const slots = [
-        { x: rightX, y: Math.max(110, h * 0.24) },
-        { x: leftX,  y: Math.max(122, h * 0.28) },
-        { x: rightX - 10, y: Math.min(safeBottom, h * 0.56) },
-        { x: leftX + 10,  y: Math.min(safeBottom, h * 0.62) },
-        { x: rightX - 24, y: Math.min(safeBottom, h * 0.80) },
-        { x: leftX + 24,  y: Math.min(safeBottom, h * 0.80) }
-      ];
-      const base = slots[index % slots.length];
-      const ring = Math.floor(index / slots.length);
-      return { x: base.x + ring * 18, y: Math.min(safeBottom, base.y + ring * 26) };
-    }
-
-    function ensureSpatialPos(entities) {
-      const stage = document.getElementById('homeStage');
-      const w = stage ? stage.clientWidth : window.innerWidth;
-      const h = stage ? stage.clientHeight : window.innerHeight - 58;
-      entities.forEach((item, idx) => {
-        if (!spatialPos[item.id]) {
-          const slot = getPerimeterSlot(idx, w, h);
-          spatialPos[item.id] = { x: slot.x, y: slot.y, vx: 0, vy: 0, phase: idx * 1.45 };
-        }
-      });
-    }
-
-    function stepSpatialPhysics() {
-      if (state.view !== 'home' || state.shelfCollapsed) return;
-      const layer = document.getElementById('spatialLayer');
-      const stage = document.getElementById('homeStage');
-      if (!layer || !stage) return;
-
-      const w = stage.clientWidth;
-      const h = stage.clientHeight;
-      const cx = w / 2;
-      const cy = h * 0.44;
-      const orbExclusionR = w < 900 ? 150 : 210;
-      const entities = getHomeEntities();
-
-      for (let i = 0; i < entities.length; i++) {
-        const item = entities[i];
-        const p = spatialPos[item.id];
-        if (!p) continue;
-        const isDragged = dragState && dragState.id === item.id;
-
-        if (!isDragged) {
-          // Gentle Orb exclusion repulsion so entities never overlap the 3D Orb
-          const dx = p.x - cx;
-          const dy = p.y - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist < orbExclusionR) {
-            const push = (orbExclusionR - dist) * 0.04;
-            p.vx += (dx / dist) * push;
-            p.vy += (dy / dist) * push;
-          }
-
-          // Soft neighbor repulsion so floating entities stay clean & legible
-          for (let j = i + 1; j < entities.length; j++) {
-            const q = spatialPos[entities[j].id];
-            if (!q) continue;
-            const nx = p.x - q.x;
-            const ny = p.y - q.y;
-            const nd = Math.hypot(nx, ny) || 1;
-            const minGap = 152;
-            if (nd < minGap) {
-              const rep = (minGap - nd) * 0.018;
-              p.vx += (nx / nd) * rep;
-              p.vy += (ny / nd) * rep;
-              q.vx -= (nx / nd) * rep;
-              q.vy -= (ny / nd) * rep;
-            }
-          }
-
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vx *= 0.84;
-          p.vy *= 0.84;
-
-          // Keep comfortably inside stage & above bottom Talk bar
-          const padX = Math.min(136, w * 0.2);
-          p.x = Math.max(padX, Math.min(w - padX, p.x));
-          p.y = Math.max(76, Math.min(h - 146, p.y));
-        }
-
-        const el = layer.querySelector(`[data-ready-id="${item.id}"]`);
-        if (el) {
-          const bobX = isDragged ? 0 : Math.sin(animTime * 0.55 + p.phase) * 2.5;
-          const bobY = isDragged ? 0 : Math.cos(animTime * 0.72 + p.phase) * 3.2;
-          el.style.left = (p.x + bobX).toFixed(1) + 'px';
-          el.style.top = (p.y + bobY).toFixed(1) + 'px';
-        }
-      }
-    }
-
-    function startEntityDrag(e, id) {
-      if (e.button !== 0) return;
-      const p = spatialPos[id];
-      if (!p) return;
-      dragState = {
-        id,
-        startClientX: e.clientX,
-        startClientY: e.clientY,
-        origX: p.x,
-        origY: p.y,
-        moved: false
-      };
-      const el = document.querySelector(`[data-ready-id="${id}"]`);
-      if (el) el.classList.add('dragging');
-    }
-
-    document.addEventListener('pointermove', (e) => {
-      if (!dragState) return;
-      const dx = e.clientX - dragState.startClientX;
-      const dy = e.clientY - dragState.startClientY;
-      if (Math.hypot(dx, dy) > 5) dragState.moved = true;
-      if (dragState.moved && spatialPos[dragState.id]) {
-        spatialPos[dragState.id].x = dragState.origX + dx;
-        spatialPos[dragState.id].y = dragState.origY + dy;
-      }
-    });
-
-    document.addEventListener('pointerup', () => {
-      if (!dragState) return;
-      const finished = dragState;
-      dragState = null;
-      const el = document.querySelector(`[data-ready-id="${finished.id}"]`);
-      if (el) el.classList.remove('dragging');
-      if (!finished.moved) {
-        openTaskInside(finished.id);
-      }
-    });
-
     function renderReadyQueue() {
       const ready = getReadyQueue();
       const working = getRunningTasks();
-      const allActive = [...ready, ...working];
       document.getElementById('navTasksCount').textContent = String(state.tasks.filter(t => t.group !== 'done').length);
 
       const layer = document.getElementById('spatialLayer');
       const pill = document.getElementById('readyTuckPill');
 
-      if (!allActive.length) {
+      if (!ready.length && !working.length) {
         state.shelfCollapsed = false;
         pill.classList.remove('visible');
         if (layer) layer.innerHTML = '';
@@ -3203,45 +3093,19 @@
       if (layer) layer.classList.toggle('hidden-field', state.shelfCollapsed);
       if (!layer) return;
 
-      ensureSpatialPos(allActive);
-
-      layer.innerHTML = allActive.map(item => {
-        const p = spatialPos[item.id] || { x: 200, y: 200 };
+      const leftCardsHtml = ready.map(item => {
         const isFresh = state.freshItemId === item.id;
-        const posStyle = `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;`;
-
-        if (item.group === 'running') {
-          const pct = Math.max(12, Math.min(96, item.progress || 42));
-          return `
-            <div
-              class="node-entity entity-running ${isFresh ? 'just-arrived' : ''}"
-              data-ready-id="${item.id}"
-              style="${posStyle}"
-              onpointerdown="startEntityDrag(event, '${item.id}')"
-              onmouseenter="previewReadyHover('${item.id}')"
-              onmouseleave="clearReadyHover()"
-              title="Click to inspect or steer · Drag to move"
-            >
-              <div class="running-core">
-                <div class="running-kind"><span class="dot dot-pulse"></span><span>Running · ${pct}%</span></div>
-                <div class="running-title">${esc(item.title)}</div>
-                <div class="running-telemetry">${esc(item.line)}</div>
-                <div class="running-progress-track"><div class="running-progress-fill" style="width:${pct}%"></div></div>
-              </div>
-            </div>
-          `;
-        }
-
         if (item.group === 'initiative') {
           return `
             <div
               class="node-entity entity-proactive ${isFresh ? 'just-arrived' : ''}"
               data-ready-id="${item.id}"
-              style="${posStyle}"
-              onpointerdown="startEntityDrag(event, '${item.id}')"
+              role="button"
+              tabindex="0"
+              onclick="openTaskInside('${item.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
               onmouseenter="previewReadyHover('${item.id}')"
               onmouseleave="clearReadyHover()"
-              title="Click to open specimen lens · Drag to move"
             >
               <div class="anomaly-shell">
                 <div class="anomaly-tag">
@@ -3254,17 +3118,16 @@
             </div>
           `;
         }
-
-        // Ready Specimen
         return `
           <div
             class="node-entity entity-ready ${isFresh ? 'just-arrived' : ''}"
             data-ready-id="${item.id}"
-            style="${posStyle}"
-            onpointerdown="startEntityDrag(event, '${item.id}')"
+            role="button"
+            tabindex="0"
+            onclick="openTaskInside('${item.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
             onmouseenter="previewReadyHover('${item.id}')"
             onmouseleave="clearReadyHover()"
-            title="Click to inspect specimen · Drag to move"
           >
             <div class="specimen-slab">
               <div class="specimen-meta">
@@ -3275,12 +3138,57 @@
               <div class="specimen-excerpt">${esc(item.line)}</div>
               <div class="specimen-foot">
                 <span>${esc(item.source)}</span>
-                <span class="specimen-cta">Inspect →</span>
+                <span class="specimen-cta">Open →</span>
               </div>
             </div>
           </div>
         `;
       }).join('');
+
+      const rightCardsHtml = working.map(item => {
+        const isFresh = state.freshItemId === item.id;
+        const pct = Math.max(12, Math.min(96, item.progress || 42));
+        return `
+          <div
+            class="node-entity entity-running ${isFresh ? 'just-arrived' : ''}"
+            data-ready-id="${item.id}"
+            role="button"
+            tabindex="0"
+            onclick="openTaskInside('${item.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+            onmouseenter="previewReadyHover('${item.id}')"
+            onmouseleave="clearReadyHover()"
+          >
+            <div class="running-core">
+              <div class="running-kind"><span class="dot dot-pulse"></span><span>Running · ${pct}%</span></div>
+              <div class="running-title">${esc(item.title)}</div>
+              <div class="running-telemetry">${esc(item.line)}</div>
+              <div class="running-progress-track"><div class="running-progress-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      layer.innerHTML = `
+        ${ready.length ? `
+          <div class="spatial-zone zone-left" aria-label="Ready for review">
+            <div class="zone-header">
+              <span class="zone-header-left"><span class="dot dot-active"></span>Ready for you</span>
+              <span>${ready.length}</span>
+            </div>
+            <div class="zone-flow">${leftCardsHtml}</div>
+          </div>
+        ` : ''}
+        ${working.length ? `
+          <div class="spatial-zone zone-right" aria-label="Running tasks">
+            <div class="zone-header">
+              <span class="zone-header-left"><span class="dot dot-pulse"></span>Running</span>
+              <span>${working.length}</span>
+            </div>
+            <div class="zone-flow">${rightCardsHtml}</div>
+          </div>
+        ` : ''}
+      `;
 
       if (state.freshItemId) {
         const freshId = state.freshItemId;
