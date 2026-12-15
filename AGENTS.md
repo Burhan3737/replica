@@ -21,3 +21,8 @@ This project connects to personal accounts (Gmail, Outlook, Calendar, Claude, lo
 - **Token Isolation:** Connector OAuth tokens must always be stored in a protected secrets location that `PathGuard` blocks the agent from reading.
 - **Least Privilege:** New connectors default to **read-only** scopes until explicit user-approval flows are implemented.
 - **README Audience:** Keep `README.md` clean and user-facing. Put internal planning, research, and technical deep dives under `docs/`.
+
+## 3. Orchestrator Workflow
+
+- **Session Bootstrap:** At the start of every session, read `docs/ORCHESTRATOR_MEMORY.md` to load the Orchestrator's identity, product vision, locked-in decisions, active phase, and strict subagent delegation rules.
+- **Keep It Current:** Update `docs/ORCHESTRATOR_MEMORY.md` whenever major decisions, milestones, or backlog items change (never include personal data or secrets).

@@ -1,7 +1,7 @@
 # Replica v2 — System Design & Evolvable Data Architecture
 
 > **Status:** Architecture Specification (Planning Phase)  
-> **Scope:** Local-first always-on Windows PC architecture with clean seams to evolve into a Hosted Multi-User SaaS (`api.replica.app`) without rewriting domain logic.  
+> **Scope:** Pluggable multi-harness (`Claude` | `OpenCode` | `Codex`) control plane spanning three deployment topologies — **Personal PC (Local Always-On)**, **Family / Small-Group 24/7 Server**, and **Hosted Multi-User SaaS** — without rewriting domain logic.  
 > **Companion Visual Explorer:** Open [`docs/system-workflows.html`](./system-workflows.html) directly in any browser for interactive diagrams, sequence steppers, and migration simulations.
 
 ---
@@ -26,11 +26,12 @@ Replica is designed around a **single local control plane** on Windows that owns
 │  └────────────────────┘                  │  └────────────┬─────────────┘  │  │
 │                                          │               │                │  │
 │  ┌────────────────────┐   HTTP / SSE     │  ┌────────────▼─────────────┐  │  │
-│  │  Installed PWA /   │◄────────────────►│  │  Agent Core & Guardrails │  │  │
-│  │  Browser Client    │   (same-origin)  │  │  • Claude Agent SDK      │  │  │
-│  │  (React + Vite)    │                  │  │  • PathGuard (PreToolUse)│  │  │
-│  │  • Chat & Tools    │                  │  │  • Approval/Elicitation  │  │  │
-│  │  • Connectors Hub  │                  │  └─────┬──────────────┬─────┘  │  │
+│  │  Installed PWA /   │◄────────────────►│  │  AgentCore & Guardrails  │  │  │
+│  │  Browser Client    │   (same-origin)  │  │  • Pluggable AgentProvider│  │  │
+│  │  (React + Vite)    │                  │  │    (Claude|OpenCode|Codex)│  │  │
+│  │  • Chat & Tools    │                  │  │  • PathGuard / Native Map│  │  │
+│  │  • Connectors Hub  │                  │  │  • Approval/Elicitation  │  │  │
+│  │  • Memory & Safety │                  │  └─────┬──────────────┬─────┘  │  │
 │  │  • Memory & Safety │                  │        │              │        │  │
 │  └────────────────────┘                  │  ┌─────▼─────┐  ┌─────▼─────┐  │  │
 │                                          │  │ Hub-Spoke │  │ 4-Tier    │  │  │
@@ -43,29 +44,40 @@ Replica is designed around a **single local control plane** on Windows that owns
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 1.2 Local PC vs. Hosted Multi-User SaaS Boundary
+### 1.2 Three Deployment Topologies (Same Core, Zero Rewrites)
 
-Domain logic (agent orchestration, prompt assembly, tool permission checks, connector tool handlers, memory formatting) never imports OS-specific or DB-driver-specific modules directly. Every environment-dependent capability sits behind an adapter interface:
+Domain logic (agent orchestration, prompt assembly, tool permission checks, connector tool handlers, memory formatting) never imports OS-specific, harness-specific, or DB-driver-specific modules directly. The exact same `workspace_id` + `TokenStore` + `StorageAdapter` + `AgentProvider` core powers **three deployment topologies**:
 
-| Concern | Local PC Mode (`127.0.0.1:7777`) | Hosted SaaS Evolution (`api.replica.app`) | Boundary Interface |
-|---|---|---|---|
-| **Process Host** | `ReplicaTray.exe` (C# WinForms, `CreateNoWindow=true`, Mutex) | Containerized Node.js pods behind HTTPS load balancer | Process entrypoint only |
-| **Client Auth** | Loopback-only bind (`127.0.0.1`) + CSRF origin check | Session cookies / OIDC JWT + `workspace_id` tenant scoping | `AuthContext` middleware |
-| **Tier 1 Memory** | Local `agent-home/memory/*.md` on NTFS | Object storage / synced workspace volume per `workspace_id` | `MemoryFileStore` |
-| **Tier 2 Source of Truth** | SQLite (WAL mode) at `agent-home/data/replica.db` | Managed PostgreSQL (pooled, RLS by `workspace_id`) | Drizzle Repository Interfaces |
-| **Tier 3 Derived Index** | Local `agent-home/cache/index.db` (FTS5 + embeddings) | Managed search / pgvector index (ephemeral, rebuildable) | `SearchIndexStore` |
-| **Tier 4 Secrets** | Windows Credential Manager (`@napi-rs/keyring`) + `vault.enc` | Envelope encryption: Cloud KMS + `KmsPostgresTokenStore` | `TokenStore` |
-| **OAuth Callback** | `http://127.0.0.1:7777/api/auth/<provider>/callback` | `https://api.replica.app/oauth/<provider>/callback` | `OAuthRedirectResolver` |
-| **Refresh Lock** | In-process per-connection Promise mutex | Postgres `SELECT ... FOR UPDATE` / Redis distributed lock | `TokenStore.withRefreshLock` |
-| **Local Tool Sandbox** | Windows `PathGuard` (`PreToolUse` hook) | Isolated per-tenant container / remote-only MCPs | `ToolPolicyGuard` |
+1. **Personal PC (Local Always-On):** `ReplicaTray.exe` + `127.0.0.1:7777` + SQLite WAL + Windows Credential Manager (`@napi-rs/keyring` + `vault.enc`). Zero cloud dependency; ideal for a single power user whose PC stays on.
+2. **Family / Small-Group 24/7 Server (Self-Hosted VPS / Cloud):** One always-on Replica server running 24/7 (e.g., `https://replica.family.example`) so non-technical family members whose laptops are **not** on 24/7 simply sign in from their phone or browser. Each person gets an isolated `workspace_id`, their own Tier 1 Markdown memory, and their own OAuth connections—zero repo forking or laptop uptime required.
+3. **Hosted Multi-User SaaS (`api.replica.app`):** Public-scale multi-tenant deployment with KMS-encrypted Postgres + verified OAuth apps (Google CASA Tier 2 + Microsoft Publisher Verification).
+
+| Concern | 1. Personal PC (`127.0.0.1:7777`) | 2. Family / Small-Group 24/7 Server | 3. Hosted Multi-User SaaS (`api.replica.app`) | Boundary Interface |
+|---|---|---|---|---|
+| **Process Host** | `ReplicaTray.exe` (C# WinForms, `CreateNoWindow=true`, Mutex) | Single always-on Docker / systemd Node service behind Caddy/Nginx TLS | Containerized Node.js pods behind HTTPS load balancer | Process entrypoint only |
+| **Client Auth** | Loopback-only bind (`127.0.0.1`) + CSRF origin check | Invite-only passkey / magic-link / OIDC login per family member (`workspace_id`) | Public OIDC / session auth + strict `workspace_id` tenant scoping | `AuthContext` middleware |
+| **Tier 1 Memory** | Local `agent-home/memory/*.md` on NTFS | Per-member isolated directory `workspaces/<workspace_id>/memory/*.md` | Object storage / synced workspace volume per `workspace_id` | `MemoryFileStore` |
+| **Tier 2 Source of Truth** | SQLite (WAL mode) at `agent-home/data/replica.db` | SQLite WAL (small group) or single Postgres instance scoped by `workspace_id` | Managed PostgreSQL (pooled, RLS by `workspace_id`) | Drizzle Repository Interfaces |
+| **Tier 3 Derived Index** | Local `agent-home/cache/index.db` (FTS5 + embeddings) | Shared `cache/index.db` partitioned by `workspace_id` (rebuildable) | Managed search / pgvector index (ephemeral, rebuildable) | `SearchIndexStore` |
+| **Tier 4 Secrets** | Windows Credential Manager (`@napi-rs/keyring`) + `vault.enc` | Server-managed Master Key (OS keyring / env KMS) + per-workspace encrypted vault | Envelope encryption: Cloud KMS + `KmsPostgresTokenStore` | `TokenStore` |
+| **OAuth Callback** | `http://127.0.0.1:7777/api/auth/<provider>/callback` | `https://replica.family.example/oauth/<provider>/callback` | `https://api.replica.app/oauth/<provider>/callback` | `OAuthRedirectResolver` |
+| **Refresh Lock** | In-process per-connection Promise mutex | In-process mutex (single node) or Postgres `SELECT ... FOR UPDATE` | Postgres `SELECT ... FOR UPDATE` / Redis distributed lock | `TokenStore.withRefreshLock` |
+| **Tool Guardrails** | Centralized MCP Gateway + `PathGuard` mapped to active `AgentProvider` | Centralized MCP Gateway + per-workspace sandboxed tools | Centralized MCP Gateway + isolated per-tenant containers / remote MCPs | `ToolPolicyGuard` + `McpGateway` |
+
+#### Autonomous Action-Taker Trajectory
+Replica's architecture is intentionally staged to evolve from a safe assistant into a trustworthy **Autonomous Action-Taker** under explicit, user-configured autonomy tiers:
+- **Stage 1 (MVP — Read-Only):** Read-only Gmail & Outlook connectors (`gmail.readonly`, `Mail.Read`) + human-in-the-loop chat.
+- **Stage 2 (Supervised Writes):** Draft/send emails, create calendar events, or open issues gated behind explicit UI **Approve / Deny** cards (`supervised` tier).
+- **Stage 3 (Proactive Outreach):** Always-on 24/7 triggers (scheduled morning briefs, urgent inbox alerts) where Replica proactively emails or notifies the user.
+- **Stage 4 (Scoped Autonomy & Optional Passive Context):** End-to-end recurring workflows and opt-in passive context signals governed by explicit per-tool budgets, audit logs, and one-click revocation.
 
 ### 1.3 Single Client-Server Typed Contract Boundary
 
 Inspired by **T3 Code's** single transport boundary, the frontend and backend share a strict Zod contract package (`src/contracts/`). All HTTP requests, responses, and Server-Sent Events (SSE) are validated at the boundary:
 
 - **REST Endpoints (`/api/v1/*`):**
-  - `GET /api/v1/health` — Server readiness, Claude SDK auth status, active schema version.
-  - `POST /api/v1/onboarding/claude` — Verify Claude CLI session or validate `ANTHROPIC_API_KEY`.
+  - `GET /api/v1/health` — Server readiness, active `AgentProvider` health/capabilities, active schema version.
+  - `POST /api/v1/onboarding/provider` — Verify selected harness auth (Claude CLI / `ANTHROPIC_API_KEY`, OpenCode server/model, or Codex CLI / `OPENAI_API_KEY`).
   - `POST /api/v1/conversations/:id/turns` — Submit user prompt, returns `turnId` and opens/feeds SSE stream.
   - `POST /api/v1/approvals/:approvalId` — Explicit user `approve` / `deny` decision for `supervised` tools or MCP elicitations.
   - `GET /api/v1/connectors` / `POST /api/v1/connectors/:id/connect` / `POST /api/v1/connectors/custom` — Connector lifecycle.
@@ -74,7 +86,7 @@ Inspired by **T3 Code's** single transport boundary, the frontend and backend sh
   ```ts
   // Discriminated union validated by Zod on both server emit & client parse
   type SseEvent =
-    | { type: "turn.started"; turnId: string; timestamp: string }
+    | { type: "turn.started"; turnId: string; providerId: string; timestamp: string }
     | { type: "text.delta"; turnId: string; delta: string }
     | { type: "tool.proposed"; turnId: string; toolCallId: string; server: string; tool: string; tier: "read-only" | "supervised" | "full" }
     | { type: "tool.blocked"; turnId: string; toolCallId: string; reason: string; rule: "PathGuard" | "PermissionTier" | "UnauthenticatedMcp" }
@@ -82,6 +94,47 @@ Inspired by **T3 Code's** single transport boundary, the frontend and backend sh
     | { type: "tool.completed"; turnId: string; toolCallId: string; durationMs: number; status: "ok" | "error" }
     | { type: "turn.finished"; turnId: string; usage: { inputTokens: number; outputTokens: number } };
   ```
+
+### 1.4 Multi-Harness Pluggable `AgentProvider` Layer
+
+Replica is **not locked to a single agent SDK**. `AgentCore` talks exclusively to a canonical **`AgentProvider`** interface so users can run or switch between agent harnesses at any time without changing UI, memory, storage, or connectors:
+
+| Harness Adapter | SDK / Runtime | Auth Options | MCP & Session Support | Local Sandbox / Guardrail Mapping |
+|---|---|---|---|---|
+| **Claude Agent SDK** | `@anthropic-ai/claude-agent-sdk` | Claude Code CLI login or `ANTHROPIC_API_KEY` | In-process SDK MCP + Remote/stdio MCP + session resume | In-process JS `PreToolUse` hook (`PathGuard`) |
+| **OpenCode** | `@opencode-ai/sdk` (local HTTP/SSE server) | 200+ models / provider keys | Native MCP + session resume | Maps `PathGuard` deny-list onto OpenCode permission rules |
+| **OpenAI Codex SDK** | `@openai/codex-sdk` (local Codex CLI over JSONL) | ChatGPT login or `OPENAI_API_KEY` | Native MCP + `resumeThread` | Maps `PathGuard` onto Codex `sandboxMode` + `approvalMode` |
+
+#### Canonical `AgentProvider` Contract & Normalized `ProviderEvent` Stream
+```ts
+export interface AgentProviderCapabilities {
+  supportsPreToolUseHook: boolean;
+  supportsInProcessMcp: boolean;
+  supportsSessionResume: boolean;
+  supportsInterrupt: boolean;
+}
+
+export type ProviderEvent =
+  | { type: "session.ready"; externalSessionId: string }
+  | { type: "text.delta"; delta: string }
+  | { type: "tool.call"; toolCallId: string; name: string; input: Record<string, unknown> }
+  | { type: "tool.result"; toolCallId: string; output: unknown; isError?: boolean }
+  | { type: "approval.request"; approvalId: string; summary: string; payload: Record<string, unknown> }
+  | { type: "turn.completed"; usage?: { inputTokens: number; outputTokens: number } }
+  | { type: "error"; message: string; recoverable: boolean };
+
+export interface AgentProvider {
+  readonly id: "claude" | "opencode" | "codex" | string;
+  readonly label: string;
+  readonly capabilities: AgentProviderCapabilities;
+  healthCheck(): Promise<{ ok: boolean; detail?: string }>;
+  run(input: ProviderRunInput): AsyncIterable<ProviderEvent>;
+  interrupt?(turnId: string): Promise<void>;
+  dispose?(): Promise<void>;
+}
+```
+
+> **Cross-Harness Security Invariant:** Because only Claude Agent SDK supports an in-process JavaScript `PreToolUse` hook, Replica enforces all **connector and MCP tool guardrails centrally inside the Hub-and-Spoke MCP Gateway** (identical enforcement for Claude, OpenCode, and Codex). For local filesystem/shell tools, each provider adapter translates `PathGuard` constraints into its harness's native safety primitives (`PreToolUse` in Claude, permission rules in OpenCode, `sandboxMode` + `approvalMode` in Codex).
 
 ---
 
@@ -177,25 +230,26 @@ replica-export-2026-04-12/
 3. **Storage Preflight:** Server opens `replica.db` (WAL mode), checks `schema_meta`, runs `VACUUM INTO` backup + additive migrations if needed, and initializes `LocalVaultTokenStore` via Windows Credential Manager.
 4. **Health Ready:** Tray polls `GET /api/v1/health` until `200 OK` and updates tray tooltip (`Replica — Running`).
 5. **First-Run Onboarding Gate:**
-   - UI detects `claudeAuth.status !== "connected"` and locks the Chat view behind a 3-step guided setup:
-     1. **Claude Agent SDK Gate (Required):** Auto-detects an existing Claude Code CLI login on the PC **or** accepts an `ANTHROPIC_API_KEY` (stored in Tier 4 `vault.enc`), then runs a live lightweight ping to verify connectivity.
+   - UI detects `providerAuth.status !== "connected"` and locks the Chat view behind a 3-step guided setup:
+     1. **Agent Harness Gate (Required):** Choose **Claude Agent SDK** (auto-detects Claude CLI or `ANTHROPIC_API_KEY`), **OpenCode** (local HTTP/SSE server + 200+ models), or **OpenAI Codex SDK** (ChatGPT login or `OPENAI_API_KEY`), then run `provider.healthCheck()` to verify connectivity.
      2. **Workspace & Safety Defaults:** Sets agent name, working folder (`C:\Users\alex\Documents\ReplicaWorkspace`), and reviews pre-selected `PathGuard` blocked directories (`.ssh`, `.aws`, browser profiles, `agent-home/secrets/`).
      3. **Optional First Connectors:** One-click cards to connect Gmail (read-only), Outlook (read-only), or add a Custom MCP server.
 
 ### 3.2 Chat Turn Execution, `PathGuard` & Hub-and-Spoke MCP Gateway
 
 ```text
-User Prompt ─► Zod Validate ─► Claude Agent SDK Turn ─► Tool Call Proposed
+User Prompt ─► Zod Validate ─► AgentCore ─► AgentProvider (Claude|OpenCode|Codex)
                                                               │
                        ┌──────────────────────────────────────┴──────────────────────────────────┐
                        ▼                                                                         ▼
          [Local Tool: Read/Write/Shell]                                              [MCP Tool: Gmail/Outlook/Custom]
                        │                                                                         │
                        ▼                                                                         ▼
-          PreToolUse: PathGuard Check                                             Hub-and-Spoke MCP Gateway
-          • Canonicalize Windows path                                             • Gate unauthenticated servers
-          • Resolve symlinks / UNC / ..                                           • Check static permission tier:
-          • Check hard-blocked secrets                                              - read-only  -> allow
+          PathGuard / Native Harness Map                                          Hub-and-Spoke MCP Gateway (Central)
+          • Claude: PreToolUse JS hook                                            • Identical across ALL harnesses
+          • OpenCode: permission rules                                            • Gate unauthenticated servers
+          • Codex: sandboxMode + approvalMode                                     • Check static permission tier:
+          • Hard-blocks agent-home/secrets/                                         - read-only  -> allow
                        │                                                            - supervised -> UI Approval Card
             ┌──────────┴──────────┐                                                 - full       -> allow (audited)
             ▼                     ▼                                                              │
@@ -209,7 +263,7 @@ User Prompt ─► Zod Validate ─► Claude Agent SDK Turn ─► Tool Call Pr
                 Sanitized Result ◄───────────────────────────────────────────────────────────────┘
                        │
                        ▼
-           Claude streams final answer ─► SSE text.delta ─► Persist Turn (Tier 2 SQLite)
+    Normalized ProviderEvent ─► SSE text.delta ─► Persist Turn (Tier 2 SQLite/Postgres)
 ```
 
 **T3 Code Pitfalls Prevented From Day 1:**
@@ -243,15 +297,17 @@ User Prompt ─► Zod Validate ─► Claude Agent SDK Turn ─► Tool Call Pr
 
 ---
 
-## 4. Architecture Decision Records (ADRs 001–008)
+## 4. Architecture Decision Records (ADRs 001–010)
 
 | ID | Decision | Status | Rationale & Key Tradeoffs |
 |---|---|---|---|
 | **ADR-001** | **Silent C# WinForms Tray (`ReplicaTray.exe`) + Localhost Node + PWA** over Electron | Accepted | ~15 KB native launcher using Windows' built-in `csc.exe`, zero bundled Chromium RAM overhead (~300 MB saved), clean taskbar window via PWA. Tradeoff: Windows-specific tray host (macOS/Linux would use a tiny native equivalent later). |
 | **ADR-002** | **Direct Local OAuth + In-Process SDK MCPs + Custom MCP Gateway** over Composio | Accepted | Keeps personal email tokens 100% on the user's PC with zero third-party cloud proxy or vendor lock-in. Tradeoff: 5-minute one-time OAuth client setup in Local Mode; CASA Tier 2 (~$500–$900/yr) only if/when hosting Gmail for >100 public SaaS users. |
-| **ADR-003** | **Single Typed Client-Server Contract Boundary (Zod + REST/SSE)** | Accepted | Mirrors T3 Code's single transport boundary: prevents frontend/backend drift, simplifies Playwright/mock testing (`REPLICA_MOCK_MODE=1`), and lets the same UI talk to `127.0.0.1:7777` or `api.replica.app`. |
+| **ADR-003** | **Single Typed Client-Server Contract Boundary (Zod + REST/SSE)** | Accepted | Mirrors T3 Code's single transport boundary: prevents frontend/backend drift, simplifies Playwright/mock testing (`REPLICA_MOCK_MODE=1`), and lets the same UI talk to `127.0.0.1:7777`, `replica.family.example`, or `api.replica.app`. |
 | **ADR-004** | **4-Tier Storage + Drizzle Repository Interfaces** (SQLite WAL → Postgres) | Accepted | Separates human-owned Markdown (Tier 1), structured source of truth (Tier 2), rebuildable indexes (Tier 3), and encrypted secrets (Tier 4). Repository interfaces + UUIDv7 + `workspace_id` allow swapping SQLite for Postgres without touching domain code. |
 | **ADR-005** | **Master Key in Windows Credential Manager + AES-256-GCM `vault.enc`** | Accepted | Bypasses Windows Credential Manager's 2,560-byte blob limit while keeping the 256-bit Master Key protected by the OS keychain. Hard-blocked by `PathGuard` and cleanly swappable to `KmsPostgresTokenStore`. |
 | **ADR-006** | **Forward-Only Additive Migrations + `VACUUM INTO` Snapshots + Lazy Zod Upcasters** | Accepted | Guarantees zero-data-loss upgrades for local users who cannot rely on a DBA. Pre-migration snapshots provide instant rollback; lazy Zod upcasters decouple JSON payload evolution from blocking DB migrations. |
 | **ADR-007** | **Hub-and-Spoke MCP Gateway with Static Permission Tiers & Auth Gating** | Accepted | Incorporates hard-won T3 Code lessons: gates unauthenticated OAuth MCPs, normalizes issuer URLs, enforces explicit UI approval cards for `supervised` tools, and defaults all built-in connectors to `read-only`. |
-| **ADR-008** | **Canonical Portable Export/Import (Versioned JSONL + Markdown, Zero Secrets)** | Accepted | Ensures user conversations, decisions, and memory outlive any database schema or app rewrite, and enables frictionless Local PC → Hosted SaaS migration without ever exporting raw credentials. |
+| **ADR-008** | **Canonical Portable Export/Import (Versioned JSONL + Markdown, Zero Secrets)** | Accepted | Ensures user conversations, decisions, and memory outlive any database schema or app rewrite, and enables frictionless migration across Local PC, Family Server, and Hosted SaaS without ever exporting raw credentials. |
+| **ADR-009** | **Multi-Harness `AgentProvider` Adapter (`Claude` \| `OpenCode` \| `Codex`)** | Accepted | Prevents vendor lock-in to any single agent SDK by normalizing execution into `AgentProvider.run(): AsyncIterable<ProviderEvent>`. Connector guardrails stay centralized in the MCP Gateway while each adapter maps `PathGuard` to its harness's native sandbox (`PreToolUse`, OpenCode permission rules, Codex `sandboxMode` + `approvalMode`). Tradeoff: small per-harness adapter layer to maintain. |
+| **ADR-010** | **Three-Topology Deployment (Local PC / 24/7 Family Server / Hosted SaaS)** | Accepted | Solves 24/7 availability for non-technical family members whose laptops are not always on without requiring repo forks or premature public SaaS infrastructure—powered by the exact same `workspace_id`, `TokenStore`, `StorageAdapter`, and `AgentProvider` core. Tradeoff: requires `workspace_id` scoping and adapter interfaces from Day 1. |

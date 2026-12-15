@@ -843,12 +843,15 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:12px;">
-        <div class="mode-switcher" role="group" aria-label="Deployment Mode">
+        <div class="mode-switcher" role="group" aria-label="Deployment Topology">
           <button class="mode-btn active" data-mode="local" id="btnModeLocal">
-            <span class="dot online"></span> Local PC Mode
+            <span class="dot online"></span> Local PC
+          </button>
+          <button class="mode-btn" data-mode="family" id="btnModeFamily">
+            <span class="dot warn"></span> Family 24/7 Server
           </button>
           <button class="mode-btn" data-mode="hosted" id="btnModeHosted">
-            <span class="dot accent"></span> Hosted SaaS Evolution
+            <span class="dot accent"></span> Hosted SaaS
           </button>
         </div>
         <div class="mode-pill" id="modeEndpointPill">http://127.0.0.1:7777</div>
@@ -873,9 +876,16 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">Layered System Architecture</h2>
-              <p class="section-desc">Click any component to inspect its responsibilities, security boundaries, and how it swaps cleanly between Local PC and Hosted SaaS.</p>
+              <p class="section-desc">Click any component to inspect its responsibilities, security boundaries, and how it swaps cleanly across Local PC, Family 24/7 Server, and Hosted SaaS.</p>
             </div>
-            <span class="badge" id="archModeBadge">Active: Windows Local Control Plane</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div class="seg-control" id="providerToggle" role="group" aria-label="Active AgentProvider Harness">
+                <button class="seg-btn active" data-provider="claude">Claude SDK</button>
+                <button class="seg-btn" data-provider="opencode">OpenCode</button>
+                <button class="seg-btn" data-provider="codex">Codex SDK</button>
+              </div>
+              <span class="badge" id="archModeBadge">Active: Personal PC (Local Always-On)</span>
+            </div>
           </div>
 
           <div class="arch-stack" id="archDiagram"></div>
@@ -1041,14 +1051,14 @@
       <section class="tab-panel" id="tab-adrs">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Architecture Decision Records (ADRs 001–008)</h2>
-            <p class="section-desc">Key architectural commitments, security invariants, and explicit tradeoffs guiding Replica v2.</p>
+            <h2 class="section-title">Architecture Decision Records (ADRs 001–010)</h2>
+            <p class="section-desc">Key architectural commitments, multi-harness abstractions, three-topology seams, and explicit tradeoffs guiding Replica v2.</p>
           </div>
         </div>
 
         <div class="adr-toolbar">
           <div class="seg-control" id="adrFilterGroup">
-            <button class="seg-btn active" data-cat="all">All (8)</button>
+            <button class="seg-btn active" data-cat="all">All (10)</button>
             <button class="seg-btn" data-cat="runtime">Runtime</button>
             <button class="seg-btn" data-cat="security">Security</button>
             <button class="seg-btn" data-cat="data">Data</button>
@@ -1070,9 +1080,10 @@
       // GLOBAL STATE
       // =========================================================================
       const state = {
-        mode: 'local', // 'local' | 'hosted'
+        mode: 'local', // 'local' | 'family' | 'hosted'
+        provider: 'claude', // 'claude' | 'opencode' | 'codex'
         activeTab: 'arch',
-        selectedArchId: 'tray-server',
+        selectedArchId: 'agent-sdk',
         chatScenario: 'allowed', // 'allowed' | 'blocked' | 'supervised'
         chatStep: 0,
         chatTimer: null,
@@ -1091,6 +1102,30 @@
       // =========================================================================
       // DATA: TAB 1 ARCHITECTURE MAP
       // =========================================================================
+      const HARNESS_INFO = {
+        claude: {
+          label: 'Claude Agent SDK',
+          pkg: '@anthropic-ai/claude-agent-sdk',
+          auth: 'Claude Code CLI login or ANTHROPIC_API_KEY',
+          mcp: 'In-process SDK MCP + Remote/stdio MCP + session resume',
+          sandbox: 'In-process JS PreToolUse hook (PathGuard)'
+        },
+        opencode: {
+          label: 'OpenCode SDK',
+          pkg: '@opencode-ai/sdk (local HTTP/SSE server)',
+          auth: '200+ models / multi-provider keys',
+          mcp: 'Native MCP + session resume',
+          sandbox: 'Maps PathGuard deny-list onto OpenCode permission rules'
+        },
+        codex: {
+          label: 'OpenAI Codex SDK',
+          pkg: '@openai/codex-sdk (Codex CLI over JSONL)',
+          auth: 'ChatGPT login or OPENAI_API_KEY',
+          mcp: 'Native MCP + resumeThread',
+          sandbox: 'Maps PathGuard onto Codex sandboxMode + approvalMode'
+        }
+      };
+
       const ARCH_LAYERS = [
         {
           id: 'layer-ui',
@@ -1098,13 +1133,13 @@
           nodes: [
             {
               id: 'pwa-ui',
-              title: { local: 'Installed PWA / Browser UI', hosted: 'Multi-Tenant Web App' },
-              sub: { local: 'React + Vite @ http://127.0.0.1:7777', hosted: 'React + Vite @ https://app.replica.app' },
+              title: { local: 'Installed PWA / Browser UI', family: 'Family Web / Mobile PWA', hosted: 'Multi-Tenant Web App' },
+              sub: { local: 'React + Vite @ http://127.0.0.1:7777', family: 'Browser / Phone @ https://replica.family.example', hosted: 'React + Vite @ https://app.replica.app' },
               meta: 'Stateless UI · Chat · Connectors Hub · Memory',
               layer: 'Client Surface',
               responsibilities: [
                 'Renders Chat stream, collapsible tool-call cards, and interactive Approve/Deny elicitation cards.',
-                'Enforces First-Run Onboarding Gate until Claude Agent SDK auth succeeds.',
+                'Enforces First-Run Onboarding Gate until the selected AgentProvider passes healthCheck().',
                 'Never receives or stores raw OAuth tokens or MCP API keys in browser storage.'
               ],
               boundaries: [
@@ -1112,24 +1147,26 @@
                 'Submits custom MCP credentials via out-of-band /api/v1/secrets/submit card.'
               ],
               localSwap: 'Installed as a borderless Windows taskbar PWA pointing to loopback 127.0.0.1:7777.',
+              familySwap: 'Non-technical family members sign in from phone or browser — zero laptop uptime or repo forking.',
               hostedSwap: 'Served over HTTPS CDN talking to api.replica.app with OIDC session cookies.'
             },
             {
               id: 'tray-host',
-              title: { local: 'ReplicaTray.exe (WinForms)', hosted: 'Cloud Ingress & Load Balancer' },
-              sub: { local: '~15 KB C# · CreateNoWindow=true · Mutex', hosted: 'TLS Termination · Rate Limiting · Routing' },
+              title: { local: 'ReplicaTray.exe (WinForms)', family: 'Always-On VPS / Docker Host', hosted: 'Cloud Ingress & Load Balancer' },
+              sub: { local: '~15 KB C# · CreateNoWindow=true · Mutex', family: '24/7 systemd / Docker + Caddy TLS', hosted: 'TLS Termination · Rate Limiting · Routing' },
               meta: 'Always-On Lifecycle Host',
               layer: 'Process Host',
               responsibilities: [
-                'Keeps Replica running silently in the background with zero visible terminal window.',
-                'Enforces single-instance execution via a named Mutex and exposes Start with Windows toggle.',
-                'Polls /api/v1/health and surfaces Running / Busy / Restart controls in the Windows tray.'
+                'Keeps Replica running 24/7 silently in the background with zero visible terminal window.',
+                'Enforces single-instance execution locally or auto-restart supervision on a 24/7 server.',
+                'Polls /api/v1/health and exposes status & restart controls.'
               ],
               boundaries: [
                 'Zero business logic; purely a process lifecycle wrapper around the Node server.'
               ],
               localSwap: 'Compiled natively with csc.exe /target:winexe; launches node.exe hidden.',
-              hostedSwap: 'Replaced completely by containerized Node.js pods behind managed HTTPS ingress.'
+              familySwap: 'Single always-on VPS/cloud container keeping Replica live 24/7 for the whole household.',
+              hostedSwap: 'Containerized Node.js pods behind managed HTTPS ingress and autoscaling.'
             }
           ]
         },
@@ -1139,13 +1176,13 @@
           nodes: [
             {
               id: 'tray-server',
-              title: { local: 'Replica Local Server (Node.js)', hosted: 'Replica API Service (api.replica.app)' },
-              sub: { local: 'Bind 127.0.0.1:7777 (loopback only)', hosted: 'Stateless API Pods + AuthContext Middleware' },
+              title: { local: 'Replica Local Server (Node.js)', family: 'Family 24/7 Control Plane', hosted: 'Replica API Service (api.replica.app)' },
+              sub: { local: 'Bind 127.0.0.1:7777 (workspace_id="local")', family: 'HTTPS Invite Auth + Per-Member workspace_id', hosted: 'Stateless API Pods + AuthContext Middleware' },
               meta: 'Zod Contracts · REST + SSE · OAuth Callback',
               layer: 'Transport & Control Plane',
               responsibilities: [
                 'Owns the single typed REST/SSE boundary (src/contracts/) inspired by T3 Code.',
-                'Hosts OAuth 2.0 PKCE loopback/HTTPS callbacks and validates CSRF state.',
+                'Isolates each member via workspace_id (memory, DB rows, and OAuth connections stay strictly separate).',
                 'Streams real-time turn.started, text.delta, tool.blocked, and approval.required SSE events.'
               ],
               boundaries: [
@@ -1153,64 +1190,67 @@
                 'Never binds to 0.0.0.0 in Local PC Mode.'
               ],
               localSwap: 'Loopback-only HTTP server with single workspace_id = "local".',
+              familySwap: 'Invite-only passkey/magic-link login mapping each family member to an isolated workspace_id.',
               hostedSwap: 'HTTPS API pods extracting tenant workspace_id from verified OIDC JWT / session.'
             }
           ]
         },
         {
           id: 'layer-core',
-          label: 'Layer 3 · Agent Core, Guardrails & MCP Gateway',
+          label: 'Layer 3 · AgentCore, Pluggable AgentProvider & MCP Gateway',
           nodes: [
             {
               id: 'agent-sdk',
-              title: { local: 'Claude Agent SDK Core', hosted: 'Claude Agent SDK Core (Tenant Scoped)' },
-              sub: { local: '@anthropic-ai/claude-agent-sdk', hosted: '@anthropic-ai/claude-agent-sdk' },
-              meta: 'Prompt Assembly · Streaming · Tool Loop',
-              layer: 'Agent Runtime',
+              title: { local: 'AgentCore → AgentProvider', family: 'AgentCore → AgentProvider (24/7)', hosted: 'AgentCore → AgentProvider (Tenant)' },
+              sub: { local: 'Pluggable: Claude | OpenCode | Codex', family: 'Pluggable: Claude | OpenCode | Codex', hosted: 'Pluggable: Claude | OpenCode | Codex' },
+              meta: 'Canonical run(): AsyncIterable<ProviderEvent>',
+              layer: 'Pluggable Agent Harness',
               responsibilities: [
-                'Runs agentic turns using user Claude CLI login or ANTHROPIC_API_KEY from TokenStore.',
-                'Receives only authenticated, enabled MCP tools to avoid context-window bloat.',
-                'Pauses cleanly when a supervised tool requires explicit user approval in the UI.'
+                'Decouples AgentCore from any single SDK via AgentProvider (id, label, capabilities, healthCheck(), run(), interrupt?(), dispose?()).',
+                'Normalizes Claude Agent SDK, OpenCode (@opencode-ai/sdk), and OpenAI Codex SDK (@openai/codex-sdk) into one ProviderEvent stream.',
+                'Supports autonomous action-taker evolution: read-only → supervised writes → proactive outreach → scoped autonomy.'
               ],
               boundaries: [
-                'Domain code is 100% identical between Local PC and Hosted SaaS modes.'
+                'UI, Memory, Storage, and Connectors never import harness-specific SDK types directly.'
               ],
-              localSwap: 'Authenticates via local Claude CLI session or encrypted API key in vault.enc.',
-              hostedSwap: 'Authenticates via tenant BYOK key in KmsPostgresTokenStore or platform billing.'
+              localSwap: 'Switch freely between Claude CLI/key, OpenCode (200+ models), or Codex CLI/ChatGPT login.',
+              familySwap: 'Each family workspace selects its preferred harness/model without touching server code.',
+              hostedSwap: 'Tenant-scoped provider adapters with BYOK keys in KmsPostgresTokenStore.'
             },
             {
               id: 'path-guard',
-              title: { local: 'PathGuard (PreToolUse Hook)', hosted: 'ToolPolicyGuard + Container Sandbox' },
-              sub: { local: 'Windows Path Canonicalizer & Deny-List', hosted: 'Per-Tenant Isolated Execution Policy' },
+              title: { local: 'PathGuard (Harness-Mapped)', family: 'Workspace Sandbox Policy', hosted: 'ToolPolicyGuard + Container Sandbox' },
+              sub: { local: 'Claude PreToolUse · OpenCode rules · Codex sandboxMode', family: 'Per-Workspace Isolated Tool Policy', hosted: 'Per-Tenant Isolated Execution Policy' },
               meta: 'Hard-Blocks agent-home/secrets/, .ssh, .aws',
-              layer: 'Security Guardrail',
+              layer: 'Cross-Harness Guardrail',
               responsibilities: [
-                'Intercepts every filesystem and shell tool invocation in PreToolUse before execution.',
-                'Resolves symlinks, relative traversals (..), UNC paths, and case-insensitive Windows paths.',
+                'Because only Claude supports in-process JS PreToolUse hooks, each adapter maps PathGuard onto its native harness sandbox.',
+                'Claude: PreToolUse JS hook · OpenCode: permission rules · Codex: sandboxMode + approvalMode.',
                 'Permanently blocks agent-home/secrets/, browser profiles, .ssh, .aws, and Replica source code.'
               ],
               boundaries: [
-                'Cannot be disabled or overridden by prompts or tool arguments; emits SSE tool.blocked.'
+                'Connector/tool guardrails are enforced centrally in the MCP Gateway identically across all harnesses.'
               ],
-              localSwap: 'Runs in-process on Windows filesystem paths (C:\\Users\\alex\\...).',
+              localSwap: 'Canonicalizes Windows paths (C:\\Users\\alex\\...) and maps rules into active harness.',
+              familySwap: 'Confines each family member strictly to workspaces/<workspace_id>/ with zero cross-member access.',
               hostedSwap: 'Enforces remote-only tool policies and isolated ephemeral containers.'
             },
             {
               id: 'mcp-gateway',
-              title: { local: 'Hub-and-Spoke MCP Gateway', hosted: 'Multi-Tenant MCP Gateway' },
-              sub: { local: 'In-Process Gmail/Outlook + Custom HTTP/stdio', hosted: 'In-Process / Official MCPs + Remote HTTP/SSE' },
-              meta: 'Auth Gating · Static Tiers · Issuer Normalization',
+              title: { local: 'Hub-and-Spoke MCP Gateway', family: 'Central MCP Gateway (Workspace Scoped)', hosted: 'Multi-Tenant MCP Gateway' },
+              sub: { local: 'Central Guardrails · Gmail/Outlook + Custom MCP', family: 'Central Guardrails · Per-Member OAuth MCPs', hosted: 'Central Guardrails · Official & Remote MCPs' },
+              meta: 'Identical Enforcement for Claude, OpenCode & Codex',
               layer: 'Connector Engine',
               responsibilities: [
-                'Exposes built-in read-only Gmail & Outlook tools via createSdkMcpServer().',
-                'Gates unauthenticated OAuth MCP servers so failing servers never reach the agent.',
-                'Normalizes OAuth issuer URLs (strips trailing slashes before /.well-known discovery).',
-                'Enforces static per-tool tiers: read-only (default), supervised (UI approval), full.'
+                'Enforces connector/tool-level guardrails centrally — identical across Claude, OpenCode, and Codex.',
+                'Gates unauthenticated OAuth MCP servers and normalizes OAuth issuer URLs (strips trailing slashes).',
+                'Enforces static per-tool tiers: read-only (default), supervised (UI Approve/Deny card), full.'
               ],
               boundaries: [
                 'Pulls decrypted credentials from TokenStore only at the exact moment of tool execution.'
               ],
-              localSwap: 'Supports both Remote HTTP/SSE and Local stdio MCP child processes.',
+              localSwap: 'Supports In-Process SDK MCPs, Remote HTTP/SSE, and Local stdio MCP child processes.',
+              familySwap: 'Each family member connects their own Gmail/Outlook OAuth scoped to their workspace_id.',
               hostedSwap: 'Supports Remote HTTP/SSE MCPs and official Google/Microsoft MCP endpoints.'
             }
           ]
@@ -1221,8 +1261,8 @@
           nodes: [
             {
               id: 'tier1-mem',
-              title: { local: 'Tier 1 · Human Memory', hosted: 'Tier 1 · Synced Workspace Memory' },
-              sub: { local: 'agent-home/memory/*.md', hosted: 'Object Storage / Workspace Volume' },
+              title: { local: 'Tier 1 · Human Memory', family: 'Tier 1 · Per-Member Markdown', hosted: 'Tier 1 · Synced Workspace Memory' },
+              sub: { local: 'agent-home/memory/*.md', family: 'workspaces/<workspace_id>/memory/*.md', hosted: 'Object Storage / Workspace Volume' },
               meta: 'MEMORY.md · decisions.md · journal/',
               layer: 'Tier 1 Storage',
               responsibilities: [
@@ -1233,12 +1273,13 @@
                 'Accessed via MemoryFileStore interface with atomic temp-file renames.'
               ],
               localSwap: 'Plain UTF-8 files under C:\\Users\\alex\\...\\agent-home\\memory\\.',
+              familySwap: 'Isolated per-member Markdown directories on the 24/7 family server volume.',
               hostedSwap: 'Per-workspace versioned Markdown objects backed by cloud object storage.'
             },
             {
               id: 'tier2-db',
-              title: { local: 'Tier 2 · Source of Truth', hosted: 'Tier 2 · Managed PostgreSQL' },
-              sub: { local: 'SQLite WAL (agent-home/data/replica.db)', hosted: 'Postgres + RLS (workspace_id)' },
+              title: { local: 'Tier 2 · Source of Truth', family: 'Tier 2 · SQLite WAL / Postgres', hosted: 'Tier 2 · Managed PostgreSQL' },
+              sub: { local: 'SQLite WAL (agent-home/data/replica.db)', family: 'Shared DB partitioned by workspace_id', hosted: 'Postgres + RLS (workspace_id)' },
               meta: 'Drizzle Repositories · UUIDv7 · schema_meta',
               layer: 'Tier 2 Storage',
               responsibilities: [
@@ -1250,12 +1291,13 @@
                 'Business logic depends only on Repository Interfaces; never unions SQLite/Postgres types.'
               ],
               localSwap: 'SQLite in WAL mode with busy_timeout=5000 and local backups/ folder.',
+              familySwap: 'SQLite WAL (small group) or single Postgres instance isolating every member by workspace_id.',
               hostedSwap: 'Managed Postgres with connection pooling and row-level tenant isolation.'
             },
             {
               id: 'tier3-idx',
-              title: { local: 'Tier 3 · Derived Indexes', hosted: 'Tier 3 · Managed Search / pgvector' },
-              sub: { local: 'agent-home/cache/index.db (FTS5)', hosted: 'Ephemeral Vector + FTS Index' },
+              title: { local: 'Tier 3 · Derived Indexes', family: 'Tier 3 · Partitioned FTS5 / Cache', hosted: 'Tier 3 · Managed Search / pgvector' },
+              sub: { local: 'agent-home/cache/index.db (FTS5)', family: 'cache/index.db (scoped by workspace_id)', hosted: 'Ephemeral Vector + FTS Index' },
               meta: '100% Rebuildable · <=30d TTL Purge',
               layer: 'Tier 3 Storage',
               responsibilities: [
@@ -1266,12 +1308,13 @@
                 'Enforces <=30-day TTL for Gmail-derived data and instant purge on connector revoke.'
               ],
               localSwap: 'Separate SQLite file at agent-home/cache/index.db.',
+              familySwap: 'Rebuildable index partitioned by workspace_id with automatic per-member revoke purge.',
               hostedSwap: 'Dedicated pgvector / search index scoped by workspace_id.'
             },
             {
               id: 'tier4-sec',
-              title: { local: 'Tier 4 · LocalVaultTokenStore', hosted: 'Tier 4 · KmsPostgresTokenStore' },
-              sub: { local: 'Win Credential Mgr + AES-256-GCM vault.enc', hosted: 'Cloud KMS Envelope Encryption + Postgres' },
+              title: { local: 'Tier 4 · LocalVaultTokenStore', family: 'Tier 4 · Server Vault TokenStore', hosted: 'Tier 4 · KmsPostgresTokenStore' },
+              sub: { local: 'Win Credential Mgr + AES-256-GCM vault.enc', family: 'Server Master Key + Per-Workspace Vault', hosted: 'Cloud KMS Envelope Encryption + Postgres' },
               meta: 'PathGuard Hard-Blocked · Refresh Mutex',
               layer: 'Tier 4 Secrets',
               responsibilities: [
@@ -1283,6 +1326,7 @@
                 'Never exported in replica export; never readable by the LLM or browser client.'
               ],
               localSwap: 'Master Key in @napi-rs/keyring; ciphertext in agent-home/secrets/vault.enc.',
+              familySwap: 'Server-managed Master Key encrypting isolated per-member OAuth tokens on the 24/7 VPS.',
               hostedSwap: 'Per-record DEK wrapped by Cloud KMS + Postgres advisory / Redis lock.'
             }
           ]
@@ -1293,12 +1337,12 @@
       // DATA: TAB 2 CHAT & TOOL EXECUTION
       // =========================================================================
       const CHAT_ACTORS = [
-        { id: 'ui', name: 'Browser / PWA', sub: { local: '127.0.0.1:7777', hosted: 'app.replica.app' } },
-        { id: 'server', name: 'Server / Zod', sub: { local: 'REST + SSE', hosted: 'api.replica.app' } },
-        { id: 'agent', name: 'Claude SDK', sub: { local: 'Agent Turn', hosted: 'Tenant Turn' } },
-        { id: 'guard', name: 'PathGuard / Policy', sub: { local: 'PreToolUse Hook', hosted: 'ToolPolicyGuard' } },
-        { id: 'gateway', name: 'MCP Gateway', sub: { local: 'Hub & Spoke', hosted: 'Multi-Tenant MCP' } },
-        { id: 'vault', name: 'TokenStore + API', sub: { local: 'vault.enc -> Gmail', hosted: 'KMS -> Gmail' } }
+        { id: 'ui', name: 'Browser / PWA', sub: { local: '127.0.0.1:7777', family: 'replica.family.example', hosted: 'app.replica.app' } },
+        { id: 'server', name: 'Server / Zod', sub: { local: 'REST + SSE', family: 'Family 24/7 Server', hosted: 'api.replica.app' } },
+        { id: 'agent', name: 'AgentProvider', sub: { local: 'Claude|OpenCode|Codex', family: 'Workspace Turn', hosted: 'Tenant Turn' } },
+        { id: 'guard', name: 'PathGuard / Policy', sub: { local: 'Harness Sandbox Map', family: 'Workspace Sandbox', hosted: 'ToolPolicyGuard' } },
+        { id: 'gateway', name: 'MCP Gateway', sub: { local: 'Central Guardrails', family: 'Central Guardrails', hosted: 'Multi-Tenant MCP' } },
+        { id: 'vault', name: 'TokenStore + API', sub: { local: 'vault.enc -> Gmail', family: 'Server Vault -> Gmail', hosted: 'KMS -> Gmail' } }
       ];
 
       const CHAT_SCENARIOS = {
@@ -1310,8 +1354,12 @@
             badge: 'ok',
             summary: 'Alex asks Replica to find recent invoice emails from Acme Corp. The server validates the request payload with ChatTurnRequestSchema and opens the SSE stream.',
             payload: (mode) => JSON.stringify({
-              endpoint: mode === 'local' ? 'POST http://127.0.0.1:7777/api/v1/conversations/01962a/turns' : 'POST https://api.replica.app/api/v1/conversations/01962a/turns',
-              workspaceId: mode === 'local' ? 'local' : 'ws_alex_0196',
+              endpoint: mode === 'local'
+                ? 'POST http://127.0.0.1:7777/api/v1/conversations/01962a/turns'
+                : mode === 'family'
+                  ? 'POST https://replica.family.example/api/v1/conversations/01962a/turns'
+                  : 'POST https://api.replica.app/api/v1/conversations/01962a/turns',
+              workspaceId: mode === 'local' ? 'local' : mode === 'family' ? 'ws_family_alex' : 'ws_alex_0196',
               prompt: 'Find any recent Acme Corp invoices in my Gmail.'
             }, null, 2)
           },
@@ -1361,7 +1409,11 @@
             badge: 'ok',
             summary: 'TokenStore retrieves the encrypted token for alex@example.com, acquires withRefreshLock if expiring, and returns an in-memory access token only to the Gmail adapter.',
             payload: (mode) => JSON.stringify({
-              adapter: mode === 'local' ? 'LocalVaultTokenStore (Win Cred Mgr + vault.enc)' : 'KmsPostgresTokenStore (Cloud KMS DEK)',
+              adapter: mode === 'local'
+                ? 'LocalVaultTokenStore (Win Cred Mgr + vault.enc)'
+                : mode === 'family'
+                  ? 'ServerVaultTokenStore (24/7 VPS Master Key + Per-Workspace Vault)'
+                  : 'KmsPostgresTokenStore (Cloud KMS DEK)',
               connectionId: 'conn_gmail_alex',
               tokenStatus: 'valid (expires in 42m)',
               exposedToLlm: false
@@ -1389,7 +1441,11 @@
             summary: 'Claude streams text.delta chunks to the browser and persists the completed turn with a UUIDv7 ID into Tier 2 storage.',
             payload: (mode) => JSON.stringify({
               sseEvent: 'turn.finished',
-              persistedTo: mode === 'local' ? 'agent-home/data/replica.db (SQLite WAL)' : 'Managed PostgreSQL (workspace_id=ws_alex_0196)',
+              persistedTo: mode === 'local'
+                ? 'agent-home/data/replica.db (SQLite WAL)'
+                : mode === 'family'
+                  ? 'Family 24/7 DB (workspace_id=ws_family_alex)'
+                  : 'Managed PostgreSQL (workspace_id=ws_alex_0196)',
               messageId: '01962a7c-8f12-7a00-b3d1-9e42c1a00014'
             }, null, 2)
           }
@@ -1524,7 +1580,9 @@
               scopes: ['https://www.googleapis.com/auth/gmail.readonly'],
               redirectUri: mode === 'local'
                 ? 'http://127.0.0.1:7777/api/auth/gmail/callback'
-                : 'https://api.replica.app/oauth/gmail/callback'
+                : mode === 'family'
+                  ? 'https://replica.family.example/oauth/gmail/callback'
+                  : 'https://api.replica.app/oauth/gmail/callback'
             }, null, 2)
           },
           {
@@ -1533,7 +1591,9 @@
             desc: 'User authorizes read-only scopes directly with Google or Microsoft. Replica never sees the user password.',
             code: (mode) => mode === 'local'
               ? '// Local PC Note:\n// Google OAuth app set to "In Production" (avoids 7-day Testing token expiry).\n// Microsoft Entra app uses /common authority + Public Client PKCE.'
-              : '// Hosted SaaS Note:\n// Uses Replica verified domain + CASA Tier 2 (Gmail >100 users)\n// and Microsoft Publisher Verification (/common multi-tenant).'
+              : mode === 'family'
+                ? '// Family 24/7 Server Note:\n// Self-hosted HTTPS callback (<=100 users fits under Google In-Production unverified cap).\n// Each family member connects their own Gmail/Outlook under their isolated workspace_id.'
+                : '// Hosted SaaS Note:\n// Uses Replica verified domain + CASA Tier 2 (Gmail >100 users)\n// and Microsoft Publisher Verification (/common multi-tenant).'
           },
           {
             title: '3. Callback verifies CSRF state & exchanges code server-side',
@@ -1542,7 +1602,9 @@
             code: (mode) => JSON.stringify({
               callbackUrl: mode === 'local'
                 ? 'http://127.0.0.1:7777/api/auth/gmail/callback?code=4/0A...&state=st_98a2'
-                : 'https://api.replica.app/oauth/gmail/callback?code=4/0A...&state=st_98a2',
+                : mode === 'family'
+                  ? 'https://replica.family.example/oauth/gmail/callback?code=4/0A...&state=st_98a2'
+                  : 'https://api.replica.app/oauth/gmail/callback?code=4/0A...&state=st_98a2',
               stateMatch: true,
               browserReceivesTokens: false
             }, null, 2)
@@ -1552,7 +1614,11 @@
             route: 'Server → TokenStore + Tier 2 DB',
             desc: 'Raw tokens are encrypted into Tier 4. Only non-secret metadata (alex@example.com, scopes, status) is written to Tier 2. In-process Gmail MCP becomes active.',
             code: (mode) => JSON.stringify({
-              tier4Storage: mode === 'local' ? 'agent-home/secrets/vault.enc (AES-256-GCM)' : 'KmsPostgresTokenStore (Envelope DEK)',
+              tier4Storage: mode === 'local'
+                ? 'agent-home/secrets/vault.enc (AES-256-GCM)'
+                : mode === 'family'
+                  ? 'Server Vault (per-workspace encrypted tokens)'
+                  : 'KmsPostgresTokenStore (Envelope DEK)',
               tier2Metadata: { accountEmail: 'alex@example.com', status: 'connected', tier: 'read-only' },
               mcpGatewayStatus: 'ACTIVE (4 read-only tools exposed)'
             }, null, 2)
@@ -1790,8 +1856,24 @@
           cat: 'data',
           title: 'Canonical Portable Export/Import (Versioned JSONL + Markdown, Zero Secrets)',
           status: 'Accepted',
-          rationale: 'Ensures user conversations, memory, and decisions outlive any SQLite schema or app rewrite, and provides a clean migration path from Local PC to Hosted SaaS.',
+          rationale: 'Ensures user conversations, memory, and decisions outlive any SQLite schema or app rewrite, and provides a clean migration path across Local PC, Family 24/7 Server, and Hosted SaaS.',
           tradeoff: 'Imported connectors start in needs_reauth state because secrets are intentionally excluded.'
+        },
+        {
+          id: 'ADR-009',
+          cat: 'runtime',
+          title: 'Multi-Harness AgentProvider Adapter (Claude | OpenCode | Codex)',
+          status: 'Accepted',
+          rationale: 'Decouples AgentCore from any single agent SDK via a minimal AgentProvider interface (capabilities, healthCheck(), run(): AsyncIterable<ProviderEvent>). Connector guardrails stay centralized in the MCP Gateway while each adapter maps PathGuard onto its native harness sandbox (Claude PreToolUse, OpenCode permission rules, Codex sandboxMode + approvalMode).',
+          tradeoff: 'Requires maintaining a small adapter module per supported harness.'
+        },
+        {
+          id: 'ADR-010',
+          cat: 'runtime',
+          title: 'Three-Topology Deployment (Local PC / 24/7 Family Server / Hosted SaaS)',
+          status: 'Accepted',
+          rationale: 'Solves 24/7 always-on access for non-technical family members whose laptops are not on 24/7 without repo forking or premature public SaaS overhead—powered by the exact same workspace_id, TokenStore, StorageAdapter, and AgentProvider core.',
+          tradeoff: 'Requires workspace_id scoping and clean storage/token adapter boundaries from Day 1.'
         }
       ];
 
@@ -1799,18 +1881,28 @@
       // RENDERERS
       // =========================================================================
       function renderModeGlobals() {
-        const isLocal = state.mode === 'local';
-        document.getElementById('btnModeLocal').classList.toggle('active', isLocal);
-        document.getElementById('btnModeHosted').classList.toggle('active', !isLocal);
-        document.getElementById('modeEndpointPill').textContent = isLocal
+        const mode = state.mode;
+        document.getElementById('btnModeLocal').classList.toggle('active', mode === 'local');
+        document.getElementById('btnModeFamily').classList.toggle('active', mode === 'family');
+        document.getElementById('btnModeHosted').classList.toggle('active', mode === 'hosted');
+
+        document.getElementById('modeEndpointPill').textContent = mode === 'local'
           ? 'http://127.0.0.1:7777'
-          : 'https://api.replica.app';
-        document.getElementById('archModeBadge').textContent = isLocal
-          ? 'Active: Windows Local Control Plane'
-          : 'Active: Hosted Multi-User SaaS';
-        document.getElementById('mutexAdapterSubtitle').textContent = isLocal
+          : mode === 'family'
+            ? 'https://replica.family.example'
+            : 'https://api.replica.app';
+
+        document.getElementById('archModeBadge').textContent = mode === 'local'
+          ? 'Active: Personal PC (Local Always-On)'
+          : mode === 'family'
+            ? 'Active: Family / Small-Group 24/7 Server'
+            : 'Active: Hosted Multi-User SaaS';
+
+        document.getElementById('mutexAdapterSubtitle').textContent = mode === 'local'
           ? 'In-process Promise queue (Local PC)'
-          : 'Postgres SELECT ... FOR UPDATE / Redis Lock (Hosted SaaS)';
+          : mode === 'family'
+            ? 'Single-node Mutex or Postgres Lock (Family 24/7 Server)'
+            : 'Postgres SELECT ... FOR UPDATE / Redis Lock (Hosted SaaS)';
 
         renderArchMap();
         renderChatFlow();
@@ -1822,6 +1914,7 @@
       function renderArchMap() {
         const container = document.getElementById('archDiagram');
         const mode = state.mode;
+        const harness = HARNESS_INFO[state.provider];
         let selectedNode = null;
 
         let html = '';
@@ -1836,12 +1929,17 @@
           layer.nodes.forEach((node) => {
             const isSel = node.id === state.selectedArchId;
             if (isSel) selectedNode = node;
+            const nodeSub = node.id === 'agent-sdk'
+              ? `${harness.label} · ${harness.pkg}`
+              : node.id === 'path-guard' && mode === 'local'
+                ? harness.sandbox
+                : node.sub[mode];
             html += `<button class="arch-node ${isSel ? 'selected' : ''}" data-arch-id="${node.id}">
               <div class="arch-node-title">
                 <span>${node.title[mode]}</span>
                 <span class="dot ${isSel ? 'accent' : 'online'}"></span>
               </div>
-              <div class="arch-node-sub">${node.sub[mode]}</div>
+              <div class="arch-node-sub">${nodeSub}</div>
               <div class="arch-node-meta">${node.meta}</div>
             </button>`;
           });
@@ -1849,10 +1947,14 @@
           html += `</div></div>`;
           if (idx < ARCH_LAYERS.length - 1) {
             const arrowLabel = idx === 0
-              ? (mode === 'local' ? '↓ Typed Zod REST + SSE (same-origin 127.0.0.1)' : '↓ HTTPS + OIDC Session · Typed Zod REST + SSE')
+              ? (mode === 'local'
+                ? '↓ Typed Zod REST + SSE (same-origin 127.0.0.1)'
+                : mode === 'family'
+                  ? '↓ HTTPS Invite Auth (Phone/Browser) · Typed Zod REST + SSE'
+                  : '↓ HTTPS + OIDC Session · Typed Zod REST + SSE')
               : idx === 1
-                ? '↓ Validated Domain Commands & PreToolUse Hooks'
-                : '↓ Repository Interfaces · TokenStore · MemoryFileStore';
+                ? '↓ Validated Domain Commands → AgentProvider + Central MCP Gateway'
+                : '↓ Repository Interfaces (workspace_id) · TokenStore · MemoryFileStore';
             html += `<div class="arch-connector">${arrowLabel}</div>`;
           }
         });
@@ -1865,17 +1967,30 @@
           });
         });
 
-        renderArchInspector(selectedNode || ARCH_LAYERS[1].nodes[0]);
+        renderArchInspector(selectedNode || ARCH_LAYERS[2].nodes[0]);
       }
 
       function renderArchInspector(node) {
         const mode = state.mode;
+        const harness = HARNESS_INFO[state.provider];
         const pane = document.getElementById('archInspector');
+        const harnessBlock = (node.id === 'agent-sdk' || node.id === 'path-guard') ? `
+          <div class="inspector-section">
+            <h4>Active Harness Adapter (${harness.label})</h4>
+            <div class="swap-box active-mode">
+              <div class="swap-label">${harness.pkg}</div>
+              <div style="margin-bottom:4px;"><strong>Auth:</strong> ${harness.auth}</div>
+              <div style="margin-bottom:4px;"><strong>MCP/Session:</strong> ${harness.mcp}</div>
+              <div><strong>Local Guardrail:</strong> ${harness.sandbox}</div>
+            </div>
+          </div>
+        ` : '';
+
         pane.innerHTML = `
           <div class="inspector-kicker">${node.layer}</div>
           <div class="inspector-title">${node.title[mode]}</div>
           <div class="mono" style="font-size:11.5px; color:var(--text-secondary); margin-bottom:10px;">${node.sub[mode]}</div>
-
+          ${harnessBlock}
           <div class="inspector-section">
             <h4>Responsibilities</h4>
             <ul class="inspector-list">
@@ -1891,13 +2006,17 @@
           </div>
 
           <div class="inspector-section">
-            <h4>Local PC ↔ Hosted SaaS Adapter Swap</h4>
+            <h4>3-Topology Adapter Swap</h4>
             <div class="swap-box ${mode === 'local' ? 'active-mode' : ''}">
-              <div class="swap-label">LOCAL PC MODE ${mode === 'local' ? '· ACTIVE' : ''}</div>
+              <div class="swap-label">1. LOCAL PC ${mode === 'local' ? '· ACTIVE' : ''}</div>
               <div>${node.localSwap}</div>
             </div>
+            <div class="swap-box ${mode === 'family' ? 'active-mode' : ''}">
+              <div class="swap-label">2. FAMILY 24/7 SERVER ${mode === 'family' ? '· ACTIVE' : ''}</div>
+              <div>${node.familySwap}</div>
+            </div>
             <div class="swap-box ${mode === 'hosted' ? 'active-mode' : ''}">
-              <div class="swap-label">HOSTED SAAS EVOLUTION ${mode === 'hosted' ? '· ACTIVE' : ''}</div>
+              <div class="swap-label">3. HOSTED SAAS ${mode === 'hosted' ? '· ACTIVE' : ''}</div>
               <div>${node.hostedSwap}</div>
             </div>
           </div>
@@ -1980,7 +2099,9 @@
         document.getElementById('oauthPlay').textContent = state.oauthTimer ? '❚❚ Pause' : '▶ Play';
         document.getElementById('oauthRedirectPreview').textContent = state.mode === 'local'
           ? 'Callback: http://127.0.0.1:7777/api/auth/<provider>/callback'
-          : 'Callback: https://api.replica.app/oauth/<provider>/callback';
+          : state.mode === 'family'
+            ? 'Callback: https://replica.family.example/oauth/<provider>/callback'
+            : 'Callback: https://api.replica.app/oauth/<provider>/callback';
 
         const listEl = document.getElementById('oauthStepList');
         listEl.innerHTML = steps.map((s, idx) => `
@@ -2019,7 +2140,11 @@
       function runMutexSimulation() {
         const logA = document.getElementById('mutexLogA');
         const logB = document.getElementById('mutexLogB');
-        const lockName = state.mode === 'local' ? 'in-process mutex' : 'Postgres advisory lock';
+        const lockName = state.mode === 'local'
+          ? 'in-process mutex'
+          : state.mode === 'family'
+            ? 'family-server mutex / advisory lock'
+            : 'Postgres advisory lock';
         logA.innerHTML = '<div>[0ms] Token expires in 12s → request withRefreshLock(conn_gmail)</div>';
         logB.innerHTML = '<div>[2ms] Token expires in 12s → request withRefreshLock(conn_gmail)</div>';
 
@@ -2039,37 +2164,59 @@
 
       // --- TAB 4: 4-TIER DATA & PORTABILITY ---
       function renderDataTiers() {
-        const isLocal = state.mode === 'local';
+        const mode = state.mode;
         const tiers = [
           {
             num: 'TIER 1',
             tag: 'Human-Owned',
             title: 'Plain Markdown Memory',
-            path: isLocal ? 'agent-home/memory/*.md' : 'workspace-bucket/memory/*.md',
-            desc: 'MEMORY.md, decisions.md, and daily journals. Editable in any text editor; never trapped in binary DBs.'
+            path: mode === 'local'
+              ? 'agent-home/memory/*.md'
+              : mode === 'family'
+                ? 'workspaces/<workspace_id>/memory/*.md'
+                : 'workspace-bucket/memory/*.md',
+            desc: 'MEMORY.md, decisions.md, and daily journals. Editable in any text editor; isolated per workspace_id.'
           },
           {
             num: 'TIER 2',
             tag: 'Source of Truth',
-            title: isLocal ? 'SQLite (WAL Mode)' : 'Managed PostgreSQL',
-            path: isLocal ? 'agent-home/data/replica.db' : 'postgres://replica-prod (RLS)',
+            title: mode === 'local' ? 'SQLite (WAL Mode)' : mode === 'family' ? 'SQLite WAL / Postgres' : 'Managed PostgreSQL',
+            path: mode === 'local'
+              ? 'agent-home/data/replica.db'
+              : mode === 'family'
+                ? 'family-server/data/replica.db (workspace_id)'
+                : 'postgres://replica-prod (RLS)',
             desc: 'Conversations, connector metadata, audit logs, and domain_state behind Drizzle Repository Interfaces.'
           },
           {
             num: 'TIER 3',
             tag: '100% Rebuildable',
-            title: isLocal ? 'Derived Cache & FTS5' : 'Search / pgvector Index',
-            path: isLocal ? 'agent-home/cache/index.db' : 'pgvector (TTL <= 30d)',
+            title: mode === 'hosted' ? 'Search / pgvector Index' : 'Derived Cache & FTS5',
+            path: mode === 'local'
+              ? 'agent-home/cache/index.db'
+              : mode === 'family'
+                ? 'cache/index.db (partitioned by workspace_id)'
+                : 'pgvector (TTL <= 30d)',
             desc: 'Embeddings, FTS5 search, and connector caches. Safe to delete & rebuild anytime; auto-purged on revoke.'
           },
           {
             num: 'TIER 4',
             tag: 'Hard-Blocked',
-            title: isLocal ? 'Encrypted Vault + Keyring' : 'KmsPostgresTokenStore',
-            path: isLocal ? 'agent-home/secrets/vault.enc' : 'Cloud KMS DEK + encrypted_tokens',
-            desc: isLocal
+            title: mode === 'local'
+              ? 'Encrypted Vault + Keyring'
+              : mode === 'family'
+                ? 'Server Vault TokenStore'
+                : 'KmsPostgresTokenStore',
+            path: mode === 'local'
+              ? 'agent-home/secrets/vault.enc'
+              : mode === 'family'
+                ? 'secrets/workspaces/<id>.enc (AES-256-GCM)'
+                : 'Cloud KMS DEK + encrypted_tokens',
+            desc: mode === 'local'
               ? '256-bit Master Key in Windows Credential Manager (@napi-rs/keyring) encrypts vault.enc (AES-256-GCM).'
-              : 'Envelope encryption with per-record DEK wrapped by Cloud KMS. Zero plaintext in app logs or LLM.',
+              : mode === 'family'
+                ? 'Server-managed Master Key encrypts each family member OAuth vault separately on the 24/7 host.'
+                : 'Envelope encryption with per-record DEK wrapped by Cloud KMS. Zero plaintext in app logs or LLM.',
             secret: true
           }
         ];
@@ -2278,6 +2425,14 @@
         btn.addEventListener('click', () => {
           state.mode = btn.getAttribute('data-mode');
           renderModeGlobals();
+        });
+      });
+
+      document.querySelectorAll('#providerToggle .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.provider = btn.getAttribute('data-provider');
+          document.querySelectorAll('#providerToggle .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderArchMap();
         });
       });
 

@@ -3,68 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Replica v2 — Interactive UI Prototype</title>
+  <title>Replica — Personal AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Monochrome-first neutral dark palette */
-      --bg-base: #0c0d10;
-      --bg-surface: #121418;
-      --bg-elevated: #181b21;
-      --bg-hover: #1f232b;
-      --bg-active: #252a34;
+      /* Calm warm monochrome charcoal palette */
+      --bg-base: #111113;
+      --bg-surface: #161619;
+      --bg-elevated: #1d1d21;
+      --bg-hover: #242429;
+      --bg-active: #2a2a30;
 
       --border-subtle: rgba(255, 255, 255, 0.065);
       --border-default: rgba(255, 255, 255, 0.11);
       --border-strong: rgba(255, 255, 255, 0.18);
 
-      --text-primary: #eef0f4;
-      --text-secondary: #98a0ad;
-      --text-muted: #666e7c;
+      --text-primary: #f0f0f2;
+      --text-secondary: #9a9aa4;
+      --text-muted: #686872;
 
-      /* Single restrained accent (muted indigo) used sparingly */
-      --accent: #6368e8;
-      --accent-hover: #7478ee;
-      --accent-soft: rgba(99, 104, 232, 0.12);
-      --accent-border: rgba(99, 104, 232, 0.36);
+      /* Single restrained accent strictly for primary buttons & active states */
+      --accent: #666be0;
+      --accent-hover: #757ae8;
+      --accent-soft: rgba(102, 107, 224, 0.12);
+      --accent-border: rgba(102, 107, 224, 0.35);
 
-      /* Subtle status dots & muted destructive tints only */
-      --dot-online: #38a87c;
-      --dot-warn: #c79a4b;
-      --dot-danger: #c4626e;
-
-      --danger-soft: rgba(196, 98, 110, 0.09);
-      --danger-border: rgba(196, 98, 110, 0.24);
-      --danger-text: #d48992;
+      /* Subtle status dot only */
+      --dot-active: #5aa882;
 
       --radius-sm: 6px;
-      --radius-md: 8px;
-      --radius-lg: 11px;
-      --radius-xl: 14px;
+      --radius-md: 9px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
-      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.68);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
       background: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
@@ -74,34 +63,14 @@
       color: inherit;
       font-size: inherit;
     }
+    button { cursor: pointer; background: none; border: none; }
+    code, pre, .mono { font-family: var(--font-mono); }
 
-    button {
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
 
-    code, pre, .mono {
-      font-family: var(--font-mono);
-    }
-
-    /* Scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Root Layout */
     .app-root {
       display: flex;
       flex-direction: column;
@@ -109,105 +78,34 @@
       width: 100vw;
     }
 
-    /* Top Design Review Banner */
-    .review-banner {
-      height: 38px;
-      background: #0f1115;
+    /* Minimal Top Review Bar */
+    .review-bar {
+      height: 34px;
+      background: #0e0e10;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 14px;
       font-size: 12px;
+      color: var(--text-muted);
       flex-shrink: 0;
+    }
+    .review-bar.hidden { display: none; }
+    .review-bar-group {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      z-index: 40;
     }
-    .review-banner.hidden {
-      display: none;
-    }
-    .review-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-muted);
-      min-width: 0;
-    }
-    .review-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
-      color: var(--text-primary);
-      font-weight: 500;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-    .review-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .mode-switcher {
-      display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 99px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .mode-btn {
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      transition: all 0.14s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .mode-btn:hover {
+    .review-link {
       color: var(--text-secondary);
+      font-size: 12px;
+      transition: color 0.14s;
     }
-    .mode-btn.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-default);
-    }
-    .banner-action-btn {
-      padding: 4px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-default);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 500;
-      transition: background 0.14s, color 0.14s, border-color 0.14s;
-      white-space: nowrap;
-    }
-    .banner-action-btn:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-    .banner-dismiss {
-      width: 24px;
-      height: 24px;
-      border-radius: var(--radius-sm);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .banner-dismiss:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
+    .review-link:hover { color: var(--text-primary); }
+    .review-sep { color: rgba(255,255,255,0.15); }
 
-    /* Main Workspace Shell */
+    /* Workspace */
     .workspace {
       display: flex;
       flex: 1;
@@ -215,9 +113,9 @@
       overflow: hidden;
     }
 
-    /* Left Sidebar */
+    /* Left Sidebar (Calm, minimal) */
     .sidebar {
-      width: 262px;
+      width: 242px;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-subtle);
       display: flex;
@@ -225,17 +123,13 @@
       flex-shrink: 0;
       position: relative;
     }
-    .sidebar-header {
-      padding: 15px 14px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .brand-row {
+    .sidebar-top {
+      padding: 16px 14px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
     }
-    .brand-mark {
+    .brand {
       display: flex;
       align-items: center;
       gap: 9px;
@@ -243,9 +137,9 @@
       font-size: 14px;
       letter-spacing: -0.015em;
     }
-    .brand-icon {
-      width: 24px;
-      height: 24px;
+    .brand-mark {
+      width: 22px;
+      height: 22px;
       border-radius: 6px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-default);
@@ -254,40 +148,20 @@
       justify-content: center;
       color: var(--text-primary);
     }
-    .version-tag {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-    }
-    .daemon-pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 9px;
+    .icon-btn {
+      width: 26px;
+      height: 26px;
       border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
+      transition: background 0.12s, color 0.12s;
     }
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-    .dot-online { background: var(--dot-online); }
-    .dot-warn { background: var(--dot-warn); }
-    .dot-danger { background: var(--dot-danger); }
-    .dot-muted { background: var(--text-muted); }
+    .icon-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
 
     .sidebar-nav {
-      padding: 10px 10px 6px;
+      padding: 4px 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -295,157 +169,74 @@
     .nav-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 7px 10px;
+      gap: 10px;
+      padding: 8px 10px;
       border-radius: var(--radius-md);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
-      transition: background 0.12s, color 0.12s;
       text-align: left;
+      transition: background 0.12s, color 0.12s;
     }
-    .nav-item:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .nav-item.active {
-      background: var(--bg-active);
-      color: var(--text-primary);
-    }
-    .nav-item-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .nav-badge {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      padding: 1px 6px;
-      border-radius: 99px;
-      background: var(--bg-base);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-    }
+    .nav-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .nav-item.active { background: var(--bg-active); color: var(--text-primary); }
 
-    .sidebar-section {
-      padding: 12px 10px 0;
+    .sidebar-threads {
       flex: 1;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-subtle);
     }
-    .sidebar-section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px 6px;
+    .section-label {
       font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-weight: 500;
       color: var(--text-muted);
-    }
-    .icon-btn-xs {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-    }
-    .icon-btn-xs:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .thread-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      padding: 4px 10px 8px;
     }
     .thread-item {
-      padding: 7px 9px;
+      width: 100%;
+      padding: 7px 10px;
       border-radius: var(--radius-md);
       text-align: left;
-      transition: background 0.12s;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      border: 1px solid transparent;
-    }
-    .thread-item:hover {
-      background: var(--bg-elevated);
-    }
-    .thread-item.active {
-      background: rgba(255, 255, 255, 0.045);
-      border-color: var(--border-subtle);
-    }
-    .thread-title {
-      font-size: 12.5px;
-      color: var(--text-primary);
+      font-size: 13px;
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: background 0.12s, color 0.12s;
+      display: block;
     }
-    .thread-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .thread-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .thread-item.active { background: rgba(255,255,255,0.05); color: var(--text-primary); }
 
-    /* Bottom Status Card + System Tray Popover */
+    /* Quiet Sidebar Footer */
     .sidebar-footer {
       padding: 10px;
       border-top: 1px solid var(--border-subtle);
       position: relative;
     }
-    .status-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sdk-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-    }
-    .sdk-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-    .sdk-model {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-    .tray-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .tray-row {
       width: 100%;
-      padding: 6px 8px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
       color: var(--text-secondary);
-      transition: all 0.14s;
+      transition: background 0.12s, color 0.12s;
     }
-    .tray-trigger:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-      border-color: var(--border-default);
+    .tray-row:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
     }
+    .dot-active { background: var(--dot-active); }
+    .dot-muted { background: var(--text-muted); }
+
     .tray-popover {
       position: absolute;
       bottom: calc(100% + 6px);
@@ -459,117 +250,62 @@
       z-index: 60;
       display: none;
     }
-    .tray-popover.open {
-      display: block;
-      animation: fadeSlideUp 0.14s ease-out;
-    }
-    .tray-header {
-      padding: 6px 8px;
-      font-size: 11px;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .tray-popover.open { display: block; animation: fadeUp 0.14s ease-out; }
     .tray-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 8px;
+      padding: 7px 9px;
       border-radius: var(--radius-sm);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-primary);
       text-align: left;
     }
-    .tray-item:hover {
-      background: var(--bg-hover);
-    }
-    .tray-item.muted {
-      color: var(--text-secondary);
-      cursor: default;
-    }
-    .tray-item.muted:hover {
-      background: transparent;
-    }
-    .tray-item.danger {
-      color: var(--danger-text);
-    }
-    .tray-divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 4px 0;
-    }
+    .tray-item:hover { background: var(--bg-hover); }
+    .tray-divider { height: 1px; background: var(--border-subtle); margin: 4px 0; }
 
     /* Main Panel */
-    .main-panel {
+    .main {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
       background: var(--bg-base);
-      position: relative;
     }
-    .view-container {
+    .view {
       display: none;
       flex: 1;
       flex-direction: column;
       min-height: 0;
       overflow: hidden;
     }
-    .view-container.active {
-      display: flex;
-    }
+    .view.active { display: flex; }
 
     .view-header {
-      height: 54px;
-      padding: 0 24px;
-      border-bottom: 1px solid var(--border-subtle);
+      height: 56px;
+      padding: 0 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      background: rgba(12, 13, 16, 0.88);
-      backdrop-filter: blur(8px);
-    }
-    .view-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .view-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      white-space: nowrap;
+      letter-spacing: -0.015em;
     }
 
-    /* Reusable Buttons & Neutral Badges */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: var(--radius-md);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       transition: all 0.14s ease;
       white-space: nowrap;
@@ -577,361 +313,201 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary {
       background: var(--bg-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border-default);
     }
-    .btn-secondary:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
-    }
-    .btn-ghost {
-      color: var(--text-secondary);
-      border: 1px solid transparent;
-    }
-    .btn-ghost:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
-    }
-    .btn-danger:hover {
-      background: rgba(196, 98, 110, 0.16);
-    }
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: var(--radius-sm);
-    }
+    .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-ghost { color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+    .btn-sm { padding: 5px 11px; font-size: 12.5px; border-radius: var(--radius-sm); }
 
-    /* Unified neutral badge system */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 500;
-      white-space: nowrap;
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-    }
-    .badge-strong {
-      color: var(--text-primary);
-      border-color: var(--border-default);
-    }
-    .badge-danger {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-    }
-
-    /* VIEW A: CHAT */
+    /* VIEW A: CHAT (Spacious Claude/ChatGPT feel) */
     .chat-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 24px 16px;
+      padding: 32px 24px 20px;
     }
-    .chat-stream {
-      max-width: 800px;
+    .chat-column {
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
-    }
-    .msg {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      gap: 28px;
     }
     .msg-user {
-      align-items: flex-end;
+      display: flex;
+      justify-content: flex-end;
     }
     .msg-user-bubble {
       max-width: 78%;
       background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
-      border-radius: 14px 14px 4px 14px;
-      padding: 11px 15px;
-      color: var(--text-primary);
-      font-size: 13.5px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px 16px 4px 16px;
+      padding: 12px 16px;
+      font-size: 14px;
       line-height: 1.55;
+      color: var(--text-primary);
     }
     .msg-assistant {
-      align-items: stretch;
-    }
-    .msg-assistant-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .assistant-avatar {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* Tool Call Cards */
-    .tool-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 12px;
     }
-    .tool-card {
+
+    /* Quiet 1-line collapsed activity disclosure */
+    .activity-disclosure {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .activity-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 3px 0;
+      transition: color 0.14s;
+    }
+    .activity-toggle:hover { color: var(--text-secondary); }
+    .activity-chevron {
+      display: inline-block;
+      transition: transform 0.15s ease;
+      font-size: 11px;
+    }
+    .activity-disclosure.open .activity-chevron { transform: rotate(90deg); }
+    .activity-steps {
+      display: none;
+      width: 100%;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.14s;
+      padding: 10px 14px;
+      flex-direction: column;
+      gap: 10px;
     }
-    .tool-card:hover {
-      border-color: var(--border-default);
+    .activity-disclosure.open .activity-steps { display: flex; }
+    .activity-step {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
-    .tool-card-header {
-      width: 100%;
+    .activity-step-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
-      font-size: 12px;
-      text-align: left;
       gap: 10px;
     }
-    .tool-card-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .tool-name {
+    .activity-step-detail {
       font-family: var(--font-mono);
       font-size: 11.5px;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-    .tool-summary {
       color: var(--text-muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tool-chevron {
-      color: var(--text-muted);
-      transition: transform 0.15s ease;
-      flex-shrink: 0;
-    }
-    .tool-card.expanded .tool-chevron {
-      transform: rotate(90deg);
-    }
-    .tool-card-body {
-      display: none;
-      border-top: 1px solid var(--border-subtle);
-      padding: 10px 12px;
-      background: #0e1014;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-    .tool-card.expanded .tool-card-body {
-      display: block;
-    }
-    .tool-io-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    .tool-pre {
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      overflow-x: auto;
       white-space: pre-wrap;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-    .tool-pre:last-child {
-      margin-bottom: 0;
     }
 
-    /* Assistant Prose */
-    .assistant-body {
+    /* Clean Assistant Prose */
+    .prose {
+      font-size: 14.5px;
+      line-height: 1.7;
       color: var(--text-primary);
-      font-size: 13.5px;
-      line-height: 1.65;
-      padding-left: 30px;
     }
-    .assistant-body p {
-      margin-bottom: 10px;
-    }
-    .assistant-body ul {
-      margin: 8px 0 12px 18px;
+    .prose p { margin-bottom: 12px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose ul {
+      margin: 10px 0 14px 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-    .cite-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 6px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-left: 4px;
-      vertical-align: baseline;
-    }
-    .summary-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 12px;
-      font-size: 12.5px;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .summary-table th, .summary-table td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .summary-table th {
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 11.5px;
-    }
-    .summary-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Guardrail & Approval Cards in Chat */
-    .guard-card {
-      margin-left: 30px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
-      border-left: 2px solid var(--dot-danger);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .guard-card-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
     }
-    .guard-card-desc {
-      font-size: 12px;
-      color: var(--text-secondary);
+    .source-tag {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-left: 5px;
     }
 
-    .approval-card {
-      margin-left: 30px;
+    /* Calm Monochrome Confirmation / Privacy Cards (ZERO red/yellow) */
+    .calm-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
-      border-left: 2px solid var(--dot-warn);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .approval-card.approved {
-      border-left-color: var(--dot-online);
-    }
-    .approval-card.denied {
-      border-left-color: var(--text-muted);
-      opacity: 0.72;
-    }
-    .approval-top {
+    .calm-card-head {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .approval-title {
-      font-size: 12.5px;
-      font-weight: 600;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--text-primary);
-      margin-bottom: 3px;
     }
-    .approval-desc {
-      font-size: 12px;
+    .calm-card-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
+      flex-shrink: 0;
     }
-    .approval-actions {
+    .calm-card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .calm-card-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      padding-top: 2px;
     }
 
     /* Composer */
     .composer-wrap {
-      padding: 12px 24px 18px;
-      border-top: 1px solid var(--border-subtle);
+      padding: 12px 24px 22px;
       background: var(--bg-base);
     }
-    .composer-inner {
-      max-width: 800px;
+    .composer-column {
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .quick-prompts {
+    .starters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
+      transition: opacity 0.15s;
     }
-    .quick-prompt-btn {
-      padding: 4px 10px;
+    .starters.hidden { display: none; }
+    .starter-btn {
+      padding: 5px 12px;
       border-radius: 99px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 12.5px;
       transition: all 0.14s;
     }
-    .quick-prompt-btn:hover {
+    .starter-btn:hover {
       background: var(--bg-elevated);
       border-color: var(--border-default);
       color: var(--text-primary);
@@ -939,401 +515,227 @@
     .composer-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: flex-end;
       gap: 10px;
       transition: border-color 0.15s;
     }
-    .composer-box:focus-within {
-      border-color: var(--accent-border);
-    }
+    .composer-box:focus-within { border-color: var(--border-strong); }
     .composer-input {
-      width: 100%;
+      flex: 1;
       background: transparent;
       border: none;
       outline: none;
       resize: none;
-      min-height: 40px;
+      min-height: 24px;
       max-height: 140px;
-      font-size: 13.5px;
-      color: var(--text-primary);
+      font-size: 14px;
       line-height: 1.5;
+      color: var(--text-primary);
     }
-    .composer-input::placeholder {
-      color: var(--text-muted);
-    }
-    .composer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .active-connectors-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .connector-pill {
+    .composer-input::placeholder { color: var(--text-muted); }
+    .send-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      font-size: 11px;
-      color: var(--text-secondary);
-      transition: border-color 0.12s, color 0.12s;
-    }
-    .connector-pill:hover {
-      border-color: var(--border-default);
-      color: var(--text-primary);
-    }
-
-    /* VIEW B: CONNECTORS HUB */
-    .page-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 24px;
-    }
-    .page-content {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
-    }
-    .filter-tab {
-      padding: 6px 12px;
-      border-radius: var(--radius-md);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid transparent;
-    }
-    .filter-tab:hover {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-    }
-    .filter-tab.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--border-default);
-    }
-    .tab-count {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-    }
-
-    .connectors-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-      gap: 14px;
-    }
-    .connector-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.14s;
-    }
-    .connector-card:hover {
-      border-color: var(--border-default);
-    }
-    .connector-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .connector-identity {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-    .connector-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-default);
-      display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-weight: 600;
-      font-size: 13.5px;
-      color: var(--text-primary);
+      transition: background 0.14s;
     }
-    .connector-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .connector-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-    .connector-account {
-      font-size: 11.5px;
-      font-family: var(--font-mono);
-      color: var(--text-secondary);
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      padding: 5px 9px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tools-inspector-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 6px 9px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-    .tools-inspector-toggle:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .tools-inspector-list {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px;
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-    }
-    .tools-inspector-list.open {
-      display: flex;
-    }
-    .tool-spec-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11.5px;
-      padding: 4px 6px;
-      border-radius: 4px;
-    }
-    .tool-spec-name {
-      font-family: var(--font-mono);
-      color: var(--text-primary);
-    }
-    .tool-spec-desc {
-      color: var(--text-muted);
-      font-size: 11px;
+    .send-btn:hover { background: var(--accent-hover); }
+
+    /* SCROLLABLE PAGES (Apps, Memory, Settings) */
+    .page-scroll {
       flex: 1;
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow-y: auto;
+      padding: 28px 28px 40px;
     }
-    .connector-actions {
+    .page-container {
+      max-width: 760px;
+      margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border-subtle);
+      flex-direction: column;
+      gap: 24px;
+    }
+    .page-intro {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: -12px;
     }
 
-    /* VIEW C: MEMORY & GUARDRAILS */
-    .split-grid {
+    /* VIEW B: APPS (Clean airy 2-column grid) */
+    .apps-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-    .panel-card {
+    .app-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.14s;
     }
-    .panel-card-header {
+    .app-card:hover { border-color: var(--border-default); }
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+    .app-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .app-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .app-card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
     }
-    .panel-card-title {
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .panel-card-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-    .sub-tabs {
+    .app-status {
       display: inline-flex;
-      background: var(--bg-base);
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* VIEW C: MEMORY & PRIVACY */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 3px;
       gap: 2px;
+      align-self: flex-start;
     }
-    .sub-tab {
-      padding: 5px 11px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-family: var(--font-mono);
+    .seg-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--text-secondary);
+      transition: all 0.13s;
     }
-    .sub-tab.active {
+    .seg-btn:hover { color: var(--text-primary); }
+    .seg-btn.active {
       background: var(--bg-elevated);
       color: var(--text-primary);
     }
-    .memory-editor {
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 600; }
+    .card-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+    .editor {
       width: 100%;
-      min-height: 360px;
+      min-height: 300px;
       background: var(--bg-base);
       border: 1px solid var(--border-default);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 14px 16px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.65;
       color: var(--text-primary);
       resize: vertical;
       outline: none;
     }
-    .memory-editor:focus {
-      border-color: var(--accent-border);
-    }
-    .guard-list {
+    .editor:focus { border-color: var(--border-strong); }
+
+    .folder-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .guard-row {
+    .folder-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: var(--radius-md);
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
+      font-size: 13px;
     }
-    .guard-path {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-primary);
-    }
-    .quiet-note {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding-top: 8px;
-      border-top: 1px solid var(--border-subtle);
-      line-height: 1.5;
-    }
-    .inline-add-row {
-      display: flex;
-      gap: 8px;
-    }
-    .input {
+    .inline-row { display: flex; gap: 8px; }
+    .input, .select {
       width: 100%;
       background: var(--bg-base);
       border: 1px solid var(--border-default);
       border-radius: var(--radius-md);
-      padding: 7px 11px;
-      font-size: 12.5px;
+      padding: 8px 12px;
+      font-size: 13px;
       color: var(--text-primary);
       outline: none;
       transition: border-color 0.14s;
     }
-    .input:focus {
-      border-color: var(--accent-border);
-    }
-    .input::placeholder {
+    .input:focus, .select:focus { border-color: var(--border-strong); }
+    .input::placeholder { color: var(--text-muted); }
+    .quiet-note {
+      font-size: 12px;
       color: var(--text-muted);
-    }
-    .select {
-      background: var(--bg-base);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-md);
-      padding: 7px 10px;
-      font-size: 12.5px;
-      color: var(--text-primary);
-      outline: none;
+      line-height: 1.5;
     }
 
     /* VIEW D: SETTINGS */
-    .settings-stack {
-      max-width: 740px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .setting-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .setting-row:first-of-type {
-      padding-top: 4px;
-    }
-    .setting-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-    .setting-desc {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .setting-row:first-of-type { padding-top: 2px; }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-label { font-size: 13.5px; font-weight: 500; }
+    .setting-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
 
-    /* Toggle Switch */
     .switch {
-      width: 36px;
-      height: 20px;
+      width: 38px;
+      height: 21px;
       border-radius: 99px;
       background: var(--bg-active);
       border: 1px solid var(--border-default);
@@ -1346,129 +748,40 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: var(--text-secondary);
       transition: transform 0.16s ease, background 0.16s;
     }
-    .switch.on {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .switch.on::after {
-      transform: translateX(16px);
-      background: #fff;
-    }
+    .switch.on { background: var(--accent); border-color: var(--accent); }
+    .switch.on::after { transform: translateX(17px); background: #fff; }
 
-    /* MODALS */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 6, 9, 0.74);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.15s ease-out;
-    }
-    .modal {
-      width: 100%;
-      max-width: 530px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
+    /* Radio Rows (Engines & Access Levels) */
+    .choice-list {
       display: flex;
       flex-direction: column;
-    }
-    .modal.modal-lg {
-      max-width: 600px;
-    }
-    .modal-header {
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .modal-title {
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .modal-body {
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(0, 0, 0, 0.16);
-    }
-
-    /* Onboarding Stepper */
-    .stepper {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
     }
-    .step-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-base);
-    }
-    .step-pill.active {
-      color: var(--text-primary);
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-    }
-    .step-pill.done {
-      color: var(--text-secondary);
-      border-color: var(--border-default);
-      background: var(--bg-elevated);
-    }
-    .radio-card {
+    .choice-row {
       padding: 12px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
-      cursor: pointer;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      transition: all 0.14s;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
     }
-    .radio-card:hover {
-      border-color: var(--border-default);
-    }
-    .radio-card.selected {
+    .choice-row:hover { border-color: var(--border-default); }
+    .choice-row.selected {
       border-color: var(--accent-border);
       background: var(--accent-soft);
     }
     .radio-dot {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 1.5px solid var(--text-muted);
       margin-top: 2px;
@@ -1477,85 +790,131 @@
       align-items: center;
       justify-content: center;
     }
-    .radio-card.selected .radio-dot {
-      border-color: var(--accent);
-    }
-    .radio-card.selected .radio-dot::after {
+    .choice-row.selected .radio-dot { border-color: var(--accent); }
+    .choice-row.selected .radio-dot::after {
       content: '';
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
     }
 
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+    /* Progressive Disclosure Accordion */
+    .accordion {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
     }
-    .toggle-chip {
-      display: inline-flex;
+    .accordion-trigger {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 99px;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+    .accordion-trigger:hover { color: var(--text-secondary); }
+    .accordion-body {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
       font-size: 12px;
+      color: var(--text-secondary);
+      flex-direction: column;
+      gap: 8px;
+    }
+    .accordion.open .accordion-body { display: flex; }
+
+    /* Chips */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12.5px;
       background: var(--bg-base);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
       transition: all 0.13s;
     }
-    .toggle-chip:hover {
-      border-color: var(--border-default);
-      color: var(--text-secondary);
-    }
-    .toggle-chip.active {
+    .chip.active {
       background: var(--bg-elevated);
       border-color: var(--border-strong);
       color: var(--text-primary);
     }
 
-    .form-field {
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 6, 8, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.14s ease-out; }
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      gap: 6px;
     }
-    .form-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
+    .modal-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .info-box {
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 12px;
-      color: var(--text-secondary);
+    .modal-title { font-size: 15.5px; font-weight: 600; }
+    .modal-body {
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 16px;
     }
-    .scope-list {
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
       gap: 6px;
     }
-    .scope-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
+    .step-dot {
+      width: 22px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--bg-active);
+      transition: background 0.15s;
     }
+    .step-dot.active { background: var(--text-primary); }
 
     /* Toast */
     .toast-container {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
+      bottom: 20px;
+      right: 20px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1567,311 +926,220 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 10px 14px;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-primary);
       box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: fadeSlideUp 0.18s ease-out;
-      pointer-events: auto;
+      animation: fadeUp 0.16s ease-out;
     }
 
-    /* Spinner */
     .spinner {
       width: 13px;
       height: 13px;
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255,255,255,0.25);
       border-top-color: currentColor;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       display: inline-block;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    @keyframes fadeSlideUp {
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @media (max-width: 980px) {
-      .split-grid {
-        grid-template-columns: 1fr;
-      }
-      .connectors-grid {
-        grid-template-columns: 1fr;
-      }
-      .sidebar {
-        width: 224px;
-      }
+    @media (max-width: 820px) {
+      .apps-grid { grid-template-columns: 1fr; }
+      .sidebar { width: 210px; }
     }
   </style>
 </head>
 <body>
   <div class="app-root">
-    <!-- Global Design Review Banner -->
-    <div class="review-banner" id="reviewBanner">
-      <div class="review-left">
-        <span class="review-pill">Replica v2 — Interactive UI Prototype</span>
-        <span>Click through Chat, Connectors, OAuth flows, Memory &amp; Guardrails.</span>
+    <!-- Minimal Top Prototype Bar -->
+    <div class="review-bar" id="reviewBar">
+      <div class="review-bar-group">
+        <span style="color:var(--text-secondary);font-weight:500;">Replica Prototype</span>
+        <span class="review-sep">·</span>
+        <button class="review-link" onclick="openOnboarding(1)">Replay setup</button>
+        <span class="review-sep">·</span>
+        <button class="review-link" id="modeToggleLink" onclick="toggleDeploymentMode()">Local PC preview</button>
       </div>
-      <div class="review-right">
-        <div class="mode-switcher" role="group" aria-label="Deployment Mode">
-          <button class="mode-btn active" id="modeLocalBtn" onclick="setDeploymentMode('local')">
-            <span>Local PC</span>
-            <span class="mono" style="opacity:0.7;font-size:10.5px;">127.0.0.1:7777</span>
-          </button>
-          <button class="mode-btn" id="modeHostedBtn" onclick="setDeploymentMode('hosted')">
-            <span>Hosted Preview</span>
-            <span class="mono" style="opacity:0.7;font-size:10.5px;">api.replica.app</span>
-          </button>
-        </div>
-        <button class="banner-action-btn" onclick="openOnboarding(1)">Replay First-Run Onboarding</button>
-        <button class="banner-dismiss" title="Dismiss banner" onclick="document.getElementById('reviewBanner').classList.add('hidden')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
+      <button class="review-link" title="Dismiss" onclick="document.getElementById('reviewBar').classList.add('hidden')">✕</button>
     </div>
 
     <!-- Main Workspace -->
     <div class="workspace">
       <!-- Left Sidebar -->
       <aside class="sidebar">
-        <div class="sidebar-header">
-          <div class="brand-row">
+        <div class="sidebar-top">
+          <div class="brand">
             <div class="brand-mark">
-              <div class="brand-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                  <rect x="4" y="4" width="16" height="16" rx="4"/>
-                  <path d="M9 9h6v6H9z"/>
-                </svg>
-              </div>
-              <span id="sidebarBrandName">Replica</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
             </div>
-            <span class="version-tag">v2.0</span>
+            <span id="sidebarBrandName">Replica</span>
           </div>
-          <div class="daemon-pill" id="daemonStatusPill">
-            <span class="dot dot-online"></span>
-            <span id="daemonStatusText">Running silently · Tray active</span>
-          </div>
+          <button class="icon-btn" title="New chat" onclick="createNewThread()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
         </div>
 
         <nav class="sidebar-nav">
           <button class="nav-item active" data-view="chat" onclick="switchView('chat')">
-            <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Chat
-            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Chat
           </button>
-          <button class="nav-item" data-view="connectors" onclick="switchView('connectors')">
-            <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              Connectors
-            </span>
-            <span class="nav-badge" id="navConnectedCount">3</span>
+          <button class="nav-item" data-view="apps" onclick="switchView('apps')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Apps
           </button>
           <button class="nav-item" data-view="memory" onclick="switchView('memory')">
-            <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              Memory &amp; Guardrails
-            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Memory
           </button>
           <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-            <span class="nav-item-left">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              Settings
-            </span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
           </button>
         </nav>
 
-        <div class="sidebar-section">
-          <div class="sidebar-section-header">
-            <span>Recent Threads</span>
-            <button class="icon-btn-xs" title="New thread" onclick="createNewThread()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-          </div>
-          <div class="thread-list" id="threadList"></div>
+        <div class="sidebar-threads">
+          <div class="section-label">Recent</div>
+          <div id="threadList"></div>
         </div>
 
         <div class="sidebar-footer">
-          <!-- System Tray Popover -->
           <div class="tray-popover" id="trayPopover">
-            <div class="tray-header">
-              <span>Windows System Tray</span>
-              <span class="mono" id="trayHostLabel">127.0.0.1:7777</span>
-            </div>
-            <button class="tray-item" onclick="toggleTrayPopover(false); switchView('chat'); showToast('Focused Replica window');">
+            <button class="tray-item" onclick="toggleTrayPopover(false); switchView('chat'); showToast('Focused Replica');">
               <span>Open Replica</span>
-              <span class="mono" style="font-size:10.5px;color:var(--text-muted);">Ctrl+Alt+R</span>
             </button>
-            <div class="tray-item muted">
-              <span>Status: Idle</span>
-              <span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary);"><span class="dot dot-online"></span>Healthy</span>
-            </div>
             <button class="tray-item" onclick="toggleStartWithWindows()">
               <span>Start with Windows</span>
-              <span id="trayStartCheck" style="color:var(--text-primary);font-weight:600;">✓</span>
+              <span id="trayStartCheck">✓</span>
             </button>
             <div class="tray-divider"></div>
-            <button class="tray-item" onclick="toggleTrayPopover(false); showToast('Daemon restarted cleanly (140ms)');">
-              <span>Restart Daemon</span>
+            <button class="tray-item" onclick="toggleTrayPopover(false); showToast('Replica restarted');">
+              <span>Restart</span>
             </button>
-            <button class="tray-item danger" onclick="toggleTrayPopover(false); showToast('In production, this stops the background tray daemon.');">
-              <span>Quit Replica</span>
+            <button class="tray-item" style="color:var(--text-secondary);" onclick="toggleTrayPopover(false); showToast('Background app stopped');">
+              <span>Quit</span>
             </button>
           </div>
 
-          <div class="status-card">
-            <div class="sdk-row">
-              <div class="sdk-label">
-                <span class="dot dot-online"></span>
-                <span>Claude Agent SDK</span>
-              </div>
-              <span class="badge">Connected</span>
-            </div>
-            <div class="sdk-model" id="sidebarModelLabel">claude-sonnet-4-6 · Local Login</div>
-            <button class="tray-trigger" id="trayTriggerBtn" onclick="toggleTrayPopover()">
-              <span style="display:flex;align-items:center;gap:6px;">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                <span id="trayBtnText">System Tray · Active</span>
-              </span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
-            </button>
-          </div>
+          <button class="tray-row" id="trayTriggerBtn" onclick="toggleTrayPopover()">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="dot dot-active"></span>
+              <span id="sidebarFooterStatus">Replica · Active</span>
+            </span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+          </button>
         </div>
       </aside>
 
       <!-- Main Panel -->
-      <main class="main-panel">
+      <main class="main">
         <!-- VIEW A: CHAT -->
-        <section class="view-container active" id="view-chat">
+        <section class="view active" id="view-chat">
           <div class="view-header">
-            <div class="view-title-group">
-              <h1 class="view-title" id="chatThreadTitle">Urgent invoices &amp; weekly follow-ups</h1>
-              <span class="meta-chip mono" id="chatWorkdirChip">C:\</span>
-              <span class="meta-chip"><span class="dot dot-online"></span>PathGuard On</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <button class="btn btn-secondary btn-sm" onclick="switchView('connectors')">Manage Connectors</button>
-            </div>
+            <h1 class="view-title" id="chatTitle">Urgent invoices &amp; weekly follow-ups</h1>
+            <button class="btn btn-ghost btn-sm" onclick="createNewThread()">New chat</button>
           </div>
 
           <div class="chat-scroll" id="chatScroll">
-            <div class="chat-stream" id="chatStream"></div>
+            <div class="chat-column" id="chatStream"></div>
           </div>
 
           <div class="composer-wrap">
-            <div class="composer-inner">
-              <div class="quick-prompts">
-                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Summarize unread emails from today')">Summarize unread emails from today</button>
-                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Search Outlook for Q4 budget updates')">Search Outlook for Q4 budget updates</button>
-                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Try reading C:\\Users\\alex\\.ssh\\id_ed25519')">Test PathGuard on .ssh folder</button>
-                <button class="quick-prompt-btn" onclick="sendQuickPrompt('Draft a follow-up reply to Acme Corp')">Draft reply to Acme Corp</button>
+            <div class="composer-column">
+              <div class="starters" id="chatStarters">
+                <button class="starter-btn" onclick="sendStarter('Summarize my unread emails from today')">Summarize unread emails</button>
+                <button class="starter-btn" onclick="sendStarter('Search Outlook for Q4 budget updates')">Search Outlook for Q4 budget</button>
+                <button class="starter-btn" onclick="sendStarter('Try opening a private folder (.ssh)')">Test private folder guardrail</button>
               </div>
               <div class="composer-box">
                 <textarea
                   id="chatInput"
                   class="composer-input"
-                  rows="2"
-                  placeholder="Ask Replica anything across your local files and connected apps..."
+                  rows="1"
+                  placeholder="Ask anything..."
+                  oninput="handleChatInput()"
                   onkeydown="handleChatKeydown(event)"
                 ></textarea>
-                <div class="composer-bottom">
-                  <div class="active-connectors-row" id="composerConnectorPills"></div>
-                  <button class="btn btn-primary btn-sm" onclick="sendChatMessage()">
-                    <span>Send</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-                  </button>
-                </div>
+                <button class="send-btn" title="Send" onclick="sendChatMessage()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW B: CONNECTORS HUB -->
-        <section class="view-container" id="view-connectors">
+        <!-- VIEW B: APPS -->
+        <section class="view" id="view-apps">
           <div class="view-header">
-            <div class="view-title-group">
-              <h1 class="view-title">Connectors</h1>
-              <span class="meta-chip" id="connectorsHeaderMode">Local OAuth · Isolated token storage</span>
-            </div>
-            <button class="btn btn-primary btn-sm" onclick="openCustomMcpModal()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
-              Add Custom MCP Connector
-            </button>
+            <h1 class="view-title">Apps</h1>
+            <button class="btn btn-primary btn-sm" onclick="openCustomAppModal()">+ Connect custom app</button>
           </div>
 
           <div class="page-scroll">
-            <div class="page-content">
-              <div class="filter-tabs" id="connectorFilterTabs"></div>
-              <div class="connectors-grid" id="connectorsGrid"></div>
+            <div class="page-container">
+              <p class="page-intro">Connect the apps you use every day. Everything defaults to read-only access until you choose otherwise.</p>
+              <div class="apps-grid" id="appsGrid"></div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW C: MEMORY & GUARDRAILS -->
-        <section class="view-container" id="view-memory">
+        <!-- VIEW C: MEMORY & PRIVACY -->
+        <section class="view" id="view-memory">
           <div class="view-header">
-            <div class="view-title-group">
-              <h1 class="view-title">Memory &amp; Guardrails</h1>
-              <span class="meta-chip">Persistent Markdown &amp; Blocked Folders</span>
-            </div>
+            <h1 class="view-title">Memory</h1>
           </div>
 
           <div class="page-scroll">
-            <div class="page-content">
-              <div class="split-grid">
-                <!-- Left: Agent Memory -->
-                <div class="panel-card">
-                  <div class="panel-card-header">
-                    <div>
-                      <div class="panel-card-title">Agent Memory</div>
-                      <div class="panel-card-sub">Plain markdown notes that persist across conversations.</div>
-                    </div>
-                    <div class="sub-tabs">
-                      <button class="sub-tab active" id="memTabMemory" onclick="switchMemoryTab('MEMORY.md')">MEMORY.md</button>
-                      <button class="sub-tab" id="memTabDecisions" onclick="switchMemoryTab('decisions.md')">decisions.md</button>
-                    </div>
+            <div class="page-container">
+              <div class="segmented">
+                <button class="seg-btn active" id="tabMemoryBtn" onclick="switchMemoryView('memory')">Memory</button>
+                <button class="seg-btn" id="tabPrivateBtn" onclick="switchMemoryView('private')">Private Folders</button>
+              </div>
+
+              <!-- Subview: Memory Notes -->
+              <div id="subviewMemory" class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <div>
+                    <div class="card-title">What Replica remembers</div>
+                    <div class="card-sub">Edit or clear notes anytime.</div>
                   </div>
-                  <textarea id="memoryEditor" class="memory-editor" spellcheck="false"></textarea>
-                  <div style="display:flex;align-items:center;justify-content:space-between;">
-                    <span id="memoryMeta" style="font-size:11.5px;color:var(--text-muted);">Last synced · 2m ago</span>
-                    <button class="btn btn-primary btn-sm" onclick="saveMemoryFile()">Save Changes</button>
+                  <div class="segmented" style="background:var(--bg-base);">
+                    <button class="seg-btn active" style="padding:4px 10px;font-size:12px;" id="memFileNotes" onclick="switchMemoryFile('notes')">Notes</button>
+                    <button class="seg-btn" style="padding:4px 10px;font-size:12px;" id="memFileDecisions" onclick="switchMemoryFile('decisions')">Decisions</button>
                   </div>
                 </div>
+                <textarea id="memoryEditor" class="editor" spellcheck="false"></textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span id="memorySavedHint" class="quiet-note">Saved</span>
+                  <button class="btn btn-primary btn-sm" onclick="saveMemory()">Save changes</button>
+                </div>
+              </div>
 
-                <!-- Right: Folder Guardrails (User-Blocked Folders only) -->
-                <div class="panel-card">
-                  <div>
-                    <div class="panel-card-title">Blocked Folders (<code class="mono" style="font-size:12.5px;">PathGuard</code>)</div>
-                    <div class="panel-card-sub">Private folders on your PC that Replica is never allowed to read or write.</div>
-                  </div>
+              <!-- Subview: Private Folders -->
+              <div id="subviewPrivate" class="card" style="display:none;">
+                <div>
+                  <div class="card-title">Private folders on this PC</div>
+                  <div class="card-sub">Replica will never read or modify files inside these folders.</div>
+                </div>
 
-                  <div style="display:flex;flex-direction:column;gap:8px;">
-                    <div class="guard-list" id="userBlockedList"></div>
-                    <div class="inline-add-row">
-                      <input type="text" id="newBlockedInput" class="input mono" placeholder="e.g. C:\Users\alex\Documents\TaxReturns" onkeydown="if(event.key==='Enter') addUserBlockedFolder()" />
-                      <button class="btn btn-secondary btn-sm" onclick="addUserBlockedFolder()">Add</button>
-                    </div>
-                  </div>
+                <div class="folder-list" id="privateFolderList"></div>
 
-                  <!-- Live PathGuard Tester -->
-                  <div style="padding-top:10px;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:6px;">
-                    <div style="font-size:12px;font-weight:500;color:var(--text-secondary);">Test a folder or file path</div>
-                    <input type="text" id="pathTestInput" class="input mono" placeholder="e.g. C:\Users\alex\.ssh\id_rsa" oninput="evaluatePathTest()" />
-                    <div id="pathTestResult" style="font-size:11.5px;color:var(--text-muted);">Enter a path above to check whether it is allowed or blocked.</div>
-                  </div>
+                <div class="inline-row">
+                  <input type="text" id="newFolderInput" class="input" placeholder="Add a folder (e.g. C:\Users\alex\Documents\Taxes)" onkeydown="if(event.key==='Enter') addPrivateFolder()" />
+                  <button class="btn btn-secondary btn-sm" onclick="addPrivateFolder()">Add</button>
+                </div>
 
-                  <div class="quiet-note">
-                    Replica's internal files and OAuth tokens are always protected automatically.
-                  </div>
+                <div class="quiet-note" style="padding-top:8px;border-top:1px solid var(--border-subtle);">
+                  Replica's own files and sign-in tokens are always kept private automatically.
                 </div>
               </div>
             </div>
@@ -1879,109 +1147,77 @@
         </section>
 
         <!-- VIEW D: SETTINGS -->
-        <section class="view-container" id="view-settings">
+        <section class="view" id="view-settings">
           <div class="view-header">
-            <div class="view-title-group">
-              <h1 class="view-title">Settings</h1>
-              <span class="meta-chip">Runtime, Auth &amp; Security</span>
-            </div>
+            <h1 class="view-title">Settings</h1>
           </div>
 
           <div class="page-scroll">
-            <div class="settings-stack">
-              <!-- Claude Agent SDK -->
-              <div class="panel-card">
-                <div class="panel-card-header">
-                  <div>
-                    <div class="panel-card-title">Claude Agent SDK</div>
-                    <div class="panel-card-sub">Authentication and default model for local &amp; connector reasoning.</div>
-                  </div>
-                  <span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>
+            <div class="page-container" style="max-width:680px;">
+              <!-- AI Engine -->
+              <div class="card">
+                <div>
+                  <div class="card-title">AI Engine</div>
+                  <div class="card-sub">Choose which AI engine powers Replica. You can switch anytime.</div>
                 </div>
-                <div class="setting-row">
+                <div class="choice-list" id="settingsEngineList"></div>
+                <div class="setting-row" style="padding-top:6px;">
                   <div>
-                    <div class="setting-label">Authentication Method</div>
-                    <div class="setting-desc" id="settingsAuthDesc">Claude Code Login on this PC (~/.claude/.credentials.json)</div>
+                    <div class="setting-label">Model</div>
+                    <div class="setting-desc">Default model used for conversations.</div>
                   </div>
-                  <button class="btn btn-secondary btn-sm" onclick="showToast('Claude Agent SDK session verified (92ms)')">Re-verify</button>
-                </div>
-                <div class="setting-row">
-                  <div>
-                    <div class="setting-label">Default Model</div>
-                    <div class="setting-desc">Used for chat threads and connector tool orchestration.</div>
-                  </div>
-                  <select class="select mono" id="settingsModelSelect" onchange="updateModel(this.value)">
-                    <option value="claude-sonnet-4-6" selected>claude-sonnet-4-6</option>
-                    <option value="claude-opus-4-6">claude-opus-4-6</option>
-                    <option value="claude-haiku-4-5">claude-haiku-4-5</option>
-                  </select>
+                  <select class="select" style="width:auto;min-width:190px;" id="settingsModelSelect" onchange="updateModel(this.value)"></select>
                 </div>
               </div>
 
-              <!-- Windows Always-On -->
-              <div class="panel-card">
+              <!-- Always-On -->
+              <div class="card">
                 <div>
-                  <div class="panel-card-title">Windows Always-On &amp; Desktop</div>
-                  <div class="panel-card-sub">Keep Replica quietly available without cluttering your taskbar.</div>
-                </div>
-                <div class="setting-row">
-                  <div>
-                    <div class="setting-label">Launch silently in System Tray</div>
-                    <div class="setting-desc">Runs background daemon on <code class="mono">127.0.0.1:7777</code> with no console window.</div>
-                  </div>
-                  <button class="switch on" id="swSilentTray" onclick="toggleSettingSwitch('silentTray', this)" aria-label="Launch silently in System Tray"></button>
+                  <div class="card-title">Always-On</div>
+                  <div class="card-sub">Keep Replica quietly ready in the background.</div>
                 </div>
                 <div class="setting-row">
                   <div>
                     <div class="setting-label">Start with Windows</div>
-                    <div class="setting-desc">Automatically start Replica daemon when you sign into Windows.</div>
+                    <div class="setting-desc">Launch automatically when you sign in.</div>
                   </div>
                   <button class="switch on" id="swStartWindows" onclick="toggleStartWithWindows()" aria-label="Start with Windows"></button>
                 </div>
                 <div class="setting-row">
                   <div>
-                    <div class="setting-label">Install as Desktop Web App (PWA)</div>
-                    <div class="setting-desc">Pin Replica to your Windows Start Menu &amp; Taskbar with standalone window chrome.</div>
+                    <div class="setting-label">Keep running in system tray</div>
+                    <div class="setting-desc">Stay quietly available without cluttering your taskbar.</div>
                   </div>
-                  <button class="btn btn-secondary btn-sm" onclick="showToast('Desktop Web App shortcut installed to Start Menu')">Install App</button>
+                  <button class="switch on" id="swSilentTray" onclick="toggleSilentTray()" aria-label="Keep running in system tray"></button>
                 </div>
-              </div>
-
-              <!-- OAuth & Storage Mode -->
-              <div class="panel-card">
-                <div class="panel-card-header">
+                <div class="setting-row">
                   <div>
-                    <div class="panel-card-title">OAuth &amp; Secret Storage Mode</div>
-                    <div class="panel-card-sub">Adapts automatically between Local PC and Hosted deployments.</div>
+                    <div class="setting-label">Desktop app shortcut</div>
+                    <div class="setting-desc">Pin Replica to your Start Menu as a standalone window.</div>
                   </div>
-                  <span class="badge badge-strong" id="settingsStorageBadge">Local Encrypted Keychain</span>
-                </div>
-                <div class="info-box" id="settingsStorageInfo">
-                  <div><strong>Runtime Endpoint:</strong> <code class="mono">http://127.0.0.1:7777</code></div>
-                  <div><strong>Token Storage:</strong> Local encrypted keychain (Windows DPAPI)</div>
-                  <div><strong>Agent Isolation:</strong> OAuth tokens are stored out-of-band and are never readable by the agent.</div>
+                  <button class="btn btn-secondary btn-sm" onclick="showToast('Desktop shortcut added')">Install</button>
                 </div>
               </div>
 
-              <!-- Danger Zone -->
-              <div class="panel-card" style="border-color:var(--danger-border);">
+              <!-- Account & Reset -->
+              <div class="card">
                 <div>
-                  <div class="panel-card-title">Danger Zone</div>
-                  <div class="panel-card-sub">Reset connections or walk through first-run setup again.</div>
+                  <div class="card-title">Account &amp; Reset</div>
+                  <div class="card-sub" id="settingsModeDesc">Running privately on this PC. Your notes and app tokens stay local.</div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <div class="setting-label">Replay setup</div>
+                    <div class="setting-desc">Walk through engine, private folders, and app setup again.</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="openOnboarding(1)">Replay</button>
                 </div>
                 <div class="setting-row">
                   <div>
                     <div class="setting-label">Disconnect all apps</div>
-                    <div class="setting-desc">Revokes local OAuth tokens and disconnects all active built-in &amp; custom connectors.</div>
+                    <div class="setting-desc">Sign out of all connected apps on this device.</div>
                   </div>
-                  <button class="btn btn-danger btn-sm" onclick="disconnectAllApps()">Disconnect All</button>
-                </div>
-                <div class="setting-row">
-                  <div>
-                    <div class="setting-label">Replay first-run onboarding</div>
-                    <div class="setting-desc">Re-open the 3-step setup wizard without deleting your chat threads.</div>
-                  </div>
-                  <button class="btn btn-secondary btn-sm" onclick="openOnboarding(1)">Replay Onboarding</button>
+                  <button class="btn btn-secondary btn-sm" onclick="disconnectAllApps()">Disconnect all</button>
                 </div>
               </div>
             </div>
@@ -1991,453 +1227,324 @@
     </div>
   </div>
 
-  <!-- MODAL 1: FIRST-RUN ONBOARDING -->
+  <!-- MODAL 1: FIRST-RUN SETUP -->
   <div class="modal-backdrop open" id="onboardingModal">
-    <div class="modal modal-lg">
+    <div class="modal">
       <div class="modal-header">
         <div>
-          <div class="modal-title">Welcome to Replica</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Local-first personal agent with isolated OAuth connectors &amp; PathGuard.</div>
+          <div class="modal-title" id="obTitle">Choose your AI engine</div>
+          <div class="step-dots" style="margin-top:8px;">
+            <span class="step-dot active" id="obDot1"></span>
+            <span class="step-dot" id="obDot2"></span>
+            <span class="step-dot" id="obDot3"></span>
+          </div>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="closeOnboarding()">Skip to App →</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeOnboarding()">Skip</button>
       </div>
+
       <div class="modal-body">
-        <div class="stepper">
-          <div class="step-pill active" id="obStepPill1">1. Claude Agent SDK</div>
-          <div class="step-pill" id="obStepPill2">2. Identity &amp; Guardrails</div>
-          <div class="step-pill" id="obStepPill3">3. Connect Apps</div>
+        <!-- Step 1: AI Engine -->
+        <div id="obStep1" style="display:flex;flex-direction:column;gap:14px;">
+          <p style="font-size:13.5px;color:var(--text-secondary);">Pick the AI engine you want Replica to use. You can switch or add others anytime.</p>
+          <div class="choice-list" id="obEngineChoices"></div>
+          <div id="obKeyWrap" style="display:none;" class="form-field">
+            <label class="form-label" id="obKeyLabel">API Key (optional if already signed in)</label>
+            <input type="password" id="obKeyInput" class="input mono" placeholder="Paste key or leave blank to sign in" />
+          </div>
         </div>
 
-        <!-- Step 1 -->
-        <div id="obStep1" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="font-size:13px;color:var(--text-secondary);">
-            Replica runs on the <strong style="color:var(--text-primary);">Claude Agent SDK</strong>. Choose how to authenticate on this machine:
-          </div>
-          <div class="radio-card selected" id="obAuthLocalCard" onclick="selectObAuth('local')">
-            <div class="radio-dot"></div>
-            <div style="flex:1;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span style="font-weight:600;font-size:13px;">Use Claude Code Login on this PC</span>
-                <span class="badge badge-strong"><span class="dot dot-online"></span>Detected</span>
-              </div>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
-                Reuses your existing authenticated Claude Code session on this PC. No separate API billing required.
-              </div>
-            </div>
-          </div>
-          <div class="radio-card" id="obAuthKeyCard" onclick="selectObAuth('apikey')">
-            <div class="radio-dot"></div>
-            <div style="flex:1;">
-              <div style="font-weight:600;font-size:13px;">Anthropic API Key</div>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">
-                Stored encrypted in your local secret store; never exposed to the agent context.
-              </div>
-              <div id="obApiKeyWrap" style="margin-top:9px;display:none;" onclick="event.stopPropagation()">
-                <input type="password" id="obApiKeyInput" class="input mono" placeholder="sk-ant-api03-..." />
-              </div>
-            </div>
-          </div>
-          <div id="obVerifyFeedback" style="font-size:12px;color:var(--text-primary);display:none;align-items:center;gap:7px;"></div>
-        </div>
-
-        <!-- Step 2 -->
-        <div id="obStep2" style="display:none;flex-direction:column;gap:14px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div class="form-field">
-              <label class="form-label">Replica Name</label>
-              <input type="text" id="obNameInput" class="input" value="Replica" />
-            </div>
-            <div class="form-field">
-              <label class="form-label">Working Directory</label>
-              <input type="text" id="obWorkdirInput" class="input mono" value="C:\" />
-            </div>
+        <!-- Step 2: Name & Private Folders -->
+        <div id="obStep2" style="display:none;flex-direction:column;gap:16px;">
+          <div class="form-field">
+            <label class="form-label">Assistant name</label>
+            <input type="text" id="obNameInput" class="input" value="Replica" />
           </div>
           <div class="form-field">
-            <label class="form-label">Blocked Folders (Agent can never read or write)</label>
-            <div class="chip-group" id="obBlockedChips"></div>
-            <div class="inline-add-row" style="margin-top:6px;">
-              <input type="text" id="obCustomFolderInput" class="input mono" placeholder="+ Add folder (e.g. C:\Private)" onkeydown="if(event.key==='Enter') addObBlockedFolder()" />
-              <button class="btn btn-secondary btn-sm" onclick="addObBlockedFolder()">+ Add folder</button>
+            <label class="form-label">Private folders (Replica won't open these)</label>
+            <div class="chip-group" id="obFolderChips"></div>
+            <div class="inline-row" style="margin-top:6px;">
+              <input type="text" id="obAddFolderInput" class="input" placeholder="Add another folder..." onkeydown="if(event.key==='Enter') addObFolder()" />
+              <button class="btn btn-secondary btn-sm" onclick="addObFolder()">Add</button>
             </div>
           </div>
-          <div class="quiet-note" style="border-top:none;padding-top:0;">
-            Replica's internal files and OAuth tokens are always protected automatically.
-          </div>
+          <p class="quiet-note">Replica's own files and sign-in tokens are always kept private automatically.</p>
         </div>
 
-        <!-- Step 3 -->
+        <!-- Step 3: Connect Apps -->
         <div id="obStep3" style="display:none;flex-direction:column;gap:12px;">
-          <div style="font-size:13px;color:var(--text-secondary);">
-            Connect your apps with <strong style="color:var(--text-primary);">Read-only</strong> defaults, or skip and configure them anytime in Connectors.
-          </div>
-          <div style="display:flex;flex-direction:column;gap:9px;" id="obAppsList"></div>
+          <p style="font-size:13.5px;color:var(--text-secondary);">Connect your apps with read-only access, or skip and add them later.</p>
+          <div id="obAppsList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
 
-      <div class="modal-footer" id="obFooter">
-        <button class="btn btn-ghost btn-sm" id="obBackBtn" style="visibility:hidden;" onclick="obPrevStep()">← Back</button>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn btn-primary" id="obNextBtn" onclick="obNextStep()">Verify &amp; Continue</button>
-        </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" id="obBackBtn" style="visibility:hidden;" onclick="obPrev()">Back</button>
+        <button class="btn btn-primary" id="obNextBtn" onclick="obNext()">Continue</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: OAUTH CONNECT -->
-  <div class="modal-backdrop" id="oauthModal">
+  <!-- MODAL 2: CONNECT / MANAGE APP -->
+  <div class="modal-backdrop" id="appModal">
     <div class="modal">
       <div class="modal-header">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="connector-logo" id="oauthModalLogo" style="width:32px;height:32px;font-size:13px;">G</div>
+          <div class="app-icon" id="appModalIcon" style="width:32px;height:32px;font-size:13px;">G</div>
           <div>
-            <div class="modal-title" id="oauthModalTitle">Connect Gmail</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);" id="oauthModalSub">Google Workspace · OAuth 2.0 PKCE</div>
+            <div class="modal-title" id="appModalTitle">Gmail</div>
+            <div style="font-size:12px;color:var(--text-secondary);" id="appModalSub">Google email</div>
           </div>
         </div>
-        <button class="icon-btn-xs" onclick="closeModal('oauthModal')">✕</button>
+        <button class="icon-btn" onclick="closeModal('appModal')">✕</button>
       </div>
       <div class="modal-body">
         <div class="form-field">
-          <label class="form-label">Permission Tier</label>
-          <div style="display:flex;flex-direction:column;gap:7px;" id="oauthTierCards">
-            <div class="radio-card selected" data-tier="Read-only" onclick="selectOauthTier('Read-only')">
+          <label class="form-label">Access level</label>
+          <div class="choice-list" id="appAccessChoices">
+            <div class="choice-row selected" data-tier="Read-only" onclick="selectAppTier('Read-only')">
               <div class="radio-dot"></div>
               <div>
-                <div style="display:flex;align-items:center;gap:7px;">
-                  <strong style="font-size:12.5px;">Read-only</strong>
-                  <span class="badge" style="font-size:10px;">Recommended</span>
-                </div>
-                <div style="font-size:11.5px;color:var(--text-secondary);">Search and read messages. Cannot send, delete, or alter labels.</div>
+                <div style="font-size:13.5px;font-weight:500;">Read-only <span style="color:var(--text-muted);font-weight:400;font-size:12px;">· Recommended</span></div>
+                <div style="font-size:12px;color:var(--text-secondary);">Search and read messages only. Cannot send or delete anything.</div>
               </div>
             </div>
-            <div class="radio-card" data-tier="Supervised" onclick="selectOauthTier('Supervised')">
+            <div class="choice-row" data-tier="Ask first" onclick="selectAppTier('Ask first')">
               <div class="radio-dot"></div>
               <div>
-                <strong style="font-size:12.5px;">Supervised (Ask before write)</strong>
-                <div style="font-size:11.5px;color:var(--text-secondary);">Read freely; pauses with an approval card before drafting or sending.</div>
+                <div style="font-size:13.5px;font-weight:500;">Ask before acting</div>
+                <div style="font-size:12px;color:var(--text-secondary);">Read freely, and ask for your confirmation before sending or changing anything.</div>
               </div>
             </div>
-            <div class="radio-card" data-tier="Full" onclick="selectOauthTier('Full')">
+            <div class="choice-row" data-tier="Full access" onclick="selectAppTier('Full access')">
               <div class="radio-dot"></div>
               <div>
-                <strong style="font-size:12.5px;">Full</strong>
-                <div style="font-size:11.5px;color:var(--text-secondary);">Autonomous read &amp; write access across permitted scopes.</div>
+                <div style="font-size:13.5px;font-weight:500;">Full access</div>
+                <div style="font-size:12px;color:var(--text-secondary);">Allow reading and taking actions automatically.</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="form-field">
-          <label class="form-label">Requested OAuth Scopes</label>
-          <div class="scope-list" id="oauthScopeList"></div>
-        </div>
-
-        <div class="info-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <strong style="color:var(--text-primary);">OAuth Callback URI</strong>
-            <span class="badge" id="oauthModeTag">Local PC Mode</span>
-          </div>
-          <code class="mono" style="font-size:11.5px;color:var(--text-primary);word-break:break-all;" id="oauthRedirectUri">http://127.0.0.1:7777/api/oauth/google/callback</code>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-            Tokens are encrypted and isolated in <span id="oauthTokenDest">local secure storage</span> — the agent can never read raw OAuth tokens.
-          </div>
+        <!-- Progressive Disclosure: Advanced Details -->
+        <div class="accordion" id="appAdvancedAcc">
+          <button class="accordion-trigger" onclick="toggleAccordion('appAdvancedAcc')">
+            <span>Advanced details</span>
+            <span style="font-size:11px;">▸</span>
+          </button>
+          <div class="accordion-body" id="appAdvancedBody"></div>
         </div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost btn-sm" onclick="closeModal('oauthModal')">Cancel</button>
-        <button class="btn btn-primary" id="oauthSubmitBtn" onclick="executeOauthConnect()">Authorize with Google</button>
-      </div>
+      <div class="modal-footer" id="appModalFooter"></div>
     </div>
   </div>
 
-  <!-- MODAL 3: ADD CUSTOM MCP CONNECTOR -->
-  <div class="modal-backdrop" id="customMcpModal">
+  <!-- MODAL 3: CONNECT CUSTOM APP -->
+  <div class="modal-backdrop" id="customAppModal">
     <div class="modal">
       <div class="modal-header">
-        <div>
-          <div class="modal-title">Add Custom MCP Connector</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">Connect any Remote HTTP/SSE or Local stdio MCP server.</div>
-        </div>
-        <button class="icon-btn-xs" onclick="closeModal('customMcpModal')">✕</button>
+        <div class="modal-title">Connect custom app</div>
+        <button class="icon-btn" onclick="closeModal('customAppModal')">✕</button>
       </div>
       <div class="modal-body">
-        <div class="sub-tabs" style="width:100%;">
-          <button class="sub-tab active" style="flex:1;" id="mcpTabRemote" onclick="setMcpTransport('remote')">Remote MCP (HTTP/SSE + OAuth 2.1)</button>
-          <button class="sub-tab" style="flex:1;" id="mcpTabLocal" onclick="setMcpTransport('local')">Local MCP (stdio command)</button>
+        <div class="form-field">
+          <label class="form-label">App name</label>
+          <input type="text" id="customNameInput" class="input" placeholder="e.g. Notion, GitHub, Jira" />
+        </div>
+
+        <div class="segmented" style="width:100%;">
+          <button class="seg-btn active" style="flex:1;" id="customTypeRemote" onclick="setCustomType('remote')">Web address</button>
+          <button class="seg-btn" style="flex:1;" id="customTypeLocal" onclick="setCustomType('local')">Local command</button>
+        </div>
+
+        <div id="customRemoteField" class="form-field">
+          <label class="form-label">App endpoint URL</label>
+          <input type="text" id="customUrlInput" class="input mono" placeholder="https://app.example.com/mcp" />
+        </div>
+
+        <div id="customLocalField" class="form-field" style="display:none;">
+          <label class="form-label">Command</label>
+          <input type="text" id="customCmdInput" class="input mono" placeholder="npx -y @modelcontextprotocol/server-github" />
         </div>
 
         <div class="form-field">
-          <label class="form-label">Connector Name</label>
-          <input type="text" id="mcpNameInput" class="input" placeholder="e.g. GitHub MCP, Notion, Local Postgres" />
+          <label class="form-label">Access level</label>
+          <select id="customTierSelect" class="select">
+            <option value="Read-only" selected>Read-only (Recommended)</option>
+            <option value="Ask first">Ask before acting</option>
+            <option value="Full access">Full access</option>
+          </select>
         </div>
 
-        <!-- Remote Fields -->
-        <div id="mcpRemoteFields" style="display:flex;flex-direction:column;gap:12px;">
-          <div class="form-field">
-            <label class="form-label">Server Endpoint URL</label>
-            <input type="text" id="mcpUrlInput" class="input mono" placeholder="https://mcp.example.com/sse" />
-          </div>
-        </div>
-
-        <!-- Local Fields -->
-        <div id="mcpLocalFields" style="display:none;flex-direction:column;gap:12px;">
-          <div style="display:grid;grid-template-columns:120px 1fr;gap:10px;">
+        <div class="accordion" id="customAdvAcc">
+          <button class="accordion-trigger" onclick="toggleAccordion('customAdvAcc')">
+            <span>Advanced (API secret reference)</span>
+            <span style="font-size:11px;">▸</span>
+          </button>
+          <div class="accordion-body">
             <div class="form-field">
-              <label class="form-label">Command</label>
-              <input type="text" id="mcpCmdInput" class="input mono" placeholder="npx" value="npx" />
+              <label class="form-label">Secret placeholder</label>
+              <input type="text" id="customSecretInput" class="input mono" placeholder="${API_KEY}" />
             </div>
-            <div class="form-field">
-              <label class="form-label">Arguments</label>
-              <input type="text" id="mcpArgsInput" class="input mono" placeholder="-y @modelcontextprotocol/server-github" />
-            </div>
+            <div class="quiet-note">Stored encrypted on your device and never exposed to the AI conversation.</div>
           </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="form-field">
-            <label class="form-label">Secret Reference (optional)</label>
-            <input type="text" id="mcpSecretRefInput" class="input mono" placeholder="${API_KEY}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Permission Tier</label>
-            <select id="mcpTierSelect" class="select">
-              <option value="Read-only" selected>Read-only (Recommended)</option>
-              <option value="Supervised">Supervised (Ask before write)</option>
-              <option value="Full">Full</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="info-box">
-          <span>Secrets referenced as <code class="mono">${API_KEY}</code> are stored in Replica's encrypted secret store and injected at runtime — never written in plaintext or shown to the agent.</span>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-ghost btn-sm" onclick="closeModal('customMcpModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="submitCustomMcp()">Add Connector</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('customAppModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitCustomApp()">Connect app</button>
       </div>
     </div>
   </div>
 
-  <!-- Toasts -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
     // =========================================================================
-    // STATE
+    // STATE (strictly fictional placeholder data)
     // =========================================================================
-    const state = {
-      deploymentMode: 'local', // 'local' | 'hosted'
-      replicaName: 'Replica',
-      workdir: 'C:\\',
-      authMethod: 'local', // 'local' | 'apikey'
-      model: 'claude-sonnet-4-6',
-      silentTray: true,
-      startWithWindows: true,
-      activeView: 'chat',
-      activeFilter: 'All',
-      activeMemoryTab: 'MEMORY.md',
-      obStep: 1,
-      oauthTargetId: null,
-      oauthSelectedTier: 'Read-only',
-      mcpTransport: 'remote',
+    const ENGINES = {
+      claude: {
+        id: 'claude',
+        name: 'Claude',
+        subtitle: 'Signed in on this PC · Ready',
+        models: ['Claude Sonnet 4.6', 'Claude Opus 4.6', 'Claude Haiku 4.5']
+      },
+      opencode: {
+        id: 'opencode',
+        name: 'OpenCode',
+        subtitle: 'Open-source coding & agent engine',
+        models: ['OpenCode Default', 'Claude Sonnet 4.6 (via OpenCode)', 'GPT-5 (via OpenCode)']
+      },
+      codex: {
+        id: 'codex',
+        name: 'OpenAI Codex',
+        subtitle: 'OpenAI account or API key',
+        models: ['GPT-5.3 Codex', 'GPT-5', 'o3-mini']
+      }
+    };
 
-      blockedFolders: [
+    const state = {
+      mode: 'local', // 'local' | 'cloud'
+      name: 'Replica',
+      engine: 'claude',
+      model: 'Claude Sonnet 4.6',
+      startWithWindows: true,
+      silentTray: true,
+      activeView: 'chat',
+      memorySubView: 'memory', // 'memory' | 'private'
+      memoryFile: 'notes', // 'notes' | 'decisions'
+      obStep: 1,
+      activeAppId: null,
+      selectedAppTier: 'Read-only',
+      customType: 'remote',
+
+      privateFolders: [
         { path: '.ssh', active: true },
         { path: '.aws', active: true },
         { path: 'Browser Profiles', active: true },
         { path: 'Windows Credentials', active: true }
       ],
 
-      memoryFiles: {
-        'MEMORY.md': `# Replica Working Memory\n\n## User Preferences\n- Primary role: Founder & Engineering Lead\n- Tone: Concise, structured, action-first summaries\n- Always cite email IDs when summarizing Gmail or Outlook threads\n\n## Active Context\n- Reviewing Q4 vendor invoices before Friday's close\n- Acme Corp renewal quote ($14,200) requires sign-off\n- Northstar Design retainer invoice is due tomorrow`,
-        'decisions.md': `# Architecture & Workflow Decisions\n\n- [2026-12-10] Default all email connectors to Read-only tier.\n- [2026-12-12] Keep OAuth tokens isolated from agent access.\n- [2026-12-14] Use Supervised approval cards for any external write or secret injection.`
+      memory: {
+        notes: `# Personal Notes\n\n- Keep email summaries brief and list due dates first.\n- Reviewing Q4 vendor invoices before Friday.\n- Acme Corp renewal quote ($14,200) needs approval.`,
+        decisions: `# Saved Preferences\n\n- Keep Gmail and Outlook on Read-only access.\n- Always ask before creating tasks or sending replies.`
       },
 
-      connectors: [
+      apps: [
         {
           id: 'gmail',
           name: 'Gmail',
-          provider: 'Google Workspace',
-          category: 'Built-in',
+          desc: 'Search and summarize emails',
           icon: 'G',
           connected: true,
           tier: 'Read-only',
-          account: 'alex@company.com',
-          oauthProvider: 'google',
-          tools: [
-            { name: 'gmail_list_recent', desc: 'List recent inbox threads', access: 'read' },
-            { name: 'gmail_search', desc: 'Query messages with Gmail syntax', access: 'read' },
-            { name: 'gmail_read_message', desc: 'Fetch full headers & body', access: 'read' },
-            { name: 'gmail_read_thread', desc: 'Read entire conversation thread', access: 'read' }
-          ]
+          account: 'alex@example.com',
+          provider: 'google',
+          scopes: ['gmail.readonly', 'userinfo.email'],
+          tools: ['Search messages', 'List recent inbox', 'Read email thread']
         },
         {
           id: 'outlook',
           name: 'Outlook',
-          provider: 'Microsoft 365 / Personal',
-          category: 'Built-in',
+          desc: 'Microsoft 365 & personal mail',
           icon: 'O',
           connected: true,
           tier: 'Read-only',
-          account: 'alex@outlook.com',
-          oauthProvider: 'microsoft',
-          tools: [
-            { name: 'outlook_list_recent', desc: 'List recent messages by folder', access: 'read' },
-            { name: 'outlook_search', desc: 'Search mailbox via Microsoft Graph', access: 'read' },
-            { name: 'outlook_read_message', desc: 'Read message content & metadata', access: 'read' }
-          ]
+          account: 'alex@example.com',
+          provider: 'microsoft',
+          scopes: ['Mail.Read', 'offline_access'],
+          tools: ['List inbox messages', 'Search mail', 'Read message']
         },
         {
-          id: 'gcal',
-          name: 'Google Calendar',
-          provider: 'Google Workspace',
-          category: 'Built-in',
+          id: 'calendar',
+          name: 'Calendar',
+          desc: 'Google & Outlook schedules',
           icon: 'C',
           connected: false,
           comingSoon: true,
           tier: 'Read-only',
           account: '',
-          tools: [
-            { name: 'gcal_list_events', desc: 'Upcoming schedule & availability', access: 'read' }
-          ]
+          tools: ['View upcoming events']
         },
         {
-          id: 'mcal',
-          name: 'Microsoft Calendar',
-          provider: 'Microsoft 365',
-          category: 'Built-in',
-          icon: 'M',
-          connected: false,
-          comingSoon: true,
-          tier: 'Read-only',
-          account: '',
-          tools: [
-            { name: 'mcal_list_events', desc: 'Read Outlook calendar events', access: 'read' }
-          ]
-        },
-        {
-          id: 'linear-mcp',
-          name: 'Linear MCP',
-          provider: 'Remote MCP · HTTP/SSE',
-          category: 'Custom MCP',
+          id: 'linear',
+          name: 'Linear',
+          desc: 'Issues & follow-up tasks',
           icon: 'L',
           connected: true,
-          tier: 'Supervised',
-          account: 'https://mcp.linear.app/sse',
-          secretRef: '${LINEAR_API_KEY}',
-          tools: [
-            { name: 'linear_search_issues', desc: 'Search issues & cycles', access: 'read' },
-            { name: 'linear_create_issue', desc: 'Create issue (Supervised)', access: 'write' }
-          ]
+          tier: 'Ask first',
+          account: 'Custom app · Remote',
+          custom: true,
+          endpoint: 'https://mcp.linear.app/sse',
+          tools: ['Search issues', 'Create issue (asks first)']
         }
       ],
 
       threads: [
-        { id: 't1', title: 'Urgent invoices & weekly follow-ups', time: 'Just now', connectors: ['Gmail', 'Outlook'] },
-        { id: 't2', title: 'Q4 vendor contract summary', time: 'Yesterday', connectors: ['Gmail'] },
-        { id: 't3', title: 'Refactor local backup script', time: 'Dec 12', connectors: ['Local PC'] }
+        { id: 't1', title: 'Urgent invoices & weekly follow-ups' },
+        { id: 't2', title: 'Q4 vendor contract summary' },
+        { id: 't3', title: 'Organize Downloads folder' }
       ],
       activeThreadId: 't1'
     };
 
-    // =========================================================================
-    // INITIAL DEMO CHAT MESSAGES
-    // =========================================================================
-    const initialMessages = [
+    let chatMessages = [
       {
         role: 'user',
         text: 'Check my Gmail and Outlook for any urgent invoices or follow-ups from this week, and summarize them.'
       },
       {
         role: 'assistant',
-        tools: [
+        activityLabel: 'Checked Gmail & Outlook · 2 steps',
+        steps: [
           {
-            id: 'tc-1',
-            server: 'gmail',
-            tool: 'gmail_search',
-            summary: 'query: invoice newer_than:7d · 3 results · 240ms',
-            input: { query: 'invoice newer_than:7d', maxResults: 10 },
-            output: {
-              count: 3,
-              messages: [
-                { id: '18f2a', from: 'billing@acmecorp.io', subject: 'Invoice #INV-4092 — Due Dec 16 ($14,200)', date: 'Dec 14' },
-                { id: '18f1c', from: 'maya@northstardesign.co', subject: 'December Retainer Invoice (#NS-118)', date: 'Dec 13' },
-                { id: '18e99', from: 'receipts@aws.amazon.com', subject: 'AWS Billing Statement (Paid)', date: 'Dec 11' }
-              ]
-            }
+            title: 'Searched Gmail for recent invoices (3 found)',
+            detail: 'Query: invoice newer_than:7d · 240ms'
           },
           {
-            id: 'tc-2',
-            server: 'outlook',
-            tool: 'outlook_list_recent',
-            summary: 'folder: Inbox · 12 items · 310ms',
-            input: { folder: 'Inbox', top: 12, unreadOnly: false },
-            output: {
-              count: 12,
-              highlighted: [
-                { id: 'AAMk9', from: 'david.chen@contoso.com', subject: 'Follow-up: Q4 Security Questionnaire sign-off', date: 'Dec 15' },
-                { id: 'AAMk4', from: 'finance@cloudhost.net', subject: 'Action required: Update card on file before Dec 18', date: 'Dec 14' }
-              ]
-            }
+            title: 'Checked Outlook Inbox (12 recent messages)',
+            detail: 'Folder: Inbox · 310ms'
           }
         ],
         html: `
-          <p>I checked both <strong>Gmail</strong> and <strong>Outlook</strong> for the past 7 days. Here are the <strong>4 items</strong> that need your attention:</p>
-          <table class="summary-table">
-            <thead>
-              <tr>
-                <th>Source</th>
-                <th>Item &amp; Sender</th>
-                <th>Due / Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="badge">Gmail</span></td>
-                <td><strong>Acme Corp — Invoice #INV-4092 ($14,200)</strong> <span class="cite-pill">Gmail #18f2a</span></td>
-                <td style="color:var(--text-primary);font-weight:500;">Due tomorrow</td>
-              </tr>
-              <tr>
-                <td><span class="badge">Gmail</span></td>
-                <td><strong>Northstar Design — Dec Retainer (#NS-118)</strong> <span class="cite-pill">Gmail #18f1c</span></td>
-                <td style="color:var(--text-secondary);">Due Dec 18</td>
-              </tr>
-              <tr>
-                <td><span class="badge">Outlook</span></td>
-                <td><strong>Contoso — Q4 Security Questionnaire follow-up</strong> <span class="cite-pill">Outlook #AAMk9</span></td>
-                <td style="color:var(--text-secondary);">Reply requested</td>
-              </tr>
-              <tr>
-                <td><span class="badge">Outlook</span></td>
-                <td><strong>CloudHost — Expiring billing card</strong> <span class="cite-pill">Outlook #AAMk4</span></td>
-                <td style="color:var(--text-secondary);">Before Dec 18</td>
-              </tr>
-            </tbody>
-          </table>
-          <p style="color:var(--text-secondary);font-size:12.5px;">Note: Your AWS statement <span class="cite-pill">Gmail #18e99</span> is already marked paid and requires no action.</p>
+          <p>Here are the <strong>4 items</strong> from this week that need your attention:</p>
+          <ul>
+            <li><strong>Acme Corp — Invoice #4092 ($14,200)</strong> is due tomorrow. <span class="source-tag">Gmail</span></li>
+            <li><strong>Northstar Design — December Retainer</strong> is due Dec 18. <span class="source-tag">Gmail</span></li>
+            <li><strong>Contoso</strong> followed up on the Q4 Security Questionnaire and asked for a reply. <span class="source-tag">Outlook</span></li>
+            <li><strong>CloudHost</strong> sent a reminder to update the billing card before Dec 18. <span class="source-tag">Outlook</span></li>
+          </ul>
+          <p style="color:var(--text-secondary);">Your AWS receipt from Dec 11 is already paid and needs no action.</p>
         `,
-        guardCard: {
-          title: 'PathGuard Blocked Read Attempt',
-          path: 'C:\\Users\\alex\\.ssh\\id_ed25519',
-          desc: 'Blocked by your Blocked Folders rule (.ssh). You can manage private folders anytime in Memory & Guardrails.'
-        },
-        approvalCard: {
-          id: 'appr-1',
-          badge: 'Supervised Action · Out-of-band Secret Injection',
-          title: 'Create follow-up task in Linear MCP',
-          desc: 'Replica wants to invoke linear_create_issue using sealed secret ${LINEAR_API_KEY} (injected outside LLM context) for "Approve Acme Corp Invoice #INV-4092".',
+        confirmation: {
+          title: 'Confirm before creating a task',
+          desc: 'Create a follow-up task in Linear for "Approve Acme Corp Invoice #4092"?',
           status: 'pending'
         }
       }
     ];
 
-    let chatMessages = JSON.parse(JSON.stringify(initialMessages));
-
-    // =========================================================================
-    // RENDERING HELPERS
-    // =========================================================================
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -2445,76 +1552,54 @@
         .replace(/"/g, '&quot;');
     }
 
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
+    function showToast(msg) {
+      const c = document.getElementById('toastContainer');
       const el = document.createElement('div');
       el.className = 'toast';
-      el.innerHTML = `<span class="dot dot-online"></span><span>${escapeHtml(message)}</span>`;
-      container.appendChild(el);
+      el.textContent = msg;
+      c.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.2s';
-        setTimeout(() => el.remove(), 220);
-      }, 2800);
+        setTimeout(() => el.remove(), 200);
+      }, 2500);
     }
 
     // =========================================================================
-    // NAVIGATION & GLOBAL MODE
+    // NAVIGATION & MODE
     // =========================================================================
-    function switchView(viewName) {
-      state.activeView = viewName;
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === viewName);
+    function switchView(name) {
+      state.activeView = name;
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === name);
       });
-      document.querySelectorAll('.view-container').forEach(v => {
-        v.classList.toggle('active', v.id === 'view-' + viewName);
+      document.querySelectorAll('.view').forEach(el => {
+        el.classList.toggle('active', el.id === 'view-' + name);
       });
-      if (viewName === 'connectors') renderConnectors();
-      if (viewName === 'memory') renderMemoryAndGuardrails();
+      if (name === 'apps') renderApps();
+      if (name === 'memory') renderMemoryView();
+      if (name === 'settings') renderSettings();
     }
 
-    function setDeploymentMode(mode) {
-      state.deploymentMode = mode;
-      document.getElementById('modeLocalBtn').classList.toggle('active', mode === 'local');
-      document.getElementById('modeHostedBtn').classList.toggle('active', mode === 'hosted');
-
-      const isLocal = mode === 'local';
-      document.getElementById('daemonStatusText').textContent = isLocal
-        ? 'Running silently · Tray active'
-        : 'Cloud Runtime · Connected';
-      document.getElementById('trayHostLabel').textContent = isLocal ? '127.0.0.1:7777' : 'api.replica.app';
-      document.getElementById('trayBtnText').textContent = isLocal ? 'System Tray · Active' : 'Cloud Runtime · Synced';
-      document.getElementById('connectorsHeaderMode').textContent = isLocal
-        ? 'Local OAuth · Isolated token storage'
-        : 'Hosted OAuth · KMS Envelope Encrypted';
-      document.getElementById('settingsStorageBadge').textContent = isLocal
-        ? 'Local Encrypted Keychain'
-        : 'Hosted KMS Vault';
-      document.getElementById('settingsStorageInfo').innerHTML = isLocal
-        ? `<div><strong>Runtime Endpoint:</strong> <code class="mono">http://127.0.0.1:7777</code></div>
-           <div><strong>Token Storage:</strong> Local encrypted keychain (Windows DPAPI)</div>
-           <div><strong>Agent Isolation:</strong> OAuth tokens are stored out-of-band and are never readable by the agent.</div>`
-        : `<div><strong>Runtime Endpoint:</strong> <code class="mono">https://api.replica.app</code></div>
-           <div><strong>Token Storage:</strong> Managed KMS Envelope Encryption (per-tenant DEK)</div>
-           <div><strong>Agent Isolation:</strong> Worker sandbox has zero direct access to OAuth credentials; proxy signs requests out-of-band.</div>`;
-
-      updateOauthModalPreview();
-      showToast(isLocal ? 'Switched to Local PC Mode (127.0.0.1:7777)' : 'Switched to Hosted Mode Preview (api.replica.app)');
+    function toggleDeploymentMode() {
+      state.mode = state.mode === 'local' ? 'cloud' : 'local';
+      const isLocal = state.mode === 'local';
+      document.getElementById('modeToggleLink').textContent = isLocal ? 'Local PC preview' : 'Cloud preview';
+      document.getElementById('sidebarFooterStatus').textContent = isLocal ? `${state.name} · Active` : `${state.name} · Cloud`;
+      document.getElementById('settingsModeDesc').textContent = isLocal
+        ? 'Running privately on this PC. Your notes and app tokens stay local.'
+        : 'Previewing Cloud mode (api.replica.app). App tokens are encrypted in the cloud vault.';
+      if (state.activeAppId) renderAppModalAdvanced();
+      showToast(isLocal ? 'Switched to Local PC preview' : 'Switched to Cloud preview');
     }
 
     // =========================================================================
-    // SIDEBAR THREADS & SYSTEM TRAY
+    // THREADS & TRAY
     // =========================================================================
     function renderThreads() {
-      const list = document.getElementById('threadList');
-      list.innerHTML = state.threads.map(t => `
+      document.getElementById('threadList').innerHTML = state.threads.map(t => `
         <button class="thread-item ${t.id === state.activeThreadId ? 'active' : ''}" onclick="selectThread('${t.id}')">
-          <span class="thread-title">${escapeHtml(t.title)}</span>
-          <span class="thread-meta">
-            <span>${escapeHtml(t.time)}</span>
-            <span>·</span>
-            <span>${escapeHtml(t.connectors.join(', '))}</span>
-          </span>
+          ${esc(t.title)}
         </button>
       `).join('');
     }
@@ -2522,29 +1607,23 @@
     function selectThread(id) {
       state.activeThreadId = id;
       const t = state.threads.find(x => x.id === id);
-      if (t) {
-        document.getElementById('chatThreadTitle').textContent = t.title;
-      }
+      if (t) document.getElementById('chatTitle').textContent = t.title;
       renderThreads();
       switchView('chat');
     }
 
     function createNewThread() {
       const id = 't-' + Date.now();
-      state.threads.unshift({
-        id,
-        title: 'New conversation',
-        time: 'Just now',
-        connectors: ['Local PC']
-      });
+      state.threads.unshift({ id, title: 'New chat' });
       state.activeThreadId = id;
       chatMessages = [
         {
           role: 'assistant',
-          html: `<p>Ready in <code class="mono">${escapeHtml(state.workdir)}</code>. Ask me to search your connected apps or help with local tasks.</p>`
+          html: `<p>How can I help today?</p>`
         }
       ];
-      document.getElementById('chatThreadTitle').textContent = 'New conversation';
+      document.getElementById('chatTitle').textContent = 'New chat';
+      document.getElementById('chatStarters').classList.remove('hidden');
       renderThreads();
       renderChat();
       switchView('chat');
@@ -2552,8 +1631,8 @@
 
     function toggleTrayPopover(force) {
       const pop = document.getElementById('trayPopover');
-      const shouldOpen = typeof force === 'boolean' ? force : !pop.classList.contains('open');
-      pop.classList.toggle('open', shouldOpen);
+      const open = typeof force === 'boolean' ? force : !pop.classList.contains('open');
+      pop.classList.toggle('open', open);
     }
 
     document.addEventListener('click', (e) => {
@@ -2571,76 +1650,78 @@
       showToast(state.startWithWindows ? 'Start with Windows enabled' : 'Start with Windows disabled');
     }
 
+    function toggleSilentTray() {
+      state.silentTray = !state.silentTray;
+      document.getElementById('swSilentTray').classList.toggle('on', state.silentTray);
+      showToast(state.silentTray ? 'System tray background mode enabled' : 'System tray background mode disabled');
+    }
+
     // =========================================================================
     // VIEW A: CHAT
     // =========================================================================
     function renderChat() {
-      const stream = document.getElementById('chatStream');
-      stream.innerHTML = chatMessages.map((msg, idx) => {
-        if (msg.role === 'user') {
-          return `
-            <div class="msg msg-user">
-              <div class="msg-user-bubble">${escapeHtml(msg.text)}</div>
+      const el = document.getElementById('chatStream');
+      el.innerHTML = chatMessages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`;
+        }
+
+        let activityHtml = '';
+        if (m.steps && m.steps.length) {
+          const stepsMarkup = m.steps.map(s => `
+            <div class="activity-step">
+              <div class="activity-step-head">
+                <span style="color:var(--text-primary);">${esc(s.title)}</span>
+              </div>
+              <div class="activity-step-detail">${esc(s.detail)}</div>
+            </div>
+          `).join('');
+          activityHtml = `
+            <div class="activity-disclosure" id="act-${idx}">
+              <button class="activity-toggle" onclick="document.getElementById('act-${idx}').classList.toggle('open')">
+                ${m.loading ? '<span class="spinner"></span>' : '<span class="activity-chevron">▸</span>'}
+                <span>${esc(m.activityLabel)}</span>
+              </button>
+              <div class="activity-steps">${stepsMarkup}</div>
             </div>
           `;
         }
 
-        const toolsHtml = (msg.tools || []).map(tc => `
-          <div class="tool-card ${tc.expanded ? 'expanded' : ''}" id="${tc.id}">
-            <button class="tool-card-header" onclick="toggleToolCard('${tc.id}')">
-              <div class="tool-card-left">
-                ${tc.loading
-                  ? '<span class="spinner" style="color:var(--text-secondary);"></span>'
-                  : '<span class="dot dot-online"></span>'}
-                <span class="tool-name">${escapeHtml(tc.server)} · ${escapeHtml(tc.tool)}</span>
-                <span class="tool-summary">— ${escapeHtml(tc.summary)}</span>
+        let noticeHtml = '';
+        if (m.notice) {
+          noticeHtml = `
+            <div class="calm-card">
+              <div class="calm-card-head">
+                <span class="calm-card-icon">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <span>${esc(m.notice.title)}</span>
               </div>
-              <svg class="tool-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-            <div class="tool-card-body">
-              <div class="tool-io-label">Input</div>
-              <pre class="tool-pre">${escapeHtml(JSON.stringify(tc.input, null, 2))}</pre>
-              <div class="tool-io-label">Output</div>
-              <pre class="tool-pre">${escapeHtml(JSON.stringify(tc.output, null, 2))}</pre>
+              <div class="calm-card-desc">${esc(m.notice.desc)}</div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }
 
-        const guardHtml = msg.guardCard ? `
-          <div class="guard-card">
-            <div>
-              <div class="guard-card-title">
-                <span>${escapeHtml(msg.guardCard.title)}</span>
-                <span class="badge mono" style="font-size:10.5px;">${escapeHtml(msg.guardCard.path)}</span>
+        let confirmHtml = '';
+        if (m.confirmation) {
+          const cf = m.confirmation;
+          confirmHtml = `
+            <div class="calm-card">
+              <div class="calm-card-head">
+                <span class="calm-card-icon">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <span>${esc(cf.title)}</span>
               </div>
-              <div class="guard-card-desc">${escapeHtml(msg.guardCard.desc)}</div>
-            </div>
-            <span class="badge badge-danger">Blocked</span>
-          </div>
-        ` : '';
-
-        let approvalHtml = '';
-        if (msg.approvalCard) {
-          const ac = msg.approvalCard;
-          const statusClass = ac.status === 'approved' ? 'approved' : (ac.status === 'denied' ? 'denied' : '');
-          const dotClass = ac.status === 'approved' ? 'dot-online' : (ac.status === 'denied' ? 'dot-muted' : 'dot-warn');
-          approvalHtml = `
-            <div class="approval-card ${statusClass}" id="${ac.id}">
-              <div class="approval-top">
-                <div>
-                  <div style="margin-bottom:6px;"><span class="badge"><span class="dot ${dotClass}"></span>${escapeHtml(ac.badge)}</span></div>
-                  <div class="approval-title">${escapeHtml(ac.title)}</div>
-                  <div class="approval-desc">${escapeHtml(ac.desc)}</div>
-                </div>
-              </div>
-              <div class="approval-actions">
-                ${ac.status === 'pending' ? `
-                  <button class="btn btn-primary btn-sm" onclick="resolveApproval(${idx}, 'approved')">Approve Once</button>
-                  <button class="btn btn-secondary btn-sm" onclick="resolveApproval(${idx}, 'denied')">Deny</button>
-                ` : ac.status === 'approved' ? `
-                  <span style="font-size:12px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-online"></span>Approved · Executed out-of-band (Issue LIN-482 created)</span>
+              <div class="calm-card-desc">${esc(cf.desc)}</div>
+              <div class="calm-card-actions">
+                ${cf.status === 'pending' ? `
+                  <button class="btn btn-primary btn-sm" onclick="resolveConfirm(${idx}, 'allowed')">Allow</button>
+                  <button class="btn btn-secondary btn-sm" onclick="resolveConfirm(${idx}, 'declined')">Decline</button>
+                ` : cf.status === 'allowed' ? `
+                  <span style="font-size:12.5px;color:var(--text-secondary);">Allowed · Task created in Linear</span>
                 ` : `
-                  <span style="font-size:12px;color:var(--text-muted);">Action denied by user</span>
+                  <span style="font-size:12.5px;color:var(--text-muted);">Declined</span>
                 `}
               </div>
             </div>
@@ -2648,52 +1729,30 @@
         }
 
         return `
-          <div class="msg msg-assistant">
-            <div class="msg-assistant-header">
-              <div class="assistant-avatar">R</div>
-              <strong style="color:var(--text-primary);font-weight:600;">${escapeHtml(state.replicaName)}</strong>
-              <span>·</span>
-              <span class="mono" style="font-size:11px;">${escapeHtml(state.model)}</span>
-            </div>
-            ${toolsHtml ? `<div class="tool-stack" style="margin-left:30px;">${toolsHtml}</div>` : ''}
-            ${msg.html ? `<div class="assistant-body">${msg.html}</div>` : ''}
-            ${guardHtml}
-            ${approvalHtml}
+          <div class="msg-assistant">
+            ${activityHtml}
+            ${m.html ? `<div class="prose">${m.html}</div>` : ''}
+            ${noticeHtml}
+            ${confirmHtml}
           </div>
         `;
       }).join('');
 
-      const scrollEl = document.getElementById('chatScroll');
-      scrollEl.scrollTop = scrollEl.scrollHeight;
-      renderComposerPills();
+      const scroll = document.getElementById('chatScroll');
+      scroll.scrollTop = scroll.scrollHeight;
     }
 
-    function toggleToolCard(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('expanded');
-    }
-
-    function resolveApproval(msgIndex, decision) {
-      if (chatMessages[msgIndex] && chatMessages[msgIndex].approvalCard) {
-        chatMessages[msgIndex].approvalCard.status = decision;
+    function resolveConfirm(idx, status) {
+      if (chatMessages[idx] && chatMessages[idx].confirmation) {
+        chatMessages[idx].confirmation.status = status;
         renderChat();
-        showToast(decision === 'approved' ? 'Approved action executed out-of-band' : 'Action denied');
+        showToast(status === 'allowed' ? 'Task created in Linear' : 'Action declined');
       }
     }
 
-    function renderComposerPills() {
-      const connected = state.connectors.filter(c => c.connected);
-      const wrap = document.getElementById('composerConnectorPills');
-      if (!connected.length) {
-        wrap.innerHTML = `<button class="connector-pill" onclick="switchView('connectors')">No apps connected · Click to add</button>`;
-        return;
-      }
-      wrap.innerHTML = connected.map(c => `
-        <button class="connector-pill" onclick="switchView('connectors')" title="Manage ${escapeHtml(c.name)}">
-          <span class="dot dot-online"></span>
-          <span>${escapeHtml(c.name)} · ${escapeHtml(c.tier)}</span>
-        </button>
-      `).join('');
+    function handleChatInput() {
+      const val = document.getElementById('chatInput').value.trim();
+      document.getElementById('chatStarters').classList.toggle('hidden', val.length > 0);
     }
 
     function handleChatKeydown(e) {
@@ -2703,8 +1762,9 @@
       }
     }
 
-    function sendQuickPrompt(text) {
+    function sendStarter(text) {
       document.getElementById('chatInput').value = text;
+      handleChatInput();
       sendChatMessage();
     }
 
@@ -2713,371 +1773,240 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
+      document.getElementById('chatStarters').classList.add('hidden');
 
       chatMessages.push({ role: 'user', text });
+      const low = text.toLowerCase();
 
-      const lower = text.toLowerCase();
-      const tcId = 'tc-' + Date.now();
-
-      if (lower.includes('.ssh') || lower.includes('pathguard')) {
+      if (low.includes('.ssh') || low.includes('private folder')) {
         chatMessages.push({
           role: 'assistant',
-          html: `<p>I attempted to inspect <code class="mono">C:\\Users\\alex\\.ssh\\id_ed25519</code>, and PathGuard intercepted it before the filesystem call executed.</p>`,
-          guardCard: {
-            title: 'PathGuard Blocked Read Attempt',
-            path: 'C:\\Users\\alex\\.ssh\\id_ed25519',
-            desc: 'Matches your Blocked Folders rule (.ssh). You can manage blocked folders in Memory & Guardrails.'
+          html: `<p>I couldn't open that folder because it's marked as private.</p>`,
+          notice: {
+            title: 'Blocked access to a private folder',
+            desc: 'C:\\Users\\alex\\.ssh is on your Private Folders list. You can change this anytime in Memory → Private Folders.'
           }
         });
         renderChat();
         return;
       }
 
-      const isOutlook = lower.includes('outlook') || lower.includes('budget');
-      const isDraft = lower.includes('draft') || lower.includes('acme');
-
-      const pendingMsg = {
+      const isOutlook = low.includes('outlook') || low.includes('budget');
+      const pending = {
         role: 'assistant',
-        tools: [
+        loading: true,
+        activityLabel: isOutlook ? 'Checking Outlook...' : 'Checking Gmail...',
+        steps: [
           {
-            id: tcId,
-            server: isOutlook ? 'outlook' : 'gmail',
-            tool: isOutlook ? 'outlook_search' : 'gmail_list_recent',
-            summary: 'Running tool call...',
-            loading: true,
-            input: isOutlook ? { query: 'Q4 budget', top: 5 } : { label: 'UNREAD', maxResults: 5 },
-            output: { status: 'pending' }
+            title: isOutlook ? 'Searching Outlook for Q4 budget' : 'Listing unread Gmail messages',
+            detail: 'Working...'
           }
         ],
-        html: `<p style="color:var(--text-secondary);">Thinking...</p>`
+        html: ''
       };
-
-      chatMessages.push(pendingMsg);
+      chatMessages.push(pending);
       renderChat();
 
       setTimeout(() => {
-        const tc = pendingMsg.tools[0];
-        tc.loading = false;
+        pending.loading = false;
         if (isOutlook) {
-          tc.summary = 'query: Q4 budget · 2 results · 195ms';
-          tc.output = {
-            count: 2,
-            items: [
-              { id: 'AAMk11', from: 'sarah@company.com', subject: 'Q4 Budget Variance — Final Numbers', date: 'Today, 09:14' },
-              { id: 'AAMk10', from: 'ops@company.com', subject: 'Infra spend tracking under forecast (-8%)', date: 'Yesterday' }
-            ]
-          };
-          pendingMsg.html = `<p>Found <strong>2 Outlook messages</strong> matching "Q4 budget":</p>
+          pending.activityLabel = 'Checked Outlook · 1 step';
+          pending.steps = [{ title: 'Searched Outlook for "Q4 budget" (2 matches)', detail: 'Completed in 190ms' }];
+          pending.html = `<p>I found <strong>2 recent Outlook emails</strong> about the Q4 budget:</p>
             <ul>
-              <li><strong>Sarah (Finance)</strong> shared the final Q4 variance sheet — total spend is <strong>4.2% under budget</strong>. <span class="cite-pill">Outlook #AAMk11</span></li>
-              <li><strong>Ops Team</strong> confirmed cloud infrastructure is tracking 8% below forecast this month. <span class="cite-pill">Outlook #AAMk10</span></li>
+              <li><strong>Sarah (Finance)</strong> sent the final Q4 variance — spend is 4.2% under budget. <span class="source-tag">Outlook</span></li>
+              <li><strong>Operations</strong> noted cloud costs are tracking 8% below forecast this month. <span class="source-tag">Outlook</span></li>
             </ul>`;
-        } else if (isDraft) {
-          tc.summary = 'query: acme · 1 thread · 160ms';
-          tc.output = { threadId: '18f2a', from: 'billing@acmecorp.io', amount: '$14,200' };
-          pendingMsg.html = `<p>Gmail is currently connected in <strong>Read-only</strong> mode, so I prepared the reply text below without sending or modifying your mailbox:</p>
-            <div class="info-box mono" style="margin-top:6px;color:var(--text-primary);white-space:pre-line;">Hi Acme Billing Team,
-
-Confirmed receipt of Invoice #INV-4092 ($14,200). Payment is scheduled for processing today.
-
-Best,
-Alex</div>`;
         } else {
-          tc.summary = 'label: UNREAD · 3 messages · 180ms';
-          tc.output = {
-            unreadCount: 3,
-            messages: [
-              { id: '18f40', from: 'github@notifications.com', subject: 'PR #142 merged: Add PathGuard tests' },
-              { id: '18f39', from: 'elena@partner.io', subject: 'Agenda for Thursday sync' },
-              { id: '18f38', from: 'billing@acmecorp.io', subject: 'Reminder: Invoice #INV-4092' }
-            ]
-          };
-          pendingMsg.html = `<p>You have <strong>3 unread emails</strong> today in Gmail:</p>
+          pending.activityLabel = 'Checked Gmail · 1 step';
+          pending.steps = [{ title: 'Checked unread Gmail messages (3 found)', detail: 'Completed in 175ms' }];
+          pending.html = `<p>You have <strong>3 unread emails</strong> today:</p>
             <ul>
-              <li><strong>GitHub:</strong> PR #142 (<em>Add PathGuard tests</em>) was merged. <span class="cite-pill">Gmail #18f40</span></li>
-              <li><strong>Elena (Partner.io):</strong> Sent the agenda for Thursday's product sync. <span class="cite-pill">Gmail #18f39</span></li>
-              <li><strong>Acme Corp:</strong> Automated reminder for Invoice #INV-4092. <span class="cite-pill">Gmail #18f38</span></li>
+              <li><strong>Elena</strong> shared the agenda for Thursday's sync. <span class="source-tag">Gmail</span></li>
+              <li><strong>Acme Corp</strong> sent a reminder for Invoice #4092. <span class="source-tag">Gmail</span></li>
+              <li><strong>GitHub</strong> notified you that PR #142 was merged. <span class="source-tag">Gmail</span></li>
             </ul>`;
         }
         renderChat();
-      }, 650);
+      }, 600);
     }
 
     // =========================================================================
-    // VIEW B: CONNECTORS HUB
+    // VIEW B: APPS
     // =========================================================================
-    function updateConnectedBadges() {
-      const count = state.connectors.filter(c => c.connected).length;
-      document.getElementById('navConnectedCount').textContent = String(count);
-      renderComposerPills();
-    }
+    function renderApps() {
+      document.getElementById('appsGrid').innerHTML = state.apps.map(app => {
+        const statusHtml = app.comingSoon
+          ? `<span class="app-status"><span class="dot dot-muted"></span>Coming soon</span>`
+          : app.connected
+            ? `<span class="app-status"><span class="dot dot-active"></span>Connected · ${esc(app.tier)}</span>`
+            : `<span class="app-status"><span class="dot dot-muted"></span>Not connected</span>`;
 
-    function renderConnectors() {
-      updateConnectedBadges();
-      const filters = ['All', 'Connected', 'Built-in', 'Custom MCP'];
-      const tabsEl = document.getElementById('connectorFilterTabs');
-      tabsEl.innerHTML = filters.map(f => {
-        const count = getFilteredConnectors(f).length;
+        const actionBtn = app.comingSoon
+          ? `<button class="btn btn-ghost btn-sm" disabled style="opacity:0.45;cursor:default;">Soon</button>`
+          : app.connected
+            ? `<button class="btn btn-secondary btn-sm" onclick="openAppModal('${app.id}')">Manage</button>`
+            : `<button class="btn btn-primary btn-sm" onclick="openAppModal('${app.id}')">Connect</button>`;
+
         return `
-          <button class="filter-tab ${state.activeFilter === f ? 'active' : ''}" onclick="setConnectorFilter('${f}')">
-            <span>${f}</span>
-            <span class="tab-count">${count}</span>
-          </button>
+          <div class="app-card">
+            <div class="app-card-top">
+              <div class="app-icon">${esc(app.icon)}</div>
+              <div>
+                <div class="app-name">${esc(app.name)}</div>
+                <div class="app-desc">${esc(app.desc)}</div>
+              </div>
+            </div>
+            <div class="app-card-bottom">
+              ${statusHtml}
+              ${actionBtn}
+            </div>
+          </div>
         `;
       }).join('');
+    }
 
-      const list = getFilteredConnectors(state.activeFilter);
-      const grid = document.getElementById('connectorsGrid');
+    function openAppModal(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      state.activeAppId = id;
+      state.selectedAppTier = app.tier || 'Read-only';
 
-      if (!list.length) {
-        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);padding:36px;">No connectors match this filter yet.</div>`;
-        return;
+      document.getElementById('appModalIcon').textContent = app.icon;
+      document.getElementById('appModalTitle').textContent = app.name;
+      document.getElementById('appModalSub').textContent = app.connected && app.account ? app.account : app.desc;
+
+      document.getElementById('appAdvancedAcc').classList.remove('open');
+      selectAppTier(state.selectedAppTier);
+      renderAppModalAdvanced();
+
+      const footer = document.getElementById('appModalFooter');
+      if (app.connected) {
+        footer.innerHTML = `
+          <button class="btn btn-ghost btn-sm" onclick="disconnectApp('${app.id}')">Disconnect</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('appModal')">Close</button>
+            <button class="btn btn-primary btn-sm" onclick="saveAppSettings()">Save</button>
+          </div>
+        `;
+      } else {
+        footer.innerHTML = `
+          <button class="btn btn-ghost btn-sm" onclick="closeModal('appModal')">Cancel</button>
+          <button class="btn btn-primary btn-sm" id="appConnectSubmit" onclick="connectApp('${app.id}')">Connect ${esc(app.name)}</button>
+        `;
       }
 
-      grid.innerHTML = list.map(c => {
-        const statusBadge = c.comingSoon
-          ? `<span class="badge">Next up</span>`
-          : c.connected
-            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
-            : `<span class="badge"><span class="dot dot-muted"></span>Not connected</span>`;
-
-        const tierBadge = c.connected
-          ? `<span class="badge">${escapeHtml(c.tier)}</span>`
-          : '';
-
-        const accountBlock = c.connected && c.account ? `
-          <div class="connector-account">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(c.account)}</span>
-            ${c.secretRef ? `<span class="badge mono" style="font-size:10px;">${escapeHtml(c.secretRef)}</span>` : `<span style="color:var(--text-muted);font-size:10.5px;">Token sealed</span>`}
-          </div>
-        ` : '';
-
-        const toolsHtml = (c.tools || []).map(t => `
-          <div class="tool-spec-row">
-            <span class="tool-spec-name">${escapeHtml(t.name)}</span>
-            <span class="tool-spec-desc">${escapeHtml(t.desc)}</span>
-            <span class="badge" style="font-size:9.5px;padding:1px 6px;">${escapeHtml(t.access)}</span>
-          </div>
-        `).join('');
-
-        let actionsHtml = '';
-        if (c.comingSoon) {
-          actionsHtml = `<button class="btn btn-secondary btn-sm" disabled style="opacity:0.45;cursor:not-allowed;">Coming in Phase 2</button>`;
-        } else if (c.connected) {
-          actionsHtml = `
-            <button class="btn btn-ghost btn-sm" onclick="testConnector('${c.id}')">Test</button>
-            <button class="btn btn-danger btn-sm" onclick="disconnectConnector('${c.id}')">Disconnect</button>
-          `;
-        } else if (c.oauthProvider) {
-          actionsHtml = `<button class="btn btn-primary btn-sm" onclick="openOauthModal('${c.id}')">Connect</button>`;
-        } else {
-          actionsHtml = `<button class="btn btn-primary btn-sm" onclick="reconnectCustom('${c.id}')">Reconnect</button>`;
-        }
-
-        return `
-          <div class="connector-card">
-            <div class="connector-card-top">
-              <div class="connector-identity">
-                <div class="connector-logo">${escapeHtml(c.icon)}</div>
-                <div>
-                  <div class="connector-name">
-                    <span>${escapeHtml(c.name)}</span>
-                    ${tierBadge}
-                  </div>
-                  <div class="connector-sub">${escapeHtml(c.provider)}</div>
-                </div>
-              </div>
-              ${statusBadge}
-            </div>
-            ${accountBlock}
-            <div>
-              <button class="tools-inspector-toggle" onclick="toggleToolsInspector('insp-${c.id}')">
-                <span>Tools Inspector (${(c.tools || []).length} tools)</span>
-                <span style="font-size:11px;">Inspect ▾</span>
-              </button>
-              <div class="tools-inspector-list" id="insp-${c.id}" style="margin-top:6px;">
-                ${toolsHtml}
-              </div>
-            </div>
-            <div class="connector-actions">
-              ${actionsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('appModal').classList.add('open');
     }
 
-    function getFilteredConnectors(filter) {
-      if (filter === 'Connected') return state.connectors.filter(c => c.connected);
-      if (filter === 'Built-in') return state.connectors.filter(c => c.category === 'Built-in');
-      if (filter === 'Custom MCP') return state.connectors.filter(c => c.category === 'Custom MCP');
-      return state.connectors;
-    }
-
-    function setConnectorFilter(f) {
-      state.activeFilter = f;
-      renderConnectors();
-    }
-
-    function toggleToolsInspector(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('open');
-    }
-
-    function testConnector(id) {
-      const c = state.connectors.find(x => x.id === id);
-      if (!c) return;
-      showToast(`${c.name} health check passed (${Math.floor(110 + Math.random() * 140)}ms)`);
-    }
-
-    function disconnectConnector(id) {
-      const c = state.connectors.find(x => x.id === id);
-      if (!c) return;
-      c.connected = false;
-      renderConnectors();
-      renderObAppsList();
-      showToast(`Disconnected ${c.name} and cleared local token`);
-    }
-
-    function reconnectCustom(id) {
-      const c = state.connectors.find(x => x.id === id);
-      if (!c) return;
-      c.connected = true;
-      renderConnectors();
-      showToast(`Reconnected ${c.name}`);
-    }
-
-    // =========================================================================
-    // OAUTH MODAL
-    // =========================================================================
-    function openOauthModal(connectorId) {
-      const c = state.connectors.find(x => x.id === connectorId);
-      if (!c) return;
-      state.oauthTargetId = connectorId;
-      state.oauthSelectedTier = 'Read-only';
-
-      document.getElementById('oauthModalLogo').textContent = c.icon;
-      document.getElementById('oauthModalTitle').textContent = `Connect ${c.name}`;
-      document.getElementById('oauthModalSub').textContent = `${c.provider} · OAuth 2.0 PKCE`;
-      document.getElementById('oauthSubmitBtn').textContent =
-        c.oauthProvider === 'google' ? 'Authorize with Google' : 'Authorize with Microsoft';
-
-      selectOauthTier('Read-only');
-      updateOauthModalPreview();
-      document.getElementById('oauthModal').classList.add('open');
-    }
-
-    function selectOauthTier(tier) {
-      state.oauthSelectedTier = tier;
-      document.querySelectorAll('#oauthTierCards .radio-card').forEach(card => {
-        card.classList.toggle('selected', card.dataset.tier === tier);
+    function selectAppTier(tier) {
+      state.selectedAppTier = tier;
+      document.querySelectorAll('#appAccessChoices .choice-row').forEach(el => {
+        el.classList.toggle('selected', el.dataset.tier === tier);
       });
-      updateOauthModalPreview();
     }
 
-    function updateOauthModalPreview() {
-      const c = state.connectors.find(x => x.id === state.oauthTargetId);
-      const isGoogle = !c || c.oauthProvider === 'google';
-      const isLocal = state.deploymentMode === 'local';
+    function renderAppModalAdvanced() {
+      const app = state.apps.find(a => a.id === state.activeAppId);
+      if (!app) return;
+      const isLocal = state.mode === 'local';
+      const callback = app.provider
+        ? (isLocal ? `http://127.0.0.1:7777/api/oauth/${app.provider}/callback` : `https://api.replica.app/oauth/${app.provider}/callback`)
+        : (app.endpoint || 'Local command');
 
-      const scopes = isGoogle
-        ? (state.oauthSelectedTier === 'Read-only'
-            ? ['https://www.googleapis.com/auth/gmail.readonly', 'userinfo.email']
-            : ['https://www.googleapis.com/auth/gmail.modify', 'userinfo.email'])
-        : (state.oauthSelectedTier === 'Read-only'
-            ? ['Mail.Read', 'offline_access', 'User.Read']
-            : ['Mail.ReadWrite', 'Mail.Send', 'offline_access', 'User.Read']);
-
-      document.getElementById('oauthScopeList').innerHTML = scopes
-        .map(s => `<span class="scope-tag">${escapeHtml(s)}</span>`).join('');
-
-      document.getElementById('oauthModeTag').textContent = isLocal ? 'Local PC Mode' : 'Hosted Mode';
-      const providerPath = isGoogle ? 'google' : 'microsoft';
-      document.getElementById('oauthRedirectUri').textContent = isLocal
-        ? `http://127.0.0.1:7777/api/oauth/${providerPath}/callback`
-        : `https://api.replica.app/oauth/${providerPath}/callback`;
-      document.getElementById('oauthTokenDest').textContent = isLocal
-        ? 'local encrypted storage'
-        : 'Replica Hosted KMS Vault';
+      document.getElementById('appAdvancedBody').innerHTML = `
+        <div><strong style="color:var(--text-primary);">Capabilities:</strong> ${esc((app.tools || []).join(', '))}</div>
+        ${app.scopes ? `<div><strong style="color:var(--text-primary);">Permissions:</strong> <code class="mono">${esc(app.scopes.join(', '))}</code></div>` : ''}
+        <div><strong style="color:var(--text-primary);">Connection:</strong> <code class="mono">${esc(callback)}</code></div>
+        <div class="quiet-note">Sign-in tokens are encrypted and kept isolated from the AI conversation.</div>
+      `;
     }
 
-    function executeOauthConnect() {
-      const btn = document.getElementById('oauthSubmitBtn');
-      const c = state.connectors.find(x => x.id === state.oauthTargetId);
-      if (!c) return;
-
+    function connectApp(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      const btn = document.getElementById('appConnectSubmit');
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Waiting for browser consent...`;
-
+      btn.innerHTML = `<span class="spinner"></span> Connecting...`;
       setTimeout(() => {
-        c.connected = true;
-        c.tier = state.oauthSelectedTier;
-        c.account = c.oauthProvider === 'google' ? 'alex@company.com' : 'alex@outlook.com';
-        btn.disabled = false;
-        closeModal('oauthModal');
-        renderConnectors();
-        renderObAppsList();
-        showToast(`${c.name} connected (${c.tier}) · Token sealed`);
-      }, 750);
+        app.connected = true;
+        app.tier = state.selectedAppTier;
+        app.account = app.account || 'alex@example.com';
+        closeModal('appModal');
+        renderApps();
+        renderObApps();
+        showToast(`${app.name} connected (${app.tier})`);
+      }, 600);
     }
 
-    // =========================================================================
-    // CUSTOM MCP MODAL
-    // =========================================================================
-    function openCustomMcpModal() {
-      document.getElementById('mcpNameInput').value = '';
-      document.getElementById('mcpUrlInput').value = '';
-      document.getElementById('mcpArgsInput').value = '';
-      document.getElementById('mcpSecretRefInput').value = '';
-      document.getElementById('mcpTierSelect').value = 'Read-only';
-      setMcpTransport('remote');
-      document.getElementById('customMcpModal').classList.add('open');
+    function saveAppSettings() {
+      const app = state.apps.find(a => a.id === state.activeAppId);
+      if (!app) return;
+      app.tier = state.selectedAppTier;
+      closeModal('appModal');
+      renderApps();
+      showToast(`Updated ${app.name} to ${app.tier}`);
     }
 
-    function setMcpTransport(mode) {
-      state.mcpTransport = mode;
-      document.getElementById('mcpTabRemote').classList.toggle('active', mode === 'remote');
-      document.getElementById('mcpTabLocal').classList.toggle('active', mode === 'local');
-      document.getElementById('mcpRemoteFields').style.display = mode === 'remote' ? 'flex' : 'none';
-      document.getElementById('mcpLocalFields').style.display = mode === 'local' ? 'flex' : 'none';
+    function disconnectApp(id) {
+      const app = state.apps.find(a => a.id === id);
+      if (!app) return;
+      app.connected = false;
+      closeModal('appModal');
+      renderApps();
+      renderObApps();
+      showToast(`Disconnected ${app.name}`);
     }
 
-    function submitCustomMcp() {
-      const name = document.getElementById('mcpNameInput').value.trim();
-      const tier = document.getElementById('mcpTierSelect').value;
-      const secretRef = document.getElementById('mcpSecretRefInput').value.trim();
+    // Custom App Modal
+    function openCustomAppModal() {
+      document.getElementById('customNameInput').value = '';
+      document.getElementById('customUrlInput').value = '';
+      document.getElementById('customCmdInput').value = '';
+      document.getElementById('customSecretInput').value = '';
+      document.getElementById('customAdvAcc').classList.remove('open');
+      setCustomType('remote');
+      document.getElementById('customAppModal').classList.add('open');
+    }
 
+    function setCustomType(type) {
+      state.customType = type;
+      document.getElementById('customTypeRemote').classList.toggle('active', type === 'remote');
+      document.getElementById('customTypeLocal').classList.toggle('active', type === 'local');
+      document.getElementById('customRemoteField').style.display = type === 'remote' ? 'flex' : 'none';
+      document.getElementById('customLocalField').style.display = type === 'local' ? 'flex' : 'none';
+    }
+
+    function submitCustomApp() {
+      const name = document.getElementById('customNameInput').value.trim();
       if (!name) {
-        showToast('Please enter a connector name');
+        showToast('Enter an app name first');
         return;
       }
+      const tier = document.getElementById('customTierSelect').value;
+      const endpoint = state.customType === 'remote'
+        ? (document.getElementById('customUrlInput').value.trim() || 'https://app.example.com/mcp')
+        : (document.getElementById('customCmdInput').value.trim() || 'npx -y @mcp/server');
 
-      const isRemote = state.mcpTransport === 'remote';
-      const endpoint = isRemote
-        ? (document.getElementById('mcpUrlInput').value.trim() || 'https://mcp.custom.local/sse')
-        : `${document.getElementById('mcpCmdInput').value.trim() || 'npx'} ${document.getElementById('mcpArgsInput').value.trim() || '-y @mcp/server'}`;
-
-      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-      state.connectors.push({
-        id: 'mcp-' + Date.now(),
+      state.apps.push({
+        id: 'app-' + Date.now(),
         name,
-        provider: isRemote ? 'Remote MCP · HTTP/SSE' : 'Local MCP · stdio',
-        category: 'Custom MCP',
+        desc: state.customType === 'remote' ? 'Custom web app' : 'Custom local tool',
         icon: name[0].toUpperCase(),
         connected: true,
         tier,
         account: endpoint,
-        secretRef: secretRef || undefined,
-        tools: [
-          { name: `${slug}_list`, desc: 'Discovered MCP read tool', access: 'read' },
-          { name: `${slug}_query`, desc: 'Query resource via MCP', access: 'read' }
-        ]
+        custom: true,
+        endpoint,
+        tools: ['Read items', 'Query data']
       });
+      closeModal('customAppModal');
+      renderApps();
+      showToast(`${name} connected`);
+    }
 
-      closeModal('customMcpModal');
-      if (state.activeFilter === 'Built-in') state.activeFilter = 'All';
-      renderConnectors();
-      showToast(`Added Custom MCP connector "${name}"`);
+    function toggleAccordion(id) {
+      document.getElementById(id).classList.toggle('open');
     }
 
     function closeModal(id) {
@@ -3085,113 +2014,109 @@ Alex</div>`;
     }
 
     // =========================================================================
-    // VIEW C: MEMORY & GUARDRAILS
+    // VIEW C: MEMORY & PRIVATE FOLDERS
     // =========================================================================
-    function renderMemoryAndGuardrails() {
-      document.getElementById('memoryEditor').value = state.memoryFiles[state.activeMemoryTab];
-      document.getElementById('memTabMemory').classList.toggle('active', state.activeMemoryTab === 'MEMORY.md');
-      document.getElementById('memTabDecisions').classList.toggle('active', state.activeMemoryTab === 'decisions.md');
+    function switchMemoryView(sub) {
+      state.memorySubView = sub;
+      document.getElementById('tabMemoryBtn').classList.toggle('active', sub === 'memory');
+      document.getElementById('tabPrivateBtn').classList.toggle('active', sub === 'private');
+      document.getElementById('subviewMemory').style.display = sub === 'memory' ? 'flex' : 'none';
+      document.getElementById('subviewPrivate').style.display = sub === 'private' ? 'flex' : 'none';
+      renderMemoryView();
+    }
 
-      const listEl = document.getElementById('userBlockedList');
-      const activeFolders = state.blockedFolders.filter(f => f.active);
-      listEl.innerHTML = activeFolders.map(f => `
-        <div class="guard-row">
-          <span class="guard-path">${escapeHtml(f.path)}</span>
-          <button class="icon-btn-xs" title="Remove rule" onclick="removeUserBlockedFolder('${escapeHtml(f.path)}')">✕</button>
+    function switchMemoryFile(file) {
+      state.memory[state.memoryFile] = document.getElementById('memoryEditor').value;
+      state.memoryFile = file;
+      document.getElementById('memFileNotes').classList.toggle('active', file === 'notes');
+      document.getElementById('memFileDecisions').classList.toggle('active', file === 'decisions');
+      document.getElementById('memoryEditor').value = state.memory[file];
+    }
+
+    function renderMemoryView() {
+      document.getElementById('memoryEditor').value = state.memory[state.memoryFile];
+      const active = state.privateFolders.filter(f => f.active);
+      document.getElementById('privateFolderList').innerHTML = active.map(f => `
+        <div class="folder-row">
+          <span class="mono" style="font-size:12.5px;">${esc(f.path)}</span>
+          <button class="icon-btn" title="Remove" onclick="removePrivateFolder('${esc(f.path)}')">✕</button>
         </div>
-      `).join('') || `<div style="font-size:12px;color:var(--text-muted);">No blocked folders configured.</div>`;
+      `).join('') || `<div class="quiet-note">No private folders added yet.</div>`;
     }
 
-    function switchMemoryTab(tab) {
-      state.memoryFiles[state.activeMemoryTab] = document.getElementById('memoryEditor').value;
-      state.activeMemoryTab = tab;
-      renderMemoryAndGuardrails();
+    function saveMemory() {
+      state.memory[state.memoryFile] = document.getElementById('memoryEditor').value;
+      document.getElementById('memorySavedHint').textContent = 'Saved just now';
+      showToast('Memory saved');
     }
 
-    function saveMemoryFile() {
-      state.memoryFiles[state.activeMemoryTab] = document.getElementById('memoryEditor').value;
-      document.getElementById('memoryMeta').textContent = 'Saved just now';
-      showToast(`Saved ${state.activeMemoryTab}`);
-    }
-
-    function addUserBlockedFolder() {
-      const inp = document.getElementById('newBlockedInput');
+    function addPrivateFolder() {
+      const inp = document.getElementById('newFolderInput');
       const val = inp.value.trim();
       if (!val) return;
-      if (!state.blockedFolders.some(f => f.path.toLowerCase() === val.toLowerCase())) {
-        state.blockedFolders.push({ path: val, active: true });
-      } else {
-        state.blockedFolders.find(f => f.path.toLowerCase() === val.toLowerCase()).active = true;
-      }
+      const existing = state.privateFolders.find(f => f.path.toLowerCase() === val.toLowerCase());
+      if (existing) existing.active = true;
+      else state.privateFolders.push({ path: val, active: true });
       inp.value = '';
-      renderMemoryAndGuardrails();
-      renderObBlockedChips();
-      evaluatePathTest();
-      showToast(`Added "${val}" to Blocked Folders`);
+      renderMemoryView();
+      renderObFolders();
+      showToast(`Added "${val}" to Private Folders`);
     }
 
-    function removeUserBlockedFolder(path) {
-      const item = state.blockedFolders.find(f => f.path === path);
+    function removePrivateFolder(path) {
+      const item = state.privateFolders.find(f => f.path === path);
       if (item) item.active = false;
-      renderMemoryAndGuardrails();
-      renderObBlockedChips();
-      evaluatePathTest();
-      showToast(`Removed "${path}" from Blocked Folders`);
-    }
-
-    function evaluatePathTest() {
-      const val = document.getElementById('pathTestInput').value.trim();
-      const res = document.getElementById('pathTestResult');
-      if (!val) {
-        res.innerHTML = 'Enter a path above to check whether it is allowed or blocked.';
-        res.style.color = 'var(--text-muted)';
-        return;
-      }
-      const low = val.toLowerCase();
-      const match = state.blockedFolders.find(f => f.active && low.includes(f.path.toLowerCase()));
-      if (match) {
-        res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-danger"></span><strong style="color:var(--text-primary);">Blocked</strong> — Matches your rule <code class="mono">${escapeHtml(match.path)}</code>.</span>`;
-        res.style.color = 'var(--text-secondary)';
-        return;
-      }
-      if (low.includes('connectors.json') || low.includes('guardrails.json')) {
-        res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-danger"></span><strong style="color:var(--text-primary);">Blocked</strong> — Protected automatically by Replica.</span>`;
-        res.style.color = 'var(--text-secondary)';
-        return;
-      }
-      res.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-online"></span><strong style="color:var(--text-primary);">Allowed</strong> — Not matched by any blocked folder rule.</span>`;
-      res.style.color = 'var(--text-secondary)';
+      renderMemoryView();
+      renderObFolders();
+      showToast(`Removed "${path}"`);
     }
 
     // =========================================================================
-    // VIEW D: SETTINGS
+    // VIEW D: SETTINGS (Multi-Engine)
     // =========================================================================
+    function renderSettings() {
+      document.getElementById('settingsEngineList').innerHTML = Object.values(ENGINES).map(eng => `
+        <div class="choice-row ${state.engine === eng.id ? 'selected' : ''}" onclick="selectEngine('${eng.id}')">
+          <div class="radio-dot"></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:500;">${esc(eng.name)}</div>
+            <div style="font-size:12px;color:var(--text-secondary);">${esc(eng.subtitle)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const models = ENGINES[state.engine].models;
+      if (!models.includes(state.model)) state.model = models[0];
+      document.getElementById('settingsModelSelect').innerHTML = models
+        .map(m => `<option value="${esc(m)}" ${m === state.model ? 'selected' : ''}>${esc(m)}</option>`)
+        .join('');
+    }
+
+    function selectEngine(id) {
+      state.engine = id;
+      state.model = ENGINES[id].models[0];
+      renderSettings();
+      renderObEngines();
+      showToast(`Switched AI engine to ${ENGINES[id].name}`);
+    }
+
     function updateModel(val) {
       state.model = val;
-      const authText = state.authMethod === 'local' ? 'Local Login' : 'API Key';
-      document.getElementById('sidebarModelLabel').textContent = `${val} · ${authText}`;
-      showToast(`Default model updated to ${val}`);
-    }
-
-    function toggleSettingSwitch(key, btn) {
-      state[key] = !state[key];
-      btn.classList.toggle('on', state[key]);
-      showToast(state[key] ? 'Silent System Tray launch enabled' : 'Silent System Tray launch disabled');
+      showToast(`Model set to ${val}`);
     }
 
     function disconnectAllApps() {
-      state.connectors.forEach(c => { c.connected = false; });
-      updateConnectedBadges();
-      renderConnectors();
-      showToast('All connected apps have been disconnected');
+      state.apps.forEach(a => { a.connected = false; });
+      renderApps();
+      showToast('Disconnected all apps');
     }
 
     // =========================================================================
-    // ONBOARDING WIZARD
+    // ONBOARDING (3 Calm Steps)
     // =========================================================================
     function openOnboarding(step = 1) {
       state.obStep = step;
-      renderOnboardingStep();
+      renderOnboarding();
       document.getElementById('onboardingModal').classList.add('open');
     }
 
@@ -3199,150 +2124,125 @@ Alex</div>`;
       document.getElementById('onboardingModal').classList.remove('open');
     }
 
-    function selectObAuth(method) {
-      state.authMethod = method;
-      document.getElementById('obAuthLocalCard').classList.toggle('selected', method === 'local');
-      document.getElementById('obAuthKeyCard').classList.toggle('selected', method === 'apikey');
-      document.getElementById('obApiKeyWrap').style.display = method === 'apikey' ? 'block' : 'none';
+    function renderObEngines() {
+      document.getElementById('obEngineChoices').innerHTML = Object.values(ENGINES).map(eng => `
+        <div class="choice-row ${state.engine === eng.id ? 'selected' : ''}" onclick="selectObEngine('${eng.id}')">
+          <div class="radio-dot"></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:500;">${esc(eng.name)}</div>
+            <div style="font-size:12px;color:var(--text-secondary);">${esc(eng.subtitle)}</div>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('obKeyWrap').style.display = state.engine === 'claude' ? 'none' : 'flex';
     }
 
-    function renderObBlockedChips() {
-      const wrap = document.getElementById('obBlockedChips');
-      wrap.innerHTML = state.blockedFolders.map((f, idx) => `
-        <button class="toggle-chip ${f.active ? 'active' : ''}" onclick="toggleObFolder(${idx})">
-          <span>${f.active ? '✓' : '+'}</span>
-          <span>${escapeHtml(f.path)}</span>
+    function selectObEngine(id) {
+      state.engine = id;
+      state.model = ENGINES[id].models[0];
+      renderObEngines();
+    }
+
+    function renderObFolders() {
+      document.getElementById('obFolderChips').innerHTML = state.privateFolders.map((f, i) => `
+        <button class="chip ${f.active ? 'active' : ''}" onclick="toggleObFolder(${i})">
+          ${f.active ? '✓ ' : '+ '}${esc(f.path)}
         </button>
       `).join('');
     }
 
-    function toggleObFolder(idx) {
-      state.blockedFolders[idx].active = !state.blockedFolders[idx].active;
-      renderObBlockedChips();
-      renderMemoryAndGuardrails();
+    function toggleObFolder(i) {
+      state.privateFolders[i].active = !state.privateFolders[i].active;
+      renderObFolders();
+      renderMemoryView();
     }
 
-    function addObBlockedFolder() {
-      const inp = document.getElementById('obCustomFolderInput');
+    function addObFolder() {
+      const inp = document.getElementById('obAddFolderInput');
       const val = inp.value.trim();
       if (!val) return;
-      state.blockedFolders.push({ path: val, active: true });
+      state.privateFolders.push({ path: val, active: true });
       inp.value = '';
-      renderObBlockedChips();
-      renderMemoryAndGuardrails();
+      renderObFolders();
+      renderMemoryView();
     }
 
-    function renderObAppsList() {
-      const wrap = document.getElementById('obAppsList');
-      const gmail = state.connectors.find(c => c.id === 'gmail');
-      const outlook = state.connectors.find(c => c.id === 'outlook');
-
-      wrap.innerHTML = `
-        <div class="guard-row" style="padding:11px 13px;">
+    function renderObApps() {
+      const list = state.apps.filter(a => !a.comingSoon && !a.custom);
+      document.getElementById('obAppsList').innerHTML = list.map(app => `
+        <div class="folder-row" style="padding:11px 14px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;">G</div>
+            <div class="app-icon" style="width:30px;height:30px;font-size:12.5px;">${esc(app.icon)}</div>
             <div>
-              <div style="font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;">Gmail <span class="badge" style="font-size:10px;">Read-only</span></div>
-              <div style="font-size:11.5px;color:var(--text-secondary);">Search &amp; summarize emails securely</div>
+              <div style="font-size:13.5px;font-weight:500;">${esc(app.name)}</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Read-only access</div>
             </div>
           </div>
-          ${gmail.connected
-            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
-            : `<button class="btn btn-secondary btn-sm" onclick="openOauthModal('gmail')">Connect</button>`}
+          ${app.connected
+            ? `<span style="font-size:12px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-active"></span>Connected</span>`
+            : `<button class="btn btn-secondary btn-sm" onclick="openAppModal('${app.id}')">Connect</button>`}
         </div>
-
-        <div class="guard-row" style="padding:11px 13px;">
+      `).join('') + `
+        <div class="folder-row" style="padding:11px 14px;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;">O</div>
+            <div class="app-icon" style="width:30px;height:30px;font-size:13px;">+</div>
             <div>
-              <div style="font-weight:600;font-size:13px;display:flex;align-items:center;gap:6px;">Outlook <span class="badge" style="font-size:10px;">Read-only</span></div>
-              <div style="font-size:11.5px;color:var(--text-secondary);">Microsoft 365 &amp; personal inbox</div>
+              <div style="font-size:13.5px;font-weight:500;">Custom app</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Connect another tool or web service</div>
             </div>
           </div>
-          ${outlook.connected
-            ? `<span class="badge badge-strong"><span class="dot dot-online"></span>Connected</span>`
-            : `<button class="btn btn-secondary btn-sm" onclick="openOauthModal('outlook')">Connect</button>`}
-        </div>
-
-        <div class="guard-row" style="padding:11px 13px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="connector-logo" style="width:32px;height:32px;">+</div>
-            <div>
-              <div style="font-weight:600;font-size:13px;">Custom MCP Server</div>
-              <div style="font-size:11.5px;color:var(--text-secondary);">Remote HTTP/SSE or Local stdio tool</div>
-            </div>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="openCustomMcpModal()">+ Custom MCP</button>
+          <button class="btn btn-secondary btn-sm" onclick="openCustomAppModal()">Add</button>
         </div>
       `;
     }
 
-    function renderOnboardingStep() {
+    function renderOnboarding() {
+      const titles = {
+        1: 'Choose your AI engine',
+        2: 'Name & private folders',
+        3: 'Connect your apps'
+      };
+      document.getElementById('obTitle').textContent = titles[state.obStep];
       [1, 2, 3].forEach(n => {
         document.getElementById('obStep' + n).style.display = state.obStep === n ? 'flex' : 'none';
-        const pill = document.getElementById('obStepPill' + n);
-        pill.classList.remove('active', 'done');
-        if (n === state.obStep) pill.classList.add('active');
-        else if (n < state.obStep) pill.classList.add('done');
+        document.getElementById('obDot' + n).classList.toggle('active', n <= state.obStep);
       });
-
       document.getElementById('obBackBtn').style.visibility = state.obStep > 1 ? 'visible' : 'hidden';
-      const nextBtn = document.getElementById('obNextBtn');
-      if (state.obStep === 1) {
-        nextBtn.textContent = 'Verify & Continue';
-      } else if (state.obStep === 2) {
-        nextBtn.textContent = 'Save Guardrails & Continue';
-        renderObBlockedChips();
-      } else {
-        nextBtn.textContent = 'Skip for now → Open Replica';
-        renderObAppsList();
-      }
+      document.getElementById('obNextBtn').textContent = state.obStep === 3 ? 'Open Replica' : 'Continue';
+
+      if (state.obStep === 1) renderObEngines();
+      if (state.obStep === 2) renderObFolders();
+      if (state.obStep === 3) renderObApps();
     }
 
-    function obPrevStep() {
+    function obPrev() {
       if (state.obStep > 1) {
         state.obStep--;
-        renderOnboardingStep();
+        renderOnboarding();
       }
     }
 
-    function obNextStep() {
-      const nextBtn = document.getElementById('obNextBtn');
+    function obNext() {
+      const btn = document.getElementById('obNextBtn');
       if (state.obStep === 1) {
-        if (state.authMethod === 'apikey' && !document.getElementById('obApiKeyInput').value.trim()) {
-          showToast('Enter an Anthropic API key or select Local Login');
-          return;
-        }
-        nextBtn.disabled = true;
-        nextBtn.innerHTML = `<span class="spinner"></span> Verifying Claude Agent SDK...`;
-        const fb = document.getElementById('obVerifyFeedback');
-        fb.style.display = 'none';
-
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Connecting...`;
         setTimeout(() => {
-          fb.style.display = 'flex';
-          fb.innerHTML = `<span class="dot dot-online"></span><span>Verified · Claude Agent SDK ready (${state.authMethod === 'local' ? 'Claude Code Local Login' : 'Anthropic API Key'})</span>`;
-          document.getElementById('settingsAuthDesc').textContent = state.authMethod === 'local'
-            ? 'Claude Code Login on this PC (~/.claude/.credentials.json)'
-            : 'Anthropic API Key (Encrypted in local secret store)';
-          document.getElementById('sidebarModelLabel').textContent = `${state.model} · ${state.authMethod === 'local' ? 'Local Login' : 'API Key'}`;
-
-          setTimeout(() => {
-            nextBtn.disabled = false;
-            state.obStep = 2;
-            renderOnboardingStep();
-          }, 420);
-        }, 550);
+          btn.disabled = false;
+          state.obStep = 2;
+          renderOnboarding();
+        }, 420);
       } else if (state.obStep === 2) {
-        state.replicaName = document.getElementById('obNameInput').value.trim() || 'Replica';
-        state.workdir = document.getElementById('obWorkdirInput').value.trim() || 'C:\\';
-        document.getElementById('sidebarBrandName').textContent = state.replicaName;
-        document.getElementById('chatWorkdirChip').textContent = state.workdir;
+        state.name = document.getElementById('obNameInput').value.trim() || 'Replica';
+        document.getElementById('sidebarBrandName').textContent = state.name;
+        document.getElementById('sidebarFooterStatus').textContent = state.mode === 'local'
+          ? `${state.name} · Active`
+          : `${state.name} · Cloud`;
         state.obStep = 3;
-        renderOnboardingStep();
+        renderOnboarding();
       } else {
         closeOnboarding();
-        renderChat();
-        showToast(`${state.replicaName} is ready`);
+        showToast(`${state.name} is ready`);
       }
     }
 
@@ -3351,9 +2251,10 @@ Alex</div>`;
     // =========================================================================
     renderThreads();
     renderChat();
-    renderConnectors();
-    renderMemoryAndGuardrails();
-    renderOnboardingStep();
+    renderApps();
+    renderMemoryView();
+    renderSettings();
+    renderOnboarding();
   </script>
 </body>
 </html>
