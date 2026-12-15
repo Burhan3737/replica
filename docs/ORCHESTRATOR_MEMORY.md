@@ -11,6 +11,7 @@
 - **Strict Delegation (Protect Context):** Never pollute the Orchestrator context by doing deep codebase/web research, UI coding, or multi-file implementation directly. Always dispatch specialized subagents (`research` for exploration/research, `self` with focused roles for implementation/editing/verification).
 - **Orchestrator Scope:** Stay focused on steering, architectural coherence, reviewing subagent outputs, enforcing privacy/security invariants (`AGENTS.md`), and coordinating git actions (only when asked).
 - **Living Document:** Update this file whenever a major decision is locked in, a phase completes, an artifact is added/changed, or backlog priorities shift.
+- **Review Deliverable Rule (`.md` for Agents, `.html` for the User):** Markdown (`.md`) is for agents; interactive local HTML (`.html`) is for the user. Whenever creating an architecture, memory, or design document that needs the user's review, always accompany the `.md` source of truth with a clean, visual, scannable, self-contained local `.html` page in `docs/` so the user never has to read walls of Markdown text.
 
 ---
 
@@ -56,6 +57,10 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
   - Workflows/routines (scheduled, event-triggered, manual) with plain-English autonomy levels (`Notify only`, `Ask before acting`, `Run automatically`) are part of the core product design from Day 1.
 - **Primary Engine as Orchestrator:**
   - One Primary Engine talks to the user and can delegate specialized tasks (e.g., heavy coding or background routines) to other connected harnesses (Claude / OpenCode / Codex).
+- **Persistent Memory & Proactive Engine ([`docs/MEMORY_AND_PROACTIVE.md`](./MEMORY_AND_PROACTIVE.md)):**
+  - **4-Layer Memory (Upgrading Tiers 1–3):** Working (`mem_core_blocks`, <1,500 tokens pinned, read-only on live turns), Episodic (`mem_episodes`), Semantic Bi-Temporal Entity Graph (`mem_entities`, `mem_entity_aliases`, `mem_facts` with `provenance_trust` hierarchy `user_explicit` > `user_inferred` > `external_untrusted` to block email prompt-injection overwrites), and Procedural (`mem_procedures`). `MEMORY.md` becomes a nightly human-readable projection + `## Pinned by You` override section.
+  - **Sub-45ms Hybrid Retrieval & 3-Cadence Sleep-Time Compute:** Local ONNX `bge-small-en-v1.5` (`q8`, ~33 MB) + SQLite FTS5 + `sqlite-vec` + 1-hop graph + RRF (portable to Postgres `tsvector` + `pgvector`), 600–1,200 token injection cap, Hot (0ms live) → Warm (idle batch) → Cold (nightly projection + 30-day Gmail TTL GC).
+  - **Proactive Initiation ("Replica as Initiator"):** Tier 0 connector deltas (`history.list`, Outlook `delta`, Calendar `syncToken`) + optional ~0% CPU Win32 presence probe (never always-on OCR by default) → 3-stage funnel (Stage 0 deterministic pre-filter drops ~85–90% noise → Stage 1 cheap batch `OpenLoop` extractor into `loop_items` → Stage 2 Primary Frontier Engine on user engagement only) → Interrupt Budget (`Urgency × Relevance × Confidence × Timing × Learned Affinity`, 2h cooldown, 1–3/day cap, overflow to Morning Brief) surfaced as a calm orbiting initiative node with zero chat-history pollution.
 - **Local Voice (STT + TTS):**
   - On-device speech-to-text dictation (user talking to Replica) and local text-to-speech talk-back (Replica speaking back) included as a core UX capability.
   - **Researched Recommendation (zero-compile Windows/Node.js CPU stack):** `sherpa-onnx-node` (all-in-one prebuilt `win32-x64` runtime) running **Kokoro-82M** (Apache-2.0, ~90 MB `q8`, human-sounding neural TTS) + **NVIDIA Parakeet TDT 0.6B `int8`** (~640 MB, SOTA fast CPU STT; or **Moonshine Base** ~100 MB Lite Mode) + **Silero VAD** (~2 MB), with optional GPU sidecar (Chatterbox / Orpheus) later.
@@ -78,6 +83,8 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
   - `docs/CONNECTOR_RESEARCH.md` — OAuth, MCP gateway, and connector architecture research.
   - `docs/SOFTWARE_FACTORY.md` — Agent-first software factory & mechanical guardrails.
   - `docs/SYSTEM_DESIGN.md` — System design & 4-tier evolvable data architecture.
+  - `docs/MEMORY_AND_PROACTIVE.md` — 4-layer bi-temporal memory engine, sub-45ms hybrid retrieval, and proactive initiation architecture.
+  - `docs/memory-proactive.html` — Interactive visual companion for the memory & proactive initiation architecture.
   - `docs/system-workflows.html` — Interactive architecture & workflow visualizer.
   - `docs/ui-design.html` — UI & Workflows design prototype (active focus).
   - `docs/ORCHESTRATOR_MEMORY.md` — This running orchestrator memory file.

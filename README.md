@@ -70,6 +70,7 @@ Replica is transitioning from its initial v1 prototype (terminal + phone channel
 - **Interactive UI & Workflows prototype:** open [`docs/ui-design.html`](docs/ui-design.html) in your browser to explore the avatar-first stage, spatial task board, Task Inside view, local voice controls, Workflows, Apps Hub, Memory, and Settings.
 - **Interactive System & Workflow Explorer:** open [`docs/system-workflows.html`](docs/system-workflows.html) in your browser to walk through the architecture map, `PathGuard` + MCP flows, OAuth PKCE, 4-tier data model, and deployment topologies.
 - **System Design & Evolvable Data Model:** [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md)
+- **Persistent Memory & Proactive Engine:** [`docs/MEMORY_AND_PROACTIVE.md`](docs/MEMORY_AND_PROACTIVE.md)
 - **Agent-First Software Factory:** [`docs/SOFTWARE_FACTORY.md`](docs/SOFTWARE_FACTORY.md)
 - **Architecture & execution plan:** [`docs/PLAN.md`](docs/PLAN.md)
 - **Connector & OAuth research:** [`docs/CONNECTOR_RESEARCH.md`](docs/CONNECTOR_RESEARCH.md)

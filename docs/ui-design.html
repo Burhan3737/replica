@@ -3,34 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Replica — Living Personal AI</title>
+  <title>Replica — Living Orbital AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Calm obsidian monochrome palette with subtle luminous depth */
-      --bg-base: #0b0c0f;
-      --bg-surface: #13151a;
-      --bg-elevated: #1a1d24;
-      --bg-hover: #21252e;
-      --bg-active: #272c37;
+      /* Calm warm obsidian monochrome with luminous silver-indigo depth */
+      --bg-base: #0a0b0e;
+      --bg-surface: #121419;
+      --bg-elevated: #191c23;
+      --bg-hover: #21252f;
+      --bg-active: #272c38;
 
       --border-subtle: rgba(255, 255, 255, 0.068);
-      --border-default: rgba(255, 255, 255, 0.115);
-      --border-strong: rgba(255, 255, 255, 0.2);
+      --border-default: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
 
-      --text-primary: #f2f3f5;
+      --text-primary: #f2f3f6;
       --text-secondary: #9a9fa9;
-      --text-muted: #656b76;
+      --text-muted: #646a76;
 
-      /* Single refined accent (luminous slate-indigo) */
+      /* Single refined accent */
       --accent: #6c72e8;
       --accent-hover: #7c82ef;
-      --accent-soft: rgba(108, 114, 232, 0.13);
-      --accent-border: rgba(108, 114, 232, 0.36);
+      --accent-soft: rgba(108, 114, 232, 0.14);
+      --accent-border: rgba(108, 114, 232, 0.4);
 
-      /* Subtle status dot only */
       --dot-active: #5fb38e;
 
       --radius-sm: 7px;
@@ -41,8 +40,8 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.5);
-      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.74);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.52);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.76);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -69,22 +68,21 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.09); border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
 
-    /* Full-Width Open Atmospheric Canvas */
+    /* Full-Width Atmospheric Canvas */
     .shell {
       display: flex;
       flex-direction: column;
       height: 100vh;
       width: 100vw;
       position: relative;
-      background: radial-gradient(760px 480px at 50% 34%, rgba(108, 114, 232, 0.095), transparent 72%), var(--bg-base);
+      background: radial-gradient(840px 540px at 50% 44%, rgba(108, 114, 232, 0.085), transparent 72%), var(--bg-base);
     }
 
     /* Floating Minimal Top Bar */
     .topbar {
-      height: 60px;
-      padding: 0 24px;
+      height: 58px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -95,7 +93,7 @@
     .topbar-left, .topbar-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
     .menu-trigger {
       display: inline-flex;
@@ -103,7 +101,7 @@
       gap: 9px;
       padding: 7px 13px;
       border-radius: 99px;
-      background: rgba(26, 29, 36, 0.72);
+      background: rgba(25, 28, 35, 0.72);
       border: 1px solid var(--border-default);
       backdrop-filter: blur(12px);
       font-size: 13px;
@@ -129,10 +127,10 @@
       gap: 7px;
       padding: 6px 12px;
       border-radius: 99px;
-      background: rgba(26, 29, 36, 0.72);
+      background: rgba(25, 28, 35, 0.72);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(12px);
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
       transition: all 0.14s ease;
     }
@@ -148,13 +146,20 @@
     }
     .dot-active { background: var(--dot-active); }
     .dot-muted { background: var(--text-muted); }
-    .dot-pulse { background: var(--text-primary); animation: pulse 1.6s ease-in-out infinite; }
+    .dot-luminous {
+      background: #e2e5ff;
+      box-shadow: 0 0 8px rgba(145, 152, 255, 0.85);
+    }
+    .dot-pulse {
+      background: #c8cef8;
+      animation: pulse 1.7s ease-in-out infinite;
+    }
 
-    /* Temporary Floating Top-Left Navigation Drawer */
+    /* Temporary Floating Navigation Drawer */
     .nav-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 7, 10, 0.45);
+      background: rgba(5, 6, 9, 0.45);
       backdrop-filter: blur(3px);
       display: none;
       z-index: 80;
@@ -162,8 +167,8 @@
     .nav-backdrop.open { display: block; animation: fadeIn 0.14s ease-out; }
     .nav-popover {
       position: fixed;
-      top: 60px;
-      left: 24px;
+      top: 58px;
+      left: 22px;
       width: 248px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
@@ -219,96 +224,199 @@
       overflow-y: auto;
     }
     .view.active { display: flex; animation: fadeIn 0.2s ease-out; }
+    #view-home { overflow: hidden; }
 
     /* =====================================================================
-       HOME: RADICALLY CALM, CENTERED LIVING AVATAR STAGE
+       HOME: INTERACTIVE ORBITAL STAGE + CLEAN BOTTOM TALK BAR
        ===================================================================== */
-    .home-center-stage {
+    .orbit-stage {
       flex: 1;
+      min-height: 0;
       width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 24px 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .orbit-tracks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    .avatar-hero {
+    /* Center Living Orb */
+    .orb-anchor {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 14px;
+      z-index: 12;
+      pointer-events: none;
     }
     .avatar-orb-btn {
-      position: relative;
-      width: 204px;
-      height: 204px;
+      width: 184px;
+      height: 184px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: auto;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .avatar-orb-btn:hover { transform: scale(1.03); }
+    .avatar-orb-btn:hover { transform: scale(1.04); }
     .avatar-orb-btn:active { transform: scale(0.97); }
-    .avatar-canvas {
-      width: 204px;
-      height: 204px;
-      display: block;
+    .avatar-canvas { width: 184px; height: 184px; display: block; }
+
+    .orb-state-whisper {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.015em;
+      text-align: center;
+      min-height: 18px;
+      transition: color 0.2s;
     }
 
-    .avatar-status-line {
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.4;
-      max-width: 540px;
+    /* Orbiting Satellite Nodes */
+    .orbit-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
     }
-    .avatar-caption {
-      font-size: 13px;
-      color: var(--text-secondary);
-      min-height: 20px;
-    }
-
-    /* Local Neural Voice Preview Bar (zero robotic browser speechSynthesis) */
-    .voice-live-bar {
-      display: none;
+    .orbit-node {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: auto;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 7px 13px;
       border-radius: 99px;
-      background: var(--bg-surface);
+      background: rgba(18, 20, 25, 0.84);
       border: 1px solid var(--border-default);
+      backdrop-filter: blur(14px);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      will-change: transform;
+    }
+    .orbit-node:hover {
+      background: rgba(29, 33, 43, 0.96);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      z-index: 35;
+    }
+    .orbit-node.ready {
+      border-color: rgba(168, 174, 255, 0.34);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 22px rgba(108, 114, 232, 0.14);
+    }
+    .orbit-node.initiative {
+      border-color: rgba(212, 216, 255, 0.38);
+      background: rgba(22, 25, 34, 0.9);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 26px rgba(130, 138, 245, 0.18);
+    }
+    .orbit-node-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Floating Hover Tooltip for Orbiting Satellites */
+    .orbit-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: 240px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+      white-space: normal;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .orbit-node:hover .orbit-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .orbit-tooltip-line {
       font-size: 12px;
       color: var(--text-secondary);
-      animation: fadeUp 0.18s ease-out;
+      line-height: 1.45;
     }
-    .voice-live-bar.visible { display: inline-flex; }
-    .voice-bars { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; }
-    .voice-bars span { width: 2px; height: 5px; border-radius: 2px; background: var(--text-muted); }
-    .voice-live-bar.playing .voice-bars span { background: var(--text-primary); animation: eq 0.85s ease-in-out infinite; }
-    .voice-live-bar.playing .voice-bars span:nth-child(2) { animation-delay: 0.16s; }
-    .voice-live-bar.playing .voice-bars span:nth-child(3) { animation-delay: 0.32s; }
-    .voice-live-bar.playing .voice-bars span:nth-child(4) { animation-delay: 0.12s; }
+    .orbit-tooltip-cta {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-primary);
+      opacity: 0.78;
+    }
 
-    /* Floating Talk / Dictate Pill */
-    .command-wrap {
-      width: 100%;
-      max-width: 600px;
+    /* Ephemeral Floating Reply / Voice Caption (above bottom talk bar, zero clutter below!) */
+    .ephemeral-caption-wrap {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 580px;
+      z-index: 25;
+      pointer-events: none;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+    }
+    .ephemeral-caption {
+      pointer-events: auto;
+      display: none;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 15px;
+      border-radius: var(--radius-lg);
+      background: rgba(19, 21, 26, 0.9);
+      border: 1px solid var(--border-default);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      animation: fadeUp 0.2s ease-out;
+      width: 100%;
+    }
+    .ephemeral-caption.visible { display: flex; }
+
+    .voice-bars { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; flex-shrink: 0; }
+    .voice-bars span { width: 2px; height: 5px; border-radius: 2px; background: var(--text-muted); }
+    .ephemeral-caption.speaking .voice-bars span { background: var(--text-primary); animation: eq 0.85s ease-in-out infinite; }
+    .ephemeral-caption.speaking .voice-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .ephemeral-caption.speaking .voice-bars span:nth-child(3) { animation-delay: 0.32s; }
+    .ephemeral-caption.speaking .voice-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+    /* Clean Bottom Talk Bar (LITERALLY NOTHING UNDERNEATH IT!) */
+    .bottom-bar-wrap {
+      padding: 0 24px 28px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 30;
     }
     .command-pill {
       width: 100%;
-      background: var(--bg-surface);
+      max-width: 580px;
+      background: rgba(19, 21, 26, 0.88);
       border: 1px solid var(--border-default);
+      backdrop-filter: blur(14px);
       border-radius: 99px;
       padding: 7px 8px 7px 20px;
       display: flex;
@@ -319,7 +427,7 @@
     }
     .command-pill:focus-within {
       border-color: var(--border-strong);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.58), 0 0 0 3px rgba(108, 114, 232, 0.12);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(108, 114, 232, 0.12);
     }
     .command-input {
       flex: 1;
@@ -363,144 +471,8 @@
     }
     .round-send-btn:hover { background: var(--accent-hover); transform: scale(1.04); }
 
-    /* Whisper-Quiet Background Status Row (NO permanent task grid!) */
-    .quiet-status-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .whisper-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      transition: background 0.14s, border-color 0.14s, color 0.14s;
-    }
-    .whisper-pill:hover {
-      background: var(--bg-elevated);
-      border-color: var(--border-default);
-      color: var(--text-primary);
-    }
-    .whisper-link {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      padding: 4px 8px;
-      border-radius: 99px;
-      transition: color 0.14s, background 0.14s;
-    }
-    .whisper-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
-
-    /* Single Focused "Returned to You" Card (only appears when something returns or replies) */
-    .returned-slot {
-      width: 100%;
-      max-width: 560px;
-      min-height: 1px;
-    }
-    .returned-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-md);
-      animation: slideReturn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .returned-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .returned-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-    .returned-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-    .returned-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 4px;
-    }
-
-    /* Temporary Background Tasks Sheet (opens when clicking "2 running quietly") */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 7, 10, 0.45);
-      backdrop-filter: blur(3px);
-      display: none;
-      justify-content: flex-end;
-      z-index: 85;
-    }
-    .sheet-backdrop.open { display: flex; animation: fadeIn 0.14s ease-out; }
-    .sheet {
-      width: 370px;
-      max-width: 92vw;
-      height: 100%;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-default);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-    }
-    .sheet-head {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .sheet-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .sheet-item {
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.14s;
-    }
-    .sheet-item:hover { border-color: var(--border-default); }
-    .sheet-foot {
-      padding: 14px 18px;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
     /* =====================================================================
-       FOCUSED TASK INSIDE VIEW
+       FOCUSED TASK / INITIATIVE INSIDE VIEW
        ===================================================================== */
     .task-inside-wrap {
       display: flex;
@@ -595,10 +567,10 @@
       font-size: 14.5px;
       line-height: 1.65;
     }
-    .task-inside-composer { padding: 12px 0 22px; flex-shrink: 0; }
+    .task-inside-composer { padding: 12px 0 24px; flex-shrink: 0; display: flex; justify-content: center; }
 
     /* =====================================================================
-       SECONDARY PAGES (Tasks, Workflows, Apps, Memory, History, Settings)
+       SECONDARY PAGES
        ===================================================================== */
     .page-wrap {
       width: 100%;
@@ -627,18 +599,11 @@
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
     .stage-tab:hover { color: var(--text-primary); }
     .stage-tab.active { background: var(--bg-elevated); color: var(--text-primary); }
 
-    .task-grid, .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .task-grid, .apps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .task-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -736,11 +701,7 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-default);
-    }
+    .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); }
     .btn-secondary:hover { background: var(--bg-hover); border-color: var(--border-strong); }
     .btn-ghost { color: var(--text-secondary); }
     .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
@@ -896,14 +857,13 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes slideReturn { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.18); } }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
     @media (max-width: 760px) {
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
-      .avatar-orb-btn, .avatar-canvas { width: 168px; height: 168px; }
+      .avatar-orb-btn, .avatar-canvas { width: 150px; height: 150px; }
     }
   </style>
 </head>
@@ -925,6 +885,9 @@
       </div>
 
       <div class="topbar-right">
+        <button class="pill-btn" onclick="launchDemoInitiative()" title="Watch Replica proactively launch a new satellite into orbit">
+          <span>✦ Demo: Replica initiates</span>
+        </button>
         <button class="pill-btn" onclick="cycleMode()" title="Preview deployment mode">
           <span class="dot dot-active"></span>
           <span id="modePillText">Local PC</span>
@@ -942,7 +905,7 @@
       <button class="nav-item active" data-view="home" onclick="navigate('home')">
         <span class="nav-item-left">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-          Home
+          Home (Orbit)
         </span>
       </button>
       <button class="nav-item" data-view="tasks" onclick="navigate('tasks')">
@@ -950,7 +913,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           Tasks
         </span>
-        <span class="nav-count" id="navTasksCount">6</span>
+        <span class="nav-count" id="navTasksCount">5</span>
       </button>
       <button class="nav-item" data-view="workflows" onclick="navigate('workflows')">
         <span class="nav-item-left">
@@ -992,72 +955,64 @@
     <!-- Views Host -->
     <main class="views-host">
       <!-- ===============================================================
-           VIEW 1: SERENE CENTERED AVATAR HOME (ZERO PERMANENT TASK GRID)
+           VIEW 1: INTERACTIVE ORBITAL HOME STAGE (ZERO CLUTTER BELOW INPUT)
            =============================================================== -->
       <section class="view active" id="view-home">
-        <div class="home-center-stage">
-          <!-- True Centerpiece: Larger Breathing Replica Avatar -->
-          <div class="avatar-hero">
-            <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
-              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="408" height="408"></canvas>
+        <div class="orbit-stage" id="orbitStage">
+          <!-- Crisp hairline orbital rings & subtle launch ripples -->
+          <canvas class="orbit-tracks-canvas" id="orbitTracksCanvas"></canvas>
+
+          <!-- Center Living Replica Orb -->
+          <div class="orb-anchor">
+            <button class="avatar-orb-btn" title="Tap to talk to Replica" onclick="handleAvatarTap()">
+              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="368" height="368"></canvas>
             </button>
-
-            <h1 class="avatar-status-line" id="avatarStatusLine">Hey Alex — I'm here whenever you're ready.</h1>
-            <p class="avatar-caption" id="avatarCaption">Tap the orb to speak, or type anything below.</p>
-
-            <!-- Local Neural Voice Preview Bar (clean visual waveform, no robotic browser TTS) -->
-            <div class="voice-live-bar" id="voiceLiveBar">
-              <span class="voice-bars"><span></span><span></span><span></span><span></span></span>
-              <span id="voiceLiveLabel">Speaking · Local neural voice preview</span>
-              <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:99px;" id="voicePauseBtn" onclick="toggleVoicePreviewPause()">Pause</button>
-            </div>
+            <div class="orb-state-whisper" id="orbWhisper">Hey Alex</div>
           </div>
 
-          <!-- Floating Talk / Dictate Pill -->
-          <div class="command-wrap">
-            <div class="command-pill">
-              <input
-                type="text"
-                id="homeCommandInput"
-                class="command-input"
-                placeholder="Talk to Replica, or assign a task…"
-                onkeydown="if(event.key==='Enter') submitHomeCommand()"
-              />
-              <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-              </button>
-              <button class="round-icon-btn" title="History" onclick="navigate('history')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-              </button>
-              <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-              </button>
-            </div>
+          <!-- Orbiting Interactive Satellites -->
+          <div class="orbit-layer" id="orbitLayer"></div>
 
-            <!-- Whisper-Quiet Background Status Pill + Demo Return Trigger -->
-            <div class="quiet-status-row">
-              <button class="whisper-pill" onclick="toggleRunningSheet(true)">
-                <span class="dot dot-pulse"></span>
-                <span id="whisperRunningText">2 running quietly</span>
-              </button>
-              <span style="opacity:0.35;">·</span>
-              <button class="whisper-link" onclick="surfaceNextReturningTask()">Simulate task returning</button>
+          <!-- Ephemeral Floating Reply / Voice Caption (above talk bar, dismissible) -->
+          <div class="ephemeral-caption-wrap">
+            <div class="ephemeral-caption" id="ephemeralCaption">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span class="voice-bars" id="ephemeralBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
+                <span id="ephemeralText"></span>
+              </div>
+              <button class="btn-ghost" style="font-size:12px;padding:2px 7px;border-radius:6px;flex-shrink:0;" onclick="dismissEphemeral()">✕</button>
             </div>
           </div>
+        </div>
 
-          <!-- Single Focused "Returned to You" Card (only appears when a task returns or Replica replies) -->
-          <div class="returned-slot" id="returnedSlot"></div>
+        <!-- Clean Bottom Talk Bar — NOTHING underneath it! -->
+        <div class="bottom-bar-wrap">
+          <div class="command-pill">
+            <input
+              type="text"
+              id="homeCommandInput"
+              class="command-input"
+              placeholder="Talk to Replica, or dispatch a task…"
+              onkeydown="if(event.key==='Enter') submitHomeCommand()"
+            />
+            <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           VIEW 2: FOCUSED TASK INSIDE VIEW
+           VIEW 2: FOCUSED TASK / INITIATIVE INSIDE VIEW
            =============================================================== -->
       <section class="view" id="view-task">
         <div class="task-inside-wrap">
           <div class="task-inside-header">
             <div class="task-inside-left">
-              <button class="btn btn-secondary btn-sm" onclick="navigate('home')">← Back</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigate('home')">← Back to orbit</button>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
                 <h2 id="insideTaskTitle" style="font-size:16px;font-weight:600;letter-spacing:-0.015em;">Task</h2>
                 <span class="task-status-tag" id="insideTaskStatus">Ready</span>
@@ -1074,12 +1029,12 @@
           <div class="task-inside-scroll" id="insideTaskScroll"></div>
 
           <div class="task-inside-composer">
-            <div class="command-pill">
+            <div class="command-pill" style="max-width:100%;">
               <input
                 type="text"
                 id="insideTaskInput"
                 class="command-input"
-                placeholder="Talk to Replica about this task…"
+                placeholder="Talk to Replica about this…"
                 onkeydown="if(event.key==='Enter') sendTaskMessage()"
               />
               <button class="round-icon-btn" id="insideMicBtn" title="Speak locally" onclick="triggerVoiceDictation('task')">
@@ -1094,14 +1049,14 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 3: ALL TASKS (Accessible via Top Menu when you want the full list)
+           VIEW 3: ALL TASKS
            =============================================================== -->
       <section class="view" id="view-tasks">
         <div class="page-wrap">
           <div class="page-head">
             <div>
               <h1 class="page-title">Tasks</h1>
-              <p class="page-sub">Everything Replica is handling in the background, waiting on you, or queued for later.</p>
+              <p class="page-sub">Everything currently in orbit, queued, or completed.</p>
             </div>
             <div class="stage-tabs" id="allTasksTabs"></div>
           </div>
@@ -1193,7 +1148,7 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">History</h1>
-              <p class="page-sub">Past general conversations with Replica. Bring any of them back to the stage anytime.</p>
+              <p class="page-sub">Past general conversations with Replica.</p>
             </div>
           </div>
           <input type="text" id="historySearchInput" class="input" placeholder="Search past conversations…" oninput="renderHistory()" />
@@ -1279,24 +1234,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- TEMPORARY SHEET: BACKGROUND RUNNING & BACKLOG TASKS -->
-  <div class="sheet-backdrop" id="runningSheet" onclick="if(event.target===this) toggleRunningSheet(false)">
-    <div class="sheet">
-      <div class="sheet-head">
-        <div>
-          <div style="font-size:14.5px;font-weight:600;">Running quietly</div>
-          <div style="font-size:12px;color:var(--text-secondary);">Staying out of your way until ready</div>
-        </div>
-        <button class="btn btn-ghost btn-sm" onclick="toggleRunningSheet(false)">✕</button>
-      </div>
-      <div class="sheet-body" id="runningSheetBody"></div>
-      <div class="sheet-foot">
-        <button class="btn btn-ghost btn-sm" onclick="toggleRunningSheet(false); navigate('tasks');">View all tasks →</button>
-        <button class="btn btn-secondary btn-sm" onclick="toggleRunningSheet(false); surfaceNextReturningTask();">Simulate return</button>
-      </div>
-    </div>
   </div>
 
   <!-- MODAL: ONBOARDING -->
@@ -1471,7 +1408,7 @@
 
   <script>
     // =========================================================================
-    // STATE (Strictly fictional placeholder data; zero browser speechSynthesis)
+    // STATE (Strictly fictional placeholder data; visual local voice only)
     // =========================================================================
     const ENGINES = {
       claude: { id: 'claude', name: 'Claude', subtitle: 'Signed in on this PC · Ready', models: ['Claude Sonnet 4.6', 'Claude Opus 4.6', 'Claude Haiku 4.5'] },
@@ -1485,6 +1422,36 @@
       { id: 'cloud', label: 'Cloud', desc: 'Previewing Cloud mode (api.replica.app). App tokens are encrypted in the cloud vault.' }
     ];
 
+    const DEMO_INITIATIVES = [
+      {
+        pillTitle: 'Flight check-in · 2h',
+        title: 'Flight check-in opens in 2 hours',
+        source: 'Gmail · Initiative',
+        line: 'Found your Friday flight confirmation (#AX92K). Want me to remind you when check-in opens?',
+        steps: ['Noticed upcoming Friday departure in Gmail', 'Checked check-in window (opens in 2 hours)'],
+        action: { title: 'Set a quiet check-in reminder?', desc: 'I will nudge you at 9:20 AM with your confirmation code ready.', confirmLabel: 'Yes, remind me', resolved: false },
+        messages: [{ role: 'replica', text: 'I noticed your flight confirmation (#AX92K) in Gmail — check-in opens in 2 hours. Want me to nudge you right when it opens?' }]
+      },
+      {
+        pillTitle: 'Prep · Thursday sync',
+        title: 'Prep notes for Thursday sync',
+        source: 'Gmail · Initiative',
+        line: 'Elena sent the agenda an hour ago. I drafted 3 talking points from your recent notes.',
+        steps: ['Read Elena\'s agenda email in Gmail', 'Matched 3 open items from your Memory notes'],
+        action: { title: 'Save talking points to Memory?', desc: 'Store the 3 drafted bullets under your Personal Notes.', confirmLabel: 'Save notes', resolved: false },
+        messages: [{ role: 'replica', text: 'Elena sent Thursday\'s agenda in Gmail. I pulled 3 quick talking points from your notes so you don\'t have to scramble tomorrow.' }]
+      },
+      {
+        pillTitle: 'Reply · Maya (3d)',
+        title: 'Unanswered message from Maya',
+        source: 'Outlook · Initiative',
+        line: 'Maya asked for feedback on the December design retainer 3 days ago.',
+        steps: ['Spotted unanswered thread from maya@northstar.example (3 days old)', 'Drafted a brief reply for your review'],
+        action: { title: 'Copy drafted reply?', desc: 'Gmail & Outlook are Read-only, so I can prepare the reply text for you.', confirmLabel: 'Show draft', resolved: false },
+        messages: [{ role: 'replica', text: 'Maya sent a note 3 days ago about the December retainer and hasn\'t heard back. Want to review a 2-sentence reply?' }]
+      }
+    ];
+
     const state = {
       view: 'home',
       modeIdx: 0,
@@ -1492,14 +1459,15 @@
       engine: 'claude',
       model: 'Claude Sonnet 4.6',
       voiceReply: false,
-      voicePaused: false,
       localStt: true,
       startWithWindows: true,
       silentTray: true,
       avatarState: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking'
       avatarPulseBoost: 0,
-      returnedCard: null, // { type: 'task' | 'reply', taskId?, label, title, desc }
-      returnDemoCursor: 0,
+      orbitHovering: false,
+      orbitSpeedFactor: 1,
+      ripples: [], // { r, maxR, alpha }
+      demoInitCursor: 0,
       tasksPageFilter: 'All',
       activeTaskId: null,
       activeAppId: null,
@@ -1520,35 +1488,43 @@
       tasks: [
         {
           id: 'task-1',
-          title: 'Q4 budget summary is ready',
-          group: 'attention',
-          statusLabel: 'Ready to review',
+          pillTitle: 'Q4 summary ready',
+          title: 'Q4 budget summary',
+          group: 'ready',
+          statusLabel: 'Ready',
           line: 'Spend is tracking 4.2% under budget ($18,400 remaining).',
           source: 'Outlook',
-          updated: '2m ago',
+          orbitRing: 0,
+          angle: -2.45,
+          speed: 0.085,
+          launch: 1,
           steps: [
             'Searched Outlook Inbox for Q4 budget sheets (4 emails found)',
             'Compared cloud infrastructure and contractor retainers against Q4 target',
-            'Drafted concise summary ready for your sign-off'
+            'Prepared concise summary ready for your sign-off'
           ],
           action: {
             title: 'Mark Q4 budget summary as reviewed?',
-            desc: 'Everything is under forecast. Confirm to archive this task.',
-            confirmLabel: 'Approve & archive',
+            desc: 'Everything is under forecast. Confirm to clear this satellite from orbit.',
+            confirmLabel: 'Approve & clear',
             resolved: false
           },
           messages: [
-            { role: 'replica', text: 'I finished checking Sarah\'s finance emails in Outlook. Overall Q4 spend is 4.2% under budget, with cloud infrastructure tracking 8% below forecast. Want me to draft a quick thank-you reply to Sarah?' }
+            { role: 'replica', text: 'I finished checking Sarah\'s finance emails in Outlook. Overall Q4 spend is 4.2% under budget, with cloud infrastructure tracking 8% below forecast.' }
           ]
         },
         {
           id: 'task-2',
-          title: 'Invoice from Acme ($420) needs your OK',
-          group: 'attention',
-          statusLabel: 'Needs OK',
-          line: 'Due tomorrow · Waiting for your confirmation before logging in Linear.',
+          pillTitle: 'Acme invoice · $420',
+          title: 'Invoice from Acme ($420)',
+          group: 'ready',
+          statusLabel: 'Confirm',
+          line: 'Due tomorrow · Waiting for your OK before logging in Linear.',
           source: 'Gmail',
-          updated: '8m ago',
+          orbitRing: 1,
+          angle: -0.58,
+          speed: 0.062,
+          launch: 1,
           steps: [
             'Found Invoice #4092 from billing@acme.example in Gmail',
             'Extracted amount ($420) and due date (Dec 16)',
@@ -1566,69 +1542,77 @@
         },
         {
           id: 'task-3',
+          pillTitle: 'Follow up · Jordan (4d)',
+          title: 'Follow up with Jordan',
+          group: 'initiative',
+          statusLabel: 'Replica suggests',
+          line: 'Jordan emailed 4 days ago about the Q1 roadmap and hasn\'t received a reply.',
+          source: 'Gmail · Initiative',
+          orbitRing: 1,
+          angle: -1.55,
+          speed: 0.055,
+          launch: 1,
+          steps: [
+            'Noticed an unanswered thread from jordan@partner.example (4 days old)',
+            'Drafted a short, friendly check-in for you to review'
+          ],
+          action: {
+            title: 'Draft a quick reply to Jordan?',
+            desc: 'Prepare a 2-sentence reply confirming you\'ll share the Q1 roadmap by Friday.',
+            confirmLabel: 'Prepare draft',
+            resolved: false
+          },
+          messages: [
+            { role: 'replica', text: 'I noticed Jordan\'s email from 4 days ago is still unanswered. Want me to draft a short reply so it doesn\'t slip?' }
+          ]
+        },
+        {
+          id: 'task-4',
+          pillTitle: 'API auth refactor',
           title: 'API auth refactor',
           group: 'running',
           statusLabel: 'Running',
-          line: 'Editing middleware & running 18 local tests…',
+          line: 'Editing middleware & running 18 local tests via Codex…',
           source: 'via Codex',
-          updated: 'Live · 4m',
+          orbitRing: 0,
+          angle: 0.65,
+          speed: 0.095,
+          launch: 1,
           steps: [
             'Delegated refactor to OpenAI Codex in isolated workspace',
             'Updated token refresh middleware in src/auth/',
             'Running unit test suite (14/18 passed so far)…'
           ],
           messages: [
-            { role: 'replica', text: 'I handed the auth middleware refactor to Codex so it doesn\'t block us. It\'s running the local test suite now — I\'ll surface it on your home screen as soon as it passes.' }
+            { role: 'replica', text: 'I handed the auth middleware refactor to Codex so it doesn\'t block us. It\'s running local tests now.' }
           ]
         },
         {
-          id: 'task-4',
+          id: 'task-5',
+          pillTitle: 'Inbox scan',
           title: 'Weekly inbox scan',
           group: 'running',
           statusLabel: 'Running',
           line: 'Reading Outlook & Gmail for unanswered follow-ups…',
           source: 'Gmail + Outlook',
-          updated: 'Live · 1m',
+          orbitRing: 1,
+          angle: 2.35,
+          speed: 0.068,
+          launch: 1,
           steps: [
             'Checked 14 recent threads in Gmail',
             'Scanning Outlook Inbox for unanswered questions…'
           ],
           messages: [
-            { role: 'replica', text: 'Scanning both inboxes from the past 7 days to make sure no client follow-ups slipped through.' }
-          ]
-        },
-        {
-          id: 'task-5',
-          title: 'Draft client follow-ups',
-          group: 'backlog',
-          statusLabel: 'Backlog',
-          line: 'Queued for this afternoon after your inbox scan wraps up.',
-          source: 'Gmail',
-          updated: 'Queued',
-          steps: ['Waiting for Weekly inbox scan to finish'],
-          messages: [
-            { role: 'replica', text: 'This is queued in your backlog. Tell me whenever you want me to kick it off early.' }
-          ]
-        },
-        {
-          id: 'task-6',
-          title: 'Sort tax receipts folder',
-          group: 'backlog',
-          statusLabel: 'Backlog',
-          line: 'Group 2026 PDFs in C:\\Users\\alex\\Documents\\Receipts by month.',
-          source: 'Local PC',
-          updated: 'Queued',
-          steps: ['Waiting for your go-ahead'],
-          messages: [
-            { role: 'replica', text: 'Ready to organize C:\\Users\\alex\\Documents\\Receipts by month whenever you say go.' }
+            { role: 'replica', text: 'Scanning both inboxes from the past 7 days to make sure nothing slipped through.' }
           ]
         }
       ],
 
       workflows: [
         { id: 'wf-1', name: 'Morning Brief', desc: 'Scans Gmail & Outlook and prepares a 5-bullet brief every weekday.', trigger: 'Weekdays at 8:00 AM', autonomy: 'Run automatically', enabled: true },
-        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and brings it to your screen.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
-        { id: 'wf-3', name: 'Project Check-in', desc: 'Summarizes changes when a background coding task finishes.', trigger: 'When a coding task finishes', autonomy: 'Notify only', enabled: true }
+        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and orbits it for your OK.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
+        { id: 'wf-3', name: 'Follow-up Radar', desc: 'Notices important threads unanswered for 3+ days and launches a gentle nudge.', trigger: 'Daily check', autonomy: 'Notify only', enabled: true }
       ],
 
       apps: [
@@ -1659,23 +1643,145 @@
         el.style.opacity = '0';
         el.style.transition = 'opacity 0.2s';
         setTimeout(() => el.remove(), 200);
-      }, 2300);
+      }, 2200);
     }
 
     // =========================================================================
-    // LIVING AVATAR CANVAS ENGINE (60fps organic morphing orb)
+    // ORBITAL PHYSICS + LIVING AVATAR 60FPS ENGINE
     // =========================================================================
-    const avatarCanvases = [
-      { id: 'mainAvatarCanvas', base: 408 },
-      { id: 'miniAvatarCanvas', base: 56 }
-    ];
+    function getOrbitGeometry() {
+      const stage = document.getElementById('orbitStage');
+      const w = stage ? stage.clientWidth : window.innerWidth;
+      const h = stage ? stage.clientHeight : window.innerHeight - 140;
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      const rings = [
+        { rx: Math.max(150, Math.min(w * 0.24, 245)), ry: Math.max(115, Math.min(h * 0.27, 152)) },
+        { rx: Math.max(225, Math.min(w * 0.37, 385)), ry: Math.max(162, Math.min(h * 0.39, 224)) }
+      ];
+      return { w, h, cx, cy, rings };
+    }
+
+    function syncOrbitDomNodes() {
+      const layer = document.getElementById('orbitLayer');
+      const orbiting = state.tasks.filter(t => t.group !== 'done');
+      document.getElementById('navTasksCount').textContent = String(orbiting.length);
+
+      layer.innerHTML = orbiting.map(t => {
+        const isInit = t.group === 'initiative';
+        const isReady = t.group === 'ready';
+        const dotClass = isInit ? 'dot-luminous' : (isReady ? 'dot-active' : 'dot-pulse');
+        const cls = isInit ? 'initiative' : (isReady ? 'ready' : 'running');
+        return `
+          <button
+            class="orbit-node ${cls}"
+            id="sat-${t.id}"
+            onmouseenter="setOrbitHover(true)"
+            onmouseleave="setOrbitHover(false)"
+            onclick="openTaskInside('${t.id}')"
+          >
+            ${isInit ? '<span style="font-size:11px;opacity:0.9;">✦</span>' : `<span class="dot ${dotClass}"></span>`}
+            <span>${esc(t.pillTitle)}</span>
+            <span class="orbit-node-sub">${esc(t.statusLabel)}</span>
+            <div class="orbit-tooltip">
+              <div class="orbit-tooltip-line">${esc(t.line)}</div>
+              <div class="orbit-tooltip-cta">${esc(t.source)} · Click to open →</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setOrbitHover(hovering) {
+      state.orbitHovering = hovering;
+    }
+
+    function triggerOrbRipple() {
+      state.avatarPulseBoost = 1;
+      state.ripples.push({ r: 78, maxR: 340, alpha: 0.42 });
+    }
 
     let animTime = 0;
-    function renderAvatarLoop() {
+    function frameLoop() {
       animTime += 0.016;
       if (state.avatarPulseBoost > 0) state.avatarPulseBoost = Math.max(0, state.avatarPulseBoost - 0.025);
 
-      for (const cfg of avatarCanvases) {
+      // Smoothly damp orbit speed on hover so satellites pause gracefully
+      const targetSpeed = state.orbitHovering ? 0.04 : 1.0;
+      state.orbitSpeedFactor += (targetSpeed - state.orbitSpeedFactor) * 0.1;
+
+      // 1. Draw subtle orbital tracks & ripples on full-stage canvas
+      const tracksCanvas = document.getElementById('orbitTracksCanvas');
+      if (tracksCanvas && state.view === 'home') {
+        const geom = getOrbitGeometry();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.floor(geom.w * dpr);
+        const targetH = Math.floor(geom.h * dpr);
+        if (tracksCanvas.width !== targetW || tracksCanvas.height !== targetH) {
+          tracksCanvas.width = targetW;
+          tracksCanvas.height = targetH;
+        }
+        const tctx = tracksCanvas.getContext('2d');
+        tctx.save();
+        tctx.scale(dpr, dpr);
+        tctx.clearRect(0, 0, geom.w, geom.h);
+
+        // Delicate hairline elliptical orbital tracks
+        geom.rings.forEach((ring, idx) => {
+          tctx.beginPath();
+          tctx.ellipse(geom.cx, geom.cy, ring.rx, ring.ry, 0, 0, Math.PI * 2);
+          tctx.strokeStyle = idx === 0 ? 'rgba(255, 255, 255, 0.065)' : 'rgba(255, 255, 255, 0.045)';
+          tctx.lineWidth = 1;
+          tctx.setLineDash(idx === 1 ? [3, 6] : []);
+          tctx.stroke();
+          tctx.setLineDash([]);
+        });
+
+        // Subtle launch / initiative ripples expanding from center orb
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const rp = state.ripples[i];
+          rp.r += 3.2;
+          rp.alpha *= 0.962;
+          if (rp.alpha < 0.01 || rp.r > rp.maxR) {
+            state.ripples.splice(i, 1);
+            continue;
+          }
+          tctx.beginPath();
+          tctx.arc(geom.cx, geom.cy, rp.r, 0, Math.PI * 2);
+          tctx.strokeStyle = `rgba(170, 178, 255, ${rp.alpha.toFixed(3)})`;
+          tctx.lineWidth = 1.4;
+          tctx.stroke();
+        }
+        tctx.restore();
+
+        // 2. Advance and position orbiting DOM satellites
+        const orbiting = state.tasks.filter(t => t.group !== 'done');
+        for (const task of orbiting) {
+          task.angle += task.speed * 0.016 * state.orbitSpeedFactor;
+          if (task.launch < 1) {
+            task.launch = Math.min(1, task.launch + 0.028);
+          }
+          // Ease-out cubic for smooth launch out of the Orb
+          const ease = 1 - Math.pow(1 - task.launch, 3);
+          const ring = geom.rings[task.orbitRing % geom.rings.length];
+          const x = geom.cx + Math.cos(task.angle) * ring.rx * ease;
+          const y = geom.cy + Math.sin(task.angle) * ring.ry * ease;
+
+          const node = document.getElementById('sat-' + task.id);
+          if (node) {
+            const scaleVal = 0.72 + 0.28 * ease;
+            node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scaleVal.toFixed(3)})`;
+            node.style.opacity = String(Math.min(1, task.launch * 1.4).toFixed(2));
+          }
+        }
+      }
+
+      // 3. Render Living Replica Orb (Home + Task Inside Mini Orb)
+      const orbs = [
+        { id: 'mainAvatarCanvas' },
+        { id: 'miniAvatarCanvas' }
+      ];
+      for (const cfg of orbs) {
         const canvas = document.getElementById(cfg.id);
         if (!canvas) continue;
         const ctx = canvas.getContext('2d');
@@ -1683,56 +1789,50 @@
         const h = canvas.height;
         const cx = w / 2;
         const cy = h / 2;
-        const scale = w / 408;
+        const scale = w / 368;
 
         ctx.clearRect(0, 0, w, h);
 
-        const mode = (state.avatarState === 'speaking' && state.voicePaused) ? 'idle' : state.avatarState;
-        const speed = mode === 'thinking' ? 2.5 : (mode === 'listening' ? 1.85 : (mode === 'speaking' ? 2.15 : 0.65));
+        const mode = state.avatarState;
+        const speed = mode === 'thinking' ? 2.5 : (mode === 'listening' ? 1.85 : (mode === 'speaking' ? 2.15 : 0.68));
         const t = animTime * speed;
         const boost = state.avatarPulseBoost;
 
-        // Ambient halo
-        const haloR = (168 + Math.sin(t * 1.35) * (mode === 'idle' ? 7 : 16) + boost * 18) * scale;
-        const halo = ctx.createRadialGradient(cx, cy, 24 * scale, cx, cy, haloR);
-        halo.addColorStop(0, `rgba(132, 140, 246, ${mode === 'idle' ? 0.17 : 0.28})`);
+        const haloR = (152 + Math.sin(t * 1.35) * (mode === 'idle' ? 6 : 15) + boost * 18) * scale;
+        const halo = ctx.createRadialGradient(cx, cy, 20 * scale, cx, cy, haloR);
+        halo.addColorStop(0, `rgba(132, 140, 246, ${mode === 'idle' ? 0.18 : 0.3})`);
         halo.addColorStop(0.55, 'rgba(200, 206, 232, 0.05)');
-        halo.addColorStop(1, 'rgba(11, 12, 15, 0)');
+        halo.addColorStop(1, 'rgba(10, 11, 14, 0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Concentric reactive rings for Listening & Speaking
         if (mode === 'listening' || mode === 'speaking') {
           for (let r = 0; r < 3; r++) {
             const phase = (t * 0.52 + r / 3) % 1;
-            const radius = (82 + phase * 102) * scale;
-            const alpha = (1 - phase) * 0.34;
+            const radius = (74 + phase * 92) * scale;
+            const alpha = (1 - phase) * 0.35;
             ctx.strokeStyle = `rgba(216, 220, 248, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = Math.max(1, (1.8 - phase * 0.9) * scale);
+            ctx.lineWidth = Math.max(1, (1.7 - phase * 0.8) * scale);
             ctx.beginPath();
             ctx.arc(cx, cy, radius, 0, Math.PI * 2);
             ctx.stroke();
           }
         }
 
-        // Organic fluid morphing rings
         const layers = [
-          { baseR: 98, amp: mode === 'idle' ? 4.5 : 10.5, freq: 3, phase: 0, alpha: 0.22, width: 1.7 },
-          { baseR: 84, amp: mode === 'idle' ? 3.8 : 9.2, freq: 4, phase: 2.1, alpha: 0.34, width: 1.9 },
-          { baseR: 70, amp: mode === 'idle' ? 2.8 : 7.5, freq: 5, phase: 4.2, alpha: 0.52, width: 1.7 }
+          { baseR: 88, amp: mode === 'idle' ? 4.2 : 9.5, freq: 3, phase: 0, alpha: 0.22, width: 1.6 },
+          { baseR: 75, amp: mode === 'idle' ? 3.5 : 8.4, freq: 4, phase: 2.1, alpha: 0.34, width: 1.8 },
+          { baseR: 62, amp: mode === 'idle' ? 2.5 : 6.8, freq: 5, phase: 4.2, alpha: 0.52, width: 1.6 }
         ];
-
         for (const l of layers) {
           ctx.beginPath();
-          const pts = 80;
+          const pts = 76;
           for (let i = 0; i <= pts; i++) {
             const a = (i / pts) * Math.PI * 2;
-            const wave =
-              Math.sin(a * l.freq + t + l.phase) * l.amp +
-              Math.cos(a * (l.freq - 1) - t * 0.8) * (l.amp * 0.55);
-            const r = (l.baseR + wave + boost * 12) * scale;
+            const wave = Math.sin(a * l.freq + t + l.phase) * l.amp + Math.cos(a * (l.freq - 1) - t * 0.8) * (l.amp * 0.55);
+            const r = (l.baseR + wave + boost * 10) * scale;
             const x = cx + Math.cos(a) * r;
             const y = cy + Math.sin(a) * r;
             if (i === 0) ctx.moveTo(x, y);
@@ -1744,108 +1844,190 @@
           ctx.stroke();
         }
 
-        // Thinking orbital arcs
         if (mode === 'thinking') {
           ctx.strokeStyle = 'rgba(168, 174, 255, 0.72)';
-          ctx.lineWidth = Math.max(1.5, 2.8 * scale);
+          ctx.lineWidth = Math.max(1.5, 2.6 * scale);
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(cx, cy, 116 * scale, t * 1.4, t * 1.4 + 1.35);
-          ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(232, 234, 248, 0.36)';
-          ctx.beginPath();
-          ctx.arc(cx, cy, 128 * scale, -t * 1.1, -t * 1.1 + 0.9);
+          ctx.arc(cx, cy, 104 * scale, t * 1.4, t * 1.4 + 1.35);
           ctx.stroke();
         }
 
-        // Luminous fluid core
-        const coreR = (58 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5.5 : 2.8) + boost * 7) * scale;
-        const coreGrad = ctx.createRadialGradient(
-          cx - 14 * scale, cy - 16 * scale, 5 * scale,
-          cx, cy, coreR
-        );
+        const coreR = (52 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5 : 2.5) + boost * 6) * scale;
+        const coreGrad = ctx.createRadialGradient(cx - 12 * scale, cy - 14 * scale, 5 * scale, cx, cy, coreR);
         coreGrad.addColorStop(0, 'rgba(246, 247, 255, 0.94)');
         coreGrad.addColorStop(0.42, 'rgba(138, 144, 236, 0.66)');
-        coreGrad.addColorStop(0.84, 'rgba(30, 34, 52, 0.9)');
-        coreGrad.addColorStop(1, 'rgba(18, 20, 28, 0.2)');
+        coreGrad.addColorStop(0.84, 'rgba(28, 32, 48, 0.92)');
+        coreGrad.addColorStop(1, 'rgba(16, 18, 26, 0.2)');
         ctx.fillStyle = coreGrad;
         ctx.beginPath();
         ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Speaking harmonic waveform inside core (large canvas only)
         if (mode === 'speaking' && w > 120) {
           const bars = 7;
-          const barW = 4.5 * scale;
-          const gap = 8 * scale;
+          const barW = 4 * scale;
+          const gap = 7 * scale;
           const totalW = bars * barW + (bars - 1) * gap;
           const startX = cx - totalW / 2;
           ctx.fillStyle = 'rgba(246, 247, 255, 0.92)';
           for (let b = 0; b < bars; b++) {
-            const bh = (12 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 32) * scale;
+            const bh = (10 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 28) * scale;
             ctx.beginPath();
-            ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 5 * scale);
+            ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 4 * scale);
             ctx.fill();
           }
         }
       }
 
-      requestAnimationFrame(renderAvatarLoop);
+      requestAnimationFrame(frameLoop);
     }
 
-    function setAvatarState(newState, caption) {
+    function setAvatarState(newState, whisper) {
       state.avatarState = newState;
-      const capEl = document.getElementById('avatarCaption');
-      const miniCap = document.getElementById('miniAvatarCaption');
-      const liveBar = document.getElementById('voiceLiveBar');
-
+      const wEl = document.getElementById('orbWhisper');
+      const mini = document.getElementById('miniAvatarCaption');
       const defaults = {
-        idle: 'Tap the orb to speak, or type anything below.',
+        idle: 'Hey Alex',
         listening: 'Listening locally…',
-        thinking: 'Thinking…',
+        thinking: 'Dispatching…',
         speaking: 'Speaking locally…'
       };
-      if (capEl) capEl.textContent = caption || defaults[newState];
-      if (miniCap) miniCap.textContent = newState === 'idle' ? state.name : (newState === 'listening' ? 'Listening…' : (newState === 'thinking' ? 'Thinking…' : 'Speaking…'));
+      if (wEl) wEl.textContent = whisper || defaults[newState];
+      if (mini) mini.textContent = newState === 'idle' ? state.name : defaults[newState];
+    }
 
-      if (newState === 'speaking') {
-        state.voicePaused = false;
-        liveBar.classList.add('visible', 'playing');
-        document.getElementById('voicePauseBtn').textContent = 'Pause';
-      } else {
-        liveBar.classList.remove('visible', 'playing');
+    function showEphemeral(text, isSpeaking) {
+      const box = document.getElementById('ephemeralCaption');
+      const bars = document.getElementById('ephemeralBars');
+      document.getElementById('ephemeralText').textContent = text;
+      bars.style.display = isSpeaking ? 'inline-flex' : 'none';
+      box.classList.toggle('speaking', !!isSpeaking);
+      box.classList.add('visible');
+
+      if (isSpeaking) {
+        if (state.speakTimer) clearTimeout(state.speakTimer);
+        setAvatarState('speaking', 'Speaking locally…');
+        state.speakTimer = setTimeout(() => {
+          box.classList.remove('speaking');
+          if (state.avatarState === 'speaking') setAvatarState('idle');
+        }, 4000);
       }
     }
 
-    // Visual Local Neural Voice Preview (ZERO window.speechSynthesis!)
-    function startVisualVoiceSpeak(subtitleText) {
-      if (!state.voiceReply) return;
-      if (state.speakTimer) clearTimeout(state.speakTimer);
-      setAvatarState('speaking', subtitleText ? `"${subtitleText.slice(0, 88)}${subtitleText.length > 88 ? '…' : ''}"` : 'Speaking locally…');
-      state.speakTimer = setTimeout(() => {
-        if (state.avatarState === 'speaking' && !state.voicePaused) {
-          setAvatarState('idle');
-        }
-      }, 4200);
-    }
-
-    function toggleVoicePreviewPause() {
-      const liveBar = document.getElementById('voiceLiveBar');
-      state.voicePaused = !state.voicePaused;
-      liveBar.classList.toggle('playing', !state.voicePaused);
-      document.getElementById('voicePauseBtn').textContent = state.voicePaused ? 'Resume' : 'Pause';
-      document.getElementById('voiceLiveLabel').textContent = state.voicePaused
-        ? 'Paused · Local neural voice preview'
-        : 'Speaking · Local neural voice preview';
+    function dismissEphemeral() {
+      document.getElementById('ephemeralCaption').classList.remove('visible', 'speaking');
+      if (state.avatarState === 'speaking') setAvatarState('idle');
     }
 
     function handleAvatarTap() {
-      state.avatarPulseBoost = 1;
+      triggerOrbRipple();
+      if (state.avatarState === 'listening') finishDictation('home');
+      else triggerVoiceDictation('home');
+    }
+
+    // =========================================================================
+    // LAUNCHING SATELLITES (PROACTIVE INITIATIVE & DISPATCHED TASKS)
+    // =========================================================================
+    function launchDemoInitiative() {
+      if (state.view !== 'home') navigate('home');
+      const tpl = DEMO_INITIATIVES[state.demoInitCursor % DEMO_INITIATIVES.length];
+      state.demoInitCursor++;
+
+      const newTask = {
+        id: 'init-' + Date.now(),
+        pillTitle: tpl.pillTitle,
+        title: tpl.title,
+        group: 'initiative',
+        statusLabel: 'Replica suggests',
+        line: tpl.line,
+        source: tpl.source,
+        orbitRing: 1,
+        angle: -Math.PI / 2 + (Math.random() * 0.9 - 0.45),
+        speed: 0.056,
+        launch: 0.01,
+        steps: tpl.steps,
+        action: Object.assign({}, tpl.action),
+        messages: tpl.messages.slice()
+      };
+
+      state.tasks.unshift(newTask);
+      triggerOrbRipple();
+      syncOrbitDomNodes();
+      showEphemeral(`✦ ${newTask.title} — ${newTask.line}`, state.voiceReply);
+    }
+
+    function submitHomeCommand() {
+      const inp = document.getElementById('homeCommandInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+
+      triggerOrbRipple();
+      setAvatarState('thinking', 'Launching into orbit…');
+
+      setTimeout(() => {
+        const shortLabel = text.length > 22 ? text.slice(0, 21).trim() + '…' : text;
+        const low = text.toLowerCase();
+        const isQuery = low.startsWith('what') || low.startsWith('summarize') || low.startsWith('how');
+
+        if (isQuery) {
+          const reply = 'You have 3 unread emails today: Elena shared Thursday\'s sync agenda, Acme reminded you about Invoice #420, and GitHub confirmed PR #142 was merged.';
+          state.history.unshift({ id: 'h-' + Date.now(), title: text, when: 'Just now', snippet: reply });
+          setAvatarState('idle');
+          showEphemeral(reply, state.voiceReply);
+        } else {
+          const newTask = {
+            id: 'task-' + Date.now(),
+            pillTitle: shortLabel,
+            title: text,
+            group: 'running',
+            statusLabel: 'Running',
+            line: 'Working on this quietly in the background…',
+            source: ENGINES[state.engine].name,
+            orbitRing: Math.random() > 0.5 ? 0 : 1,
+            angle: Math.random() * Math.PI * 2,
+            speed: 0.082,
+            launch: 0.01,
+            steps: [`Dispatched "${text}" via ${ENGINES[state.engine].name}`, 'Gathering context from your connected apps…'],
+            messages: [{ role: 'replica', text: `I've started "${text}" and placed it in orbit. Tap it anytime to check progress or steer it.` }]
+          };
+          state.tasks.unshift(newTask);
+          triggerOrbRipple();
+          syncOrbitDomNodes();
+          setAvatarState('idle');
+          showEphemeral(`Launched "${shortLabel}" into orbit.`, state.voiceReply);
+        }
+      }, 650);
+    }
+
+    // =========================================================================
+    // VOICE DICTATION (LOCAL)
+    // =========================================================================
+    function triggerVoiceDictation(target) {
       if (state.avatarState === 'listening') {
-        finishDictation('home');
+        finishDictation(target);
+        return;
+      }
+      setAvatarState('listening', 'Listening locally…');
+      document.getElementById(target === 'home' ? 'homeMicBtn' : 'insideMicBtn').classList.add('active');
+      if (state.listenTimer) clearTimeout(state.listenTimer);
+      state.listenTimer = setTimeout(() => finishDictation(target), 1500);
+    }
+
+    function finishDictation(target) {
+      if (state.listenTimer) clearTimeout(state.listenTimer);
+      state.listenTimer = null;
+      document.getElementById('homeMicBtn').classList.remove('active');
+      document.getElementById('insideMicBtn').classList.remove('active');
+      setAvatarState('idle');
+
+      if (target === 'home') {
+        document.getElementById('homeCommandInput').value = 'Check Gmail for flight confirmations';
+        submitHomeCommand();
       } else {
-        triggerVoiceDictation('home');
+        document.getElementById('insideTaskInput').value = 'Summarize the key takeaway in one sentence';
+        sendTaskMessage();
       }
     }
 
@@ -1866,7 +2048,7 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
 
-      if (viewName === 'home') renderHome();
+      if (viewName === 'home') syncOrbitDomNodes();
       if (viewName === 'tasks') renderAllTasksPage();
       if (viewName === 'workflows') renderWorkflows();
       if (viewName === 'apps') renderApps();
@@ -1889,204 +2071,16 @@
       document.getElementById('topVoiceBtn').classList.toggle('active', state.voiceReply);
       document.getElementById('topVoiceText').textContent = state.voiceReply ? 'Voice: On' : 'Voice: Off';
       document.getElementById('swVoiceReply').classList.toggle('on', state.voiceReply);
-      if (!state.voiceReply && state.avatarState === 'speaking') {
-        setAvatarState('idle');
-      }
+      if (!state.voiceReply && state.avatarState === 'speaking') setAvatarState('idle');
       showToast(state.voiceReply ? 'Local neural voice replies on' : 'Voice replies off');
     }
 
     // =========================================================================
-    // SERENE HOME STAGE (NO PERMANENT TASK GRID)
-    // =========================================================================
-    function renderHome() {
-      const runningCount = state.tasks.filter(t => t.group === 'running').length;
-      document.getElementById('whisperRunningText').textContent = runningCount
-        ? `${runningCount} running quietly`
-        : 'Nothing running right now';
-      document.getElementById('navTasksCount').textContent = String(state.tasks.length);
-
-      const slot = document.getElementById('returnedSlot');
-      if (!state.returnedCard) {
-        slot.innerHTML = '';
-        return;
-      }
-
-      const rc = state.returnedCard;
-      if (rc.type === 'task') {
-        slot.innerHTML = `
-          <div class="returned-card">
-            <div class="returned-top">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span class="dot dot-active"></span>Returned to you · ${esc(rc.source)}</span>
-              <span>${esc(rc.statusLabel)}</span>
-            </div>
-            <div class="returned-title">${esc(rc.title)}</div>
-            <div class="returned-desc">${esc(rc.desc)}</div>
-            <div class="returned-actions">
-              <button class="btn btn-ghost btn-sm" onclick="dismissReturnedCard()">Later</button>
-              <button class="btn btn-primary btn-sm" onclick="openTaskInside('${rc.taskId}')">Dive in →</button>
-            </div>
-          </div>
-        `;
-      } else {
-        slot.innerHTML = `
-          <div class="returned-card">
-            <div class="returned-top">
-              <span>${esc(state.name)}</span>
-              <button class="btn-ghost" style="font-size:12px;padding:1px 6px;border-radius:5px;" onclick="dismissReturnedCard()">Dismiss</button>
-            </div>
-            <div class="returned-desc" style="color:var(--text-primary);">${esc(rc.desc)}</div>
-          </div>
-        `;
-      }
-    }
-
-    function surfaceNextReturningTask() {
-      const candidates = state.tasks.filter(t => t.group === 'attention' || t.group === 'running');
-      if (!candidates.length) {
-        showToast('Everything is caught up');
-        return;
-      }
-      const task = candidates[state.returnDemoCursor % candidates.length];
-      state.returnDemoCursor++;
-      if (task.group === 'running') {
-        task.group = 'attention';
-        task.statusLabel = 'Ready to review';
-        task.line = 'Finished cleanly — ready whenever you want to take a look.';
-      }
-      state.avatarPulseBoost = 1;
-      state.returnedCard = {
-        type: 'task',
-        taskId: task.id,
-        source: task.source,
-        statusLabel: task.statusLabel,
-        title: task.title,
-        desc: task.line
-      };
-      renderHome();
-      if (state.voiceReply) {
-        startVisualVoiceSpeak(`${task.title}. ${task.line}`);
-      }
-    }
-
-    function dismissReturnedCard() {
-      state.returnedCard = null;
-      renderHome();
-    }
-
-    function submitHomeCommand() {
-      const inp = document.getElementById('homeCommandInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      inp.value = '';
-
-      state.avatarPulseBoost = 1;
-      setAvatarState('thinking', `"${text}"`);
-
-      setTimeout(() => {
-        const low = text.toLowerCase();
-        if (low.includes('flight') || low.includes('gmail')) {
-          const newTask = {
-            id: 'task-' + Date.now(),
-            title: 'Flight confirmation found in Gmail',
-            group: 'attention',
-            statusLabel: 'Ready to review',
-            line: 'Departing Friday at 9:20 AM (Confirmation #AX92K).',
-            source: 'Gmail',
-            updated: 'Just now',
-            steps: ['Searched Gmail for flight confirmations', 'Extracted itinerary and confirmation code'],
-            action: {
-              title: 'Save flight details to Memory?',
-              desc: 'Add Friday 9:20 AM departure to your personal notes.',
-              confirmLabel: 'Save',
-              resolved: false
-            },
-            messages: [
-              { role: 'replica', text: 'I found your Friday 9:20 AM flight confirmation in Gmail (#AX92K). Want me to save it to your notes or check return flights too?' }
-            ]
-          };
-          state.tasks.unshift(newTask);
-          state.returnedCard = {
-            type: 'task',
-            taskId: newTask.id,
-            source: 'Gmail',
-            statusLabel: 'Ready to review',
-            title: newTask.title,
-            desc: newTask.line
-          };
-          renderHome();
-          if (state.voiceReply) startVisualVoiceSpeak('I found your Friday 9:20 AM flight confirmation in Gmail.');
-          else setAvatarState('idle');
-        } else {
-          const reply = 'You have 3 unread emails today: Elena shared Thursday\'s sync agenda, Acme reminded you about Invoice #420, and GitHub confirmed PR #142 was merged.';
-          state.history.unshift({ id: 'h-' + Date.now(), title: text, when: 'Just now', snippet: reply });
-          state.returnedCard = { type: 'reply', desc: reply };
-          renderHome();
-          if (state.voiceReply) startVisualVoiceSpeak(reply);
-          else setAvatarState('idle');
-        }
-      }, 700);
-    }
-
-    // =========================================================================
-    // TEMPORARY RUNNING SHEET
-    // =========================================================================
-    function toggleRunningSheet(open) {
-      document.getElementById('runningSheet').classList.toggle('open', open);
-      if (open) renderRunningSheet();
-    }
-
-    function renderRunningSheet() {
-      const items = state.tasks.filter(t => t.group === 'running' || t.group === 'attention');
-      document.getElementById('runningSheetBody').innerHTML = items.map(t => `
-        <div class="sheet-item">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="font-size:13.5px;">${esc(t.title)}</strong>
-            <span class="dot ${t.group === 'running' ? 'dot-pulse' : 'dot-active'}"></span>
-          </div>
-          <div style="font-size:12.5px;color:var(--text-secondary);">${esc(t.line)}</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
-            <span style="font-size:11.5px;color:var(--text-muted);">${esc(t.source)} · ${esc(t.statusLabel)}</span>
-            <button class="btn btn-secondary btn-sm" onclick="toggleRunningSheet(false); openTaskInside('${t.id}');">Dive in →</button>
-          </div>
-        </div>
-      `).join('') || `<div class="quiet-note" style="padding:20px 0;text-align:center;">All quiet right now.</div>`;
-    }
-
-    // =========================================================================
-    // LOCAL VOICE DICTATION
-    // =========================================================================
-    function triggerVoiceDictation(target) {
-      if (state.avatarState === 'listening') {
-        finishDictation(target);
-        return;
-      }
-      setAvatarState('listening', 'Listening locally…');
-      document.getElementById(target === 'home' ? 'homeMicBtn' : 'insideMicBtn').classList.add('active');
-      if (state.listenTimer) clearTimeout(state.listenTimer);
-      state.listenTimer = setTimeout(() => finishDictation(target), 1500);
-    }
-
-    function finishDictation(target) {
-      if (state.listenTimer) clearTimeout(state.listenTimer);
-      state.listenTimer = null;
-      document.getElementById('homeMicBtn').classList.remove('active');
-      document.getElementById('insideMicBtn').classList.remove('active');
-      setAvatarState('idle');
-
-      if (target === 'home') {
-        document.getElementById('homeCommandInput').value = 'Check my Gmail for flight confirmations';
-        submitHomeCommand();
-      } else {
-        document.getElementById('insideTaskInput').value = 'Can you summarize the key takeaway in one sentence?';
-        sendTaskMessage();
-      }
-    }
-
-    // =========================================================================
-    // FOCUSED TASK INSIDE VIEW
+    // FOCUSED TASK / INITIATIVE INSIDE VIEW
     // =========================================================================
     function openTaskInside(taskId) {
       state.activeTaskId = taskId;
+      state.orbitHovering = false;
       navigate('task');
       renderTaskInside();
     }
@@ -2143,17 +2137,15 @@
       const task = state.tasks.find(t => t.id === state.activeTaskId);
       if (!task || !task.action) return;
       task.action.resolved = true;
-      task.action.resultText = approved ? 'Approved and completed' : 'Declined';
+      task.action.resultText = approved ? 'Approved and cleared from orbit' : 'Declined and cleared from orbit';
       task.group = 'done';
       task.statusLabel = approved ? 'Done' : 'Declined';
-      task.line = approved ? 'Completed and archived.' : 'Declined by you.';
-      if (state.returnedCard?.taskId === task.id) state.returnedCard = null;
       task.messages.push({
         role: 'replica',
-        text: approved ? 'Done! I\'ve taken care of that for you.' : 'Got it — canceled and left everything untouched.'
+        text: approved ? 'Done! I\'ve taken care of that and cleared it from your orbit.' : 'Got it — canceled and cleared from orbit.'
       });
       renderTaskInside();
-      showToast(approved ? 'Action approved' : 'Action declined');
+      showToast(approved ? 'Approved & cleared from orbit' : 'Declined & cleared');
     }
 
     function sendTaskMessage() {
@@ -2172,17 +2164,19 @@
         const reply = `Got it — for "${task.title}", I've updated my notes and kept everything on track.`;
         task.messages.push({ role: 'replica', text: reply });
         renderTaskInside();
-        if (state.voiceReply) startVisualVoiceSpeak(reply);
-        else setAvatarState('idle');
+        setAvatarState(state.voiceReply ? 'speaking' : 'idle');
+        if (state.voiceReply) {
+          setTimeout(() => { if (state.avatarState === 'speaking') setAvatarState('idle'); }, 3000);
+        }
       }, 600);
     }
 
     // =========================================================================
-    // FULL TASKS PAGE (via Menu → Tasks)
+    // SECONDARY PAGES (Tasks, Workflows, Apps, Memory, History, Settings)
     // =========================================================================
     function renderAllTasksPage() {
-      const tabs = ['All', 'attention', 'running', 'backlog', 'done'];
-      const labels = { All: 'All', attention: 'Needs Attention', running: 'Running', backlog: 'Backlog', done: 'Done' };
+      const tabs = ['All', 'ready', 'initiative', 'running', 'done'];
+      const labels = { All: 'All', ready: 'Ready', initiative: 'Initiatives', running: 'Running', done: 'Done' };
       document.getElementById('allTasksTabs').innerHTML = tabs.map(t => `
         <button class="stage-tab ${state.tasksPageFilter === t ? 'active' : ''}" onclick="state.tasksPageFilter='${t}'; renderAllTasksPage();">
           ${labels[t]}
@@ -2194,23 +2188,17 @@
         <button class="task-card" onclick="openTaskInside('${task.id}')">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
             <strong style="font-size:14.5px;">${esc(task.title)}</strong>
-            <span class="task-status-tag">
-              <span class="dot ${task.group === 'running' ? 'dot-pulse' : (task.group === 'attention' ? 'dot-active' : 'dot-muted')}"></span>
-              ${esc(task.statusLabel)}
-            </span>
+            <span class="task-status-tag">${esc(task.statusLabel)}</span>
           </div>
           <div style="font-size:13px;color:var(--text-secondary);">${esc(task.line)}</div>
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);padding-top:4px;">
             <span>${esc(task.source)}</span>
-            <span>Dive in →</span>
+            <span>Open →</span>
           </div>
         </button>
-      `).join('') || `<div class="quiet-note" style="grid-column:1/-1;text-align:center;padding:30px 0;">No tasks in this category.</div>`;
+      `).join('') || `<div class="quiet-note" style="grid-column:1/-1;text-align:center;padding:30px 0;">Nothing here right now.</div>`;
     }
 
-    // =========================================================================
-    // WORKFLOWS, APPS, MEMORY, HISTORY, SETTINGS, ONBOARDING
-    // =========================================================================
     function renderWorkflows() {
       document.getElementById('workflowList').innerHTML = state.workflows.map(wf => `
         <div class="workflow-card ${wf.enabled ? '' : 'paused'}">
@@ -2424,17 +2412,16 @@
             <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${esc(h.snippet)}</div>
             <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">${esc(h.when)}</div>
           </div>
-          <button class="btn btn-secondary btn-sm" onclick="bringHistoryToStage('${h.id}')">Bring to stage</button>
+          <button class="btn btn-secondary btn-sm" onclick="bringHistoryToOrbit('${h.id}')">Open</button>
         </div>
       `).join('') || `<div class="quiet-note" style="text-align:center;padding:24px 0;">No matching conversations.</div>`;
     }
 
-    function bringHistoryToStage(id) {
+    function bringHistoryToOrbit(id) {
       const h = state.history.find(x => x.id === id);
       if (!h) return;
-      state.returnedCard = { type: 'reply', desc: `${h.title} — ${h.snippet}` };
       navigate('home');
-      showToast('Restored to Home');
+      showEphemeral(`${h.title} — ${h.snippet}`, false);
     }
 
     function renderSettings() {
@@ -2538,14 +2525,14 @@
     // =========================================================================
     // INIT
     // =========================================================================
-    renderHome();
+    syncOrbitDomNodes();
     renderAllTasksPage();
     renderWorkflows();
     renderApps();
     renderMemory();
     renderHistory();
     renderSettings();
-    requestAnimationFrame(renderAvatarLoop);
+    requestAnimationFrame(frameLoop);
   </script>
 </body>
 </html>
