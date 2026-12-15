@@ -45,6 +45,11 @@ Replica is an **always-on personal digital replica** that lives in a calm, simpl
 - **UI Philosophy:**
   - Simple, abstract, calm, monochrome-first design.
   - Hide internal/technical plumbing: no loud red/yellow alerts, no raw SDK jargon in main chrome, and no internal app folders exposed in Guardrails.
+- **Avatar-First, Sidebar-Free, Spatial Task Stage:**
+  - **No permanent left sidebar:** Open, spacious main canvas with a temporary top menu trigger for secondary views (`Workflows`, `Apps`, `Memory`, `History`, `Settings`).
+  - **Living Replica Avatar centerpiece:** Interactive presence in the center of the main view reacting to idle, listening (local voice STT), thinking/dispatching, and speaking (toggleable local voice TTS).
+  - **Tasks front-and-center on the main stage:** Tasks organized directly in front of the user (*Needs Attention*, *Running*, *Backlog*) rather than hidden in a side drawer.
+  - **Task Inside View:** Clicking any task opens a focused view with Replica right beside the user to inspect progress, approve/decline, and talk specifically about that task, while the main view handles general conversation and bringing back old history on demand.
 - **Continuous Human-Like Stream (No Disposable Chat Threads):**
   - One continuous conversation with Replica (searchable history under the hood), with background tasks/projects dispatched silently and brought back to the user when finished so only the current focus is in view.
 - **Workflows Integrated into Core UI:**
