@@ -611,8 +611,43 @@
     .aperture-head-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       min-width: 0;
+    }
+    .back-to-replica-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+    .back-to-replica-btn:hover {
+      background: var(--bg-hover);
+      border-color: rgba(255, 255, 255, 0.34);
+      transform: translateX(-1px);
+    }
+    .back-to-replica-btn .esc-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .msg-inline-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .aperture-kicker {
       font-family: var(--font-mono);
@@ -2032,7 +2067,7 @@
           action: {
             title: 'Mark Q4 budget summary as reviewed?',
             desc: 'Everything is under forecast. Confirm to archive this item.',
-            confirmLabel: 'Approve & archive',
+            confirmLabel: 'Mark done',
             resolved: false
           },
           messages: [
@@ -2056,7 +2091,7 @@
           action: {
             title: 'Approve draft reply to Jordan?',
             desc: 'Gmail is Read-only; approving queues this draft for your review.',
-            confirmLabel: 'Approve draft',
+            confirmLabel: 'Send draft',
             resolved: false
           },
           messages: [
@@ -2086,7 +2121,7 @@
           action: {
             title: 'Create follow-up task in Linear?',
             desc: 'Log "Pay Acme Invoice #4092 ($420)" due tomorrow in your Finance board.',
-            confirmLabel: 'Approve & log',
+            confirmLabel: 'Add to Linear',
             resolved: false
           },
           messages: [
@@ -3059,7 +3094,7 @@
             ['Next Step', 'Save comparison to Personal Notes']
           ],
           steps: ['Collected 3 vendor quotes from Gmail', 'Normalizing annual pricing tiers…'],
-          action: { title: 'Save comparison to Memory?', desc: 'Summary shows $3,400/yr savings with Northstar.', confirmLabel: 'Save summary', resolved: false },
+          action: { title: 'Save to notes?', desc: 'Summary shows $3,400/yr savings with Northstar.', confirmLabel: 'Mark done', resolved: false },
           messages: [{ role: 'replica', text: 'Comparing your Q1 vendor quotes now.' }]
         };
         state.tasks.unshift(demoTask);
@@ -3330,10 +3365,10 @@
       const isReady = task.group === 'ready';
       const kickerClass = isRunning ? 'is-running' : (isInit ? 'is-proactive' : 'is-ready');
       const kickerLabel = isRunning
-        ? `<span class="dot dot-pulse"></span>ACTIVE CURRENT · ${Math.round(task.progress || 42)}% · ${esc(task.source)}`
+        ? `<span class="dot dot-pulse"></span>WORKING · ${Math.round(task.progress || 42)}% · ${esc(task.source)}`
         : (isInit
-          ? `✦ PROACTIVE INITIATIVE · ${esc(task.source)}`
-          : `<span class="dot dot-active"></span>READY FOR REVIEW · ${esc(task.source)}`);
+          ? `✦ REPLICA NOTICED · ${esc(task.source)}`
+          : `<span class="dot dot-active"></span>READY · ${esc(task.source)}`);
 
       let artifactHtml = '';
       if (isRunning) {
@@ -3359,12 +3394,12 @@
         artifactHtml = `
           <p class="aperture-prose">${esc(task.line)}</p>
           <table class="artifact-table">
-            <thead><tr><th>Signal</th><th>Detail</th></tr></thead>
+            <thead><tr><th>Detail</th><th>Value</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
           <div class="progress-card" id="apertureTraceCard">
             <button class="progress-head" onclick="document.getElementById('apertureTraceCard').classList.toggle('open')">
-              <span>What Replica did so far (${task.steps.length} steps)</span>
+              <span>Steps Replica took (${task.steps.length})</span>
               <span style="font-size:12px;color:var(--text-muted);">Expand ▸</span>
             </button>
             <div class="progress-steps">${task.steps.map(s => `<div>· ${esc(s)}</div>`).join('')}</div>
@@ -3372,28 +3407,43 @@
         `;
       }
 
-      const msgsHtml = task.messages.map(m => m.role === 'user'
-        ? `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`
-        : `<div class="msg-replica"><div>${esc(m.text)}</div></div>`
-      ).join('');
+      const msgsHtml = task.messages.map(m => {
+        if (m.role === 'user') {
+          return `<div class="msg-user"><div class="msg-user-bubble">${esc(m.text)}</div></div>`;
+        }
+        return `
+          <div class="msg-replica">
+            <div>${esc(m.text)}</div>
+            ${m.suggestRerun && !isRunning ? `
+              <div class="msg-inline-cta">
+                <button class="btn btn-primary btn-sm" onclick="sendTaskBackToWork('${task.id}')">Send back to work</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
 
       const placeholder = isRunning
-        ? 'Steer this task mid-flight (e.g. "Also check Outlook drafts")…'
-        : 'Add follow-up context to send back into Replica’s active loop…';
-      const sendLabel = isRunning ? 'Steer' : 'Send back';
+        ? 'Ask about progress or add instructions…'
+        : 'Ask a question or talk through changes…';
+
+      const primaryLabel = task.action?.confirmLabel || (isInit ? 'Send draft' : 'Mark done');
 
       sheet.innerHTML = `
         <div class="aperture-head-bar">
           <div class="aperture-head">
             <div class="aperture-head-left">
-              <button class="btn btn-secondary btn-sm" onclick="closeAperture()" title="Return to Home (Esc)">← Back</button>
+              <button class="back-to-replica-btn" onclick="closeAperture()" title="Return to Replica (Esc)">
+                <span>← Back to Replica</span>
+                <span class="esc-hint">Esc</span>
+              </button>
               <div style="min-width:0;">
                 <div class="aperture-kicker ${kickerClass}">${kickerLabel}</div>
                 <h2 class="aperture-title">${esc(task.title)}</h2>
               </div>
             </div>
             <div class="aperture-head-right">
-              ${remaining.length ? `<button class="btn btn-secondary btn-sm" onclick="openNextReady()">Next ready (${remaining.length}) →</button>` : ''}
+              ${remaining.length ? `<button class="btn btn-secondary btn-sm" onclick="openNextReady()">Next (${remaining.length}) →</button>` : ''}
               <div class="mini-avatar-wrap">
                 <canvas class="mini-avatar-canvas" id="apertureMiniOrbCanvas" width="56" height="56"></canvas>
                 <span style="font-size:12px;color:var(--text-secondary);">${esc(state.name)}</span>
@@ -3407,31 +3457,25 @@
             ${artifactHtml}
 
             <div class="aperture-action-card">
-              ${task.action && !isRunning ? `
-                <div>
-                  <div class="calm-card-title">${esc(task.action.title)}</div>
-                  <div class="calm-card-desc" style="margin-top:4px;">${esc(task.action.desc)}</div>
-                </div>
-              ` : ''}
               <div class="aperture-actions">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                   ${isRunning ? `
                     <button class="btn btn-primary btn-sm" onclick="crystallizeFromAperture('${task.id}')">⚡ Finish now</button>
-                    <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Cancel task</button>
+                    <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Stop task</button>
                   ` : `
-                    <button class="btn btn-primary btn-sm" onclick="approveFromAperture('${task.id}')">✓ ${esc(task.action?.confirmLabel || 'Approve & archive')}</button>
-                    <button class="btn btn-secondary btn-sm" onclick="dismissFromAperture('${task.id}')">Later</button>
+                    <button class="btn btn-primary btn-sm" onclick="approveFromAperture('${task.id}')">✓ ${esc(primaryLabel)}</button>
+                    <button class="btn btn-secondary btn-sm" onclick="sendTaskBackToWork('${task.id}')">Send back to work</button>
+                    <button class="btn btn-ghost btn-sm" onclick="dismissFromAperture('${task.id}')">Dismiss</button>
                   `}
                 </div>
-                <span class="quiet-note">Engine · ${esc(ENGINES[state.engine].name)}</span>
               </div>
             </div>
           </div>
 
           <div class="aperture-chat-pane">
             <div class="aperture-chat-head">
-              <span class="aperture-chat-label">Task Conversation</span>
-              <span class="quiet-note">${isRunning ? 'Steer mid-flight' : 'Follow up to send back into loop'}</span>
+              <span class="aperture-chat-label">Chat with ${esc(state.name)}</span>
+              <span class="quiet-note">${isRunning ? 'Running now' : 'Discuss in depth'}</span>
             </div>
             <div class="aperture-chat-scroll" id="apertureScroll">
               ${msgsHtml}
@@ -3444,7 +3488,7 @@
                   placeholder="${placeholder}"
                   onkeydown="if(event.key==='Enter') sendApertureMessage()"
                 />
-                <button class="btn btn-primary btn-sm" style="border-radius:99px;" onclick="sendApertureMessage()">${sendLabel}</button>
+                <button class="btn btn-primary btn-sm" style="border-radius:99px;" onclick="sendApertureMessage()">Send</button>
               </div>
             </div>
           </div>
@@ -3476,7 +3520,7 @@
       if (draftEl) task.draft = draftEl.value;
       if (task.action) {
         task.action.resolved = true;
-        task.action.resultText = 'Approved & archived';
+        task.action.resultText = 'Completed';
       }
       task.group = 'done';
       task.inQueue = false;
@@ -3495,7 +3539,7 @@
         state.avatarPulseBoost = 0.85;
         renderReadyQueue();
         if (state.view === 'tasks') renderAllTasksPage();
-        showToast(`Approved "${task.title}"`);
+        showToast(`Done: "${task.title}"`);
       }, 140);
     }
 
@@ -3504,14 +3548,64 @@
       if (!task) return;
       if (task.group === 'running') {
         task.group = 'done';
-        task.statusLabel = 'Canceled';
+        task.statusLabel = 'Stopped';
       } else {
         task.inQueue = false;
       }
       closeAperture();
       renderReadyQueue();
       if (state.view === 'tasks') renderAllTasksPage();
-      showToast(task.group === 'done' ? 'Task canceled' : 'Deferred for later');
+      showToast(task.group === 'done' ? 'Task stopped' : 'Dismissed');
+    }
+
+    function sendTaskBackToWork(id, noteOverride) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      const note = noteOverride || task._pendingNote || 'Applying your latest feedback';
+      task.group = 'running';
+      task.inQueue = false;
+      task.statusLabel = 'Working';
+      task.progress = 28;
+      task.line = `Working on: "${note}"`;
+      task.steps.push(`Sent back to work: "${note}"`);
+      task.messages.forEach(m => { if (m.suggestRerun) m.suggestRerun = false; });
+      if (task.action && !task.action.resolved) task.actionPaused = true;
+      state.freshItemId = task.id;
+      playPing('working');
+      closeAperture();
+      renderReadyQueue();
+      requestAnimationFrame(() => launchOrbTransfer('toOrb', task.id, 'indigo'));
+      showToast(`Sent "${task.title}" back to work`);
+
+      // Complete realistic round-trip back into Ready
+      if (task._reworkTimer) clearTimeout(task._reworkTimer);
+      task._reworkTimer = setTimeout(() => {
+        if (task.group !== 'running') return;
+        task.group = 'ready';
+        task.inQueue = true;
+        task.statusLabel = 'Ready for review';
+        task.progress = 100;
+        task.badge = 'Updated';
+        task.line = `Updated with your note: "${note}"`;
+        task.table = [
+          ['Updated based on', note],
+          ['Source', task.source],
+          ['Status', 'Ready for your review']
+        ];
+        task.steps.push('Finished updating — ready for your review');
+        task.actionPaused = false;
+        task.messages.push({
+          role: 'replica',
+          text: `All updated with "${note}". Take a look whenever you're ready.`
+        });
+        state.freshItemId = task.id;
+        state.avatarPulseBoost = 1;
+        renderReadyQueue();
+        playPing('ready');
+        if (state.view === 'home') requestAnimationFrame(() => launchOrbTransfer('fromOrb', task.id, 'emerald'));
+        if (state.activeTaskId === task.id && document.getElementById('apertureOverlay').classList.contains('open')) renderAperture();
+        showToast(`"${task.title}" is ready`);
+      }, 6500);
     }
 
     function sendApertureMessage() {
@@ -3523,63 +3617,38 @@
 
       inp.value = '';
       task.messages.push({ role: 'user', text });
+      renderAperture();
 
-      const wasWaitingOnUser = task.group === 'ready' || task.group === 'initiative';
-      if (wasWaitingOnUser) {
-        // Re-liquefy cleanly back into a Running Current!
-        task.group = 'running';
-        task.inQueue = false;
-        task.statusLabel = 'Working';
-        task.progress = 28;
-        task.line = `Updating: "${text}"`;
-        task.steps.push(`Added your context: "${text}" — resuming work…`);
-        if (task.action && !task.action.resolved) task.actionPaused = true;
-        state.freshItemId = task.id;
-        playPing('working');
-        closeAperture();
-        renderReadyQueue();
-        requestAnimationFrame(() => launchOrbTransfer('toOrb', task.id, 'indigo'));
-        showToast(`Sent "${task.title}" back into the loop`);
+      const isRunning = task.group === 'running';
+      const low = text.toLowerCase();
+      const looksLikeQuestion = text.endsWith('?') || /^(why|what|how|when|who|where|which|can you explain|tell me)\b/.test(low);
+      const looksLikeChange = /(change|update|add|include|rewrite|make it|adjust|redo|check|also|fix|mention|shorter|longer|tone|instead)/.test(low);
 
-        // Realistic round-trip back into a crystallized Ready Specimen
-        if (task._reworkTimer) clearTimeout(task._reworkTimer);
-        task._reworkTimer = setTimeout(() => {
-          if (task.group !== 'running') return;
-          task.group = 'ready';
-          task.inQueue = true;
-          task.statusLabel = 'Ready for review';
-          task.progress = 100;
-          task.badge = 'Updated';
-          task.line = `Updated with your note: "${text}" — ready for review.`;
-          task.table = [
-            ['Latest Context', text],
-            ['Engine', ENGINES[state.engine].name],
-            ['Status', 'Ready for final sign-off']
-          ];
-          task.steps.push('Completed revision — crystallized for review');
-          task.actionPaused = false;
+      setAvatarState('thinking', 'Thinking…');
+      setTimeout(() => {
+        if (isRunning) {
+          task.steps.push(`Added note mid-run: "${text}"`);
+          task.line = `Incorporating: "${text}"`;
+          task.messages.push({ role: 'replica', text: `Got it — I've folded "${text}" into the active run right now.` });
+        } else if (looksLikeQuestion && !looksLikeChange) {
           task.messages.push({
             role: 'replica',
-            text: `All updated with your note ("${text}"). It's back on the stage for your review.`
+            text: `Good question — based on ${task.source}, ${task.line} Let me know if you want to dig into any part of it or make changes.`
           });
-          state.freshItemId = task.id;
-          state.avatarPulseBoost = 1;
-          renderReadyQueue();
-          playPing('ready');
-          if (state.view === 'home') requestAnimationFrame(() => launchOrbTransfer('fromOrb', task.id, 'emerald'));
-          if (state.activeTaskId === task.id && document.getElementById('apertureOverlay').classList.contains('open')) renderAperture();
-          showToast(`"${task.title}" is back for review`);
-        }, 6500);
-        return;
-      }
-
-      // Already running: steer mid-flight inside the Aperture
-      task.steps.push(`Steered mid-flight: "${text}"`);
-      task.line = `Incorporating: "${text}"`;
-      task.messages.push({ role: 'replica', text: `Got it — steering "${task.title}" with "${text}" right now.` });
-      playPing('working');
-      renderAperture();
-      renderReadyQueue();
+        } else {
+          task._pendingNote = text;
+          task.messages.push({
+            role: 'replica',
+            text: `Makes sense — I can update "${task.title}" with "${text}". Want me to send it back to work now, or keep talking it through?`,
+            suggestRerun: true
+          });
+        }
+        setAvatarState('idle');
+        if (state.activeTaskId === task.id && document.getElementById('apertureOverlay').classList.contains('open')) {
+          renderAperture();
+        }
+        renderReadyQueue();
+      }, 480);
     }
 
     // =========================================================================
