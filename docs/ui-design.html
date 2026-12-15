@@ -286,12 +286,22 @@
     .tuck-seg strong { color: var(--text-primary); font-weight: 600; font-family: var(--font-mono); font-size: 11.5px; }
     .tuck-sep { color: var(--text-muted); opacity: 0.45; }
 
-    /* Floating Right-Edge Glass Shelf (pure overlay — zero impact on Orb position) */
+    /* Full-stage Kinetic FX Canvas (Orb <-> Capsule light comets & shockwaves) */
+    .fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Floating Right-Edge Precision Capsule Rail (frameless, zero layout shift) */
     .ready-shelf-host {
       position: absolute;
       right: 24px;
       top: 50%;
-      width: 318px;
+      width: 332px;
       z-index: 24;
       opacity: 0;
       pointer-events: none;
@@ -308,34 +318,23 @@
 
     .ready-shelf {
       width: 100%;
-      max-height: calc(100vh - 122px);
-      background: rgba(16, 18, 23, 0.8);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(24px);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.52);
+      max-height: calc(100vh - 116px);
       display: flex;
       flex-direction: column;
+      gap: 8px;
       overflow: hidden;
     }
     .ready-shelf-head {
-      padding: 12px 13px 10px 15px;
+      padding: 6px 8px 6px 10px;
+      border-radius: 99px;
+      background: rgba(16, 18, 24, 0.72);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
-    }
-    .ready-shelf-title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: -0.005em;
-      min-width: 0;
     }
     .shelf-summary-pills {
       display: inline-flex;
@@ -348,17 +347,17 @@
       align-items: center;
       gap: 5px;
       font-size: 11.5px;
+      font-weight: 500;
       color: var(--text-secondary);
       padding: 2px 8px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
     }
     .shelf-pill-stat.is-ready { color: var(--text-primary); }
     .shelf-icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -370,10 +369,10 @@
 
     .ready-list {
       overflow-y: auto;
-      padding: 8px;
+      padding: 2px 2px 6px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       overscroll-behavior: contain;
     }
 
@@ -381,72 +380,166 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 6px 2px;
+      padding: 4px 8px 0;
       font-size: 10.5px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
     }
-    .shelf-section-label:first-child { padding-top: 2px; }
     .shelf-divider {
       height: 1px;
-      background: var(--border-subtle);
-      margin: 5px 4px 2px;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+      margin: 2px 8px;
     }
 
-    /* Ready / Proactive Item (crisp, elevated, actionable) */
+    /* Sculpted Interactive Glass Capsule (Ready / Proactive) */
     .ready-item {
+      --mx: 50%;
+      --my: 50%;
       width: 100%;
       text-align: left;
-      background: rgba(24, 27, 34, 0.74);
-      border: 1px solid var(--border-default);
-      border-radius: var(--radius-lg);
-      padding: 11px 12px;
+      background:
+        radial-gradient(220px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.065), transparent 65%),
+        rgba(18, 21, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 15px;
+      padding: 12px 13px 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
       transition:
-        background 0.16s ease,
-        border-color 0.16s ease,
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
         opacity 0.2s ease;
     }
+    /* Semantic luminous left hairline */
+    .ready-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #6fd1a6, #499b77);
+      box-shadow: 0 0 12px rgba(95, 179, 142, 0.55);
+      opacity: 0.9;
+    }
+    .ready-item.is-initiative::before {
+      background: linear-gradient(180deg, #989ef8, #666be0);
+      box-shadow: 0 0 12px rgba(102, 107, 224, 0.65);
+    }
     .ready-item:hover {
-      background: rgba(32, 36, 46, 0.94);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      transform: translateY(-2px);
     }
     .ready-item:active {
       transform: scale(0.99);
     }
-    .ready-item.fresh {
-      border-color: var(--accent-border);
-      animation: shelfCardIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Out-of-this-world Arrival Glow Sweep */
+    .ready-item.just-arrived {
+      border-color: rgba(111, 209, 166, 0.65);
+      box-shadow: 0 0 0 1px rgba(111, 209, 166, 0.28), 0 14px 38px rgba(95, 179, 142, 0.24);
+      animation: capsuleArrive 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ready-item.is-initiative.just-arrived {
+      border-color: rgba(138, 144, 246, 0.72);
+      box-shadow: 0 0 0 1px rgba(138, 144, 246, 0.32), 0 14px 38px rgba(102, 107, 224, 0.28);
+    }
+    .ready-item.just-arrived::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      transform: translateX(-120%);
+      animation: arrivalSheen 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
     }
     .ready-item.leaving {
       opacity: 0;
-      transform: translateX(18px) scale(0.97);
+      transform: translateX(22px) scale(0.96);
       pointer-events: none;
     }
 
-    /* Working / Running Item (calmer, recessed, alive shimmer edge) */
+    /* Working / In-the-Loop Live Telemetry Capsule */
     .ready-item.is-working {
-      background: rgba(16, 18, 24, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.065);
-      padding: 10px 12px 12px;
+      background:
+        radial-gradient(200px circle at var(--mx) var(--my), rgba(118, 124, 238, 0.08), transparent 65%),
+        rgba(14, 16, 22, 0.72);
+      border: 1px solid rgba(118, 124, 238, 0.18);
+      padding: 11px 12px 13px 13px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
     }
+    .ready-item.is-working::before { display: none; }
     .ready-item.is-working:hover {
-      background: rgba(24, 27, 35, 0.84);
-      border-color: var(--border-default);
+      border-color: rgba(138, 144, 246, 0.38);
     }
-    .ready-item.is-working .ready-item-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: #dde0e8;
+    .ready-item.is-working.just-arrived {
+      border-color: rgba(138, 144, 246, 0.6);
+      box-shadow: 0 0 24px rgba(102, 107, 224, 0.22);
+    }
+
+    .working-body {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .telemetry-ring {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .telemetry-ring svg {
+      width: 34px;
+      height: 34px;
+      transform: rotate(-90deg);
+    }
+    .telemetry-ring .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 2.6;
+    }
+    .telemetry-ring .ring-fill {
+      fill: none;
+      stroke: #8c92f4;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .telemetry-pct {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: #c8ccf7;
+    }
+    .working-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .working-step-live {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .working-progress-bar {
       position: absolute;
@@ -462,19 +555,19 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(132, 138, 240, 0.65), transparent);
-      animation: workSlide 2.1s ease-in-out infinite;
+      width: 44%;
+      background: linear-gradient(90deg, transparent, rgba(142, 148, 248, 0.8), transparent);
+      animation: workSlide 1.8s ease-in-out infinite;
     }
 
     .ready-item-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       font-size: 11px;
       color: var(--text-muted);
-      min-height: 18px;
+      min-height: 20px;
     }
     .ready-item-tag {
       display: inline-flex;
@@ -484,28 +577,71 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-weight: 500;
     }
     .ready-item-tag.initiative { color: #b7bbf4; }
-    .ready-item-tag.ready { color: var(--text-secondary); }
-    .ready-item-tag.working { color: #9fa6cf; }
+    .ready-item-tag.ready { color: #8ad6b4; }
+    .ready-item-tag.working { color: #a7adf0; }
 
-    .ready-later-btn {
-      font-size: 11px;
+    .capsule-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 500;
-      color: var(--text-muted);
-      padding: 2px 7px;
-      border-radius: 6px;
-      opacity: 0.45;
-      transition: opacity 0.14s, background 0.14s, color 0.14s;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
       flex-shrink: 0;
     }
-    .ready-item:hover .ready-later-btn,
-    .ready-later-btn:focus-visible {
-      opacity: 1;
+    .capsule-badge.new-ping {
+      background: rgba(95, 179, 142, 0.16);
+      border-color: rgba(95, 179, 142, 0.42);
+      color: #9fe6c6;
     }
-    .ready-later-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
+    .ready-item.is-initiative .capsule-badge.new-ping {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #cfd3fb;
+    }
+
+    .capsule-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .capsule-quick-btn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .capsule-quick-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
       color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+    .capsule-quick-btn.approve {
+      color: #9be0c1;
+      background: rgba(95, 179, 142, 0.12);
+      border-color: rgba(95, 179, 142, 0.25);
+    }
+    .capsule-quick-btn.approve:hover {
+      background: rgba(95, 179, 142, 0.24);
+      border-color: rgba(95, 179, 142, 0.52);
+      color: #d6f7e7;
+    }
+    .capsule-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 3px;
     }
 
     .ready-item-row {
@@ -519,12 +655,12 @@
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.01em;
-      line-height: 1.35;
+      line-height: 1.32;
     }
     .ready-item-arrow {
       font-size: 12px;
       color: var(--text-muted);
-      opacity: 0.35;
+      opacity: 0.4;
       transition: opacity 0.16s, transform 0.16s, color 0.16s;
       flex-shrink: 0;
     }
@@ -1059,7 +1195,15 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes shelfCardIn { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes capsuleArrive {
+      0% { opacity: 0; transform: translateX(-16px) scale(0.94); }
+      65% { opacity: 1; transform: translateX(2px) scale(1.015); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes arrivalSheen {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
     @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
@@ -1107,8 +1251,14 @@
       </div>
 
       <div class="topbar-right">
-        <button class="pill-btn" onclick="triggerDemoInitiative()" title="Add a proactive item from Replica into the Ready Shelf">
+        <button class="pill-btn" onclick="triggerDemoFinish()" title="Watch a Working task complete and launch from the Orb into Ready">
+          <span>⚡ Demo: Finish task</span>
+        </button>
+        <button class="pill-btn" onclick="triggerDemoInitiative()" title="Add a proactive item from Replica into the Ready rail">
           <span>✦ Demo: Replica initiates</span>
+        </button>
+        <button class="pill-btn active" id="topSoundBtn" onclick="toggleSoundPings()" title="Toggle subtle synthesized arrival chimes">
+          <span id="topSoundText">Pings: On</span>
         </button>
         <button class="pill-btn" onclick="cycleMode()" title="Preview deployment mode">
           <span class="dot dot-active"></span>
@@ -1181,6 +1331,9 @@
            =============================================================== -->
       <section class="view active" id="view-home">
         <div class="home-stage" id="homeStage">
+          <!-- Full-stage Kinetic FX Canvas (Orb <-> Capsule light comets & shockwaves) -->
+          <canvas class="fx-canvas" id="fxCanvas"></canvas>
+
           <!-- Serene tucked pill (appears only when user tucks the floating shelf) -->
           <button class="ready-tuck-pill" id="readyTuckPill" onclick="toggleShelfCollapsed(false)" title="Show Ready and Working tasks"></button>
 
@@ -1683,6 +1836,7 @@
       engine: 'claude',
       model: 'Claude Sonnet 4.6',
       voiceReply: false,
+      soundPings: true,
       localStt: true,
       startWithWindows: true,
       silentTray: true,
@@ -1717,6 +1871,7 @@
           group: 'ready',
           inQueue: true,
           statusLabel: 'Ready for review',
+          badge: '4.2% under',
           line: 'Spend is tracking 4.2% under budget ($18,400 remaining).',
           source: 'Outlook',
           steps: [
@@ -1736,10 +1891,11 @@
         },
         {
           id: 'task-2',
-          title: 'Follow up with Jordan (4d)',
+          title: 'Follow up with Jordan',
           group: 'initiative',
           inQueue: true,
           statusLabel: '✦ Replica noticed',
+          badge: '4d silent',
           line: 'Jordan emailed 4 days ago about the Q1 roadmap and hasn\'t received a reply.',
           source: 'Gmail',
           steps: [
@@ -1762,7 +1918,8 @@
           group: 'ready',
           inQueue: true,
           statusLabel: 'Ready for review',
-          line: 'Due tomorrow · Waiting for your OK before logging in Linear.',
+          badge: 'Due tomorrow',
+          line: 'Waiting for your OK before logging in Linear.',
           source: 'Gmail',
           steps: [
             'Found Invoice #4092 from billing@acme.example in Gmail',
@@ -1784,14 +1941,21 @@
           title: 'API auth refactor',
           group: 'running',
           inQueue: false,
-          statusLabel: 'Running',
-          line: 'Editing middleware & running 18 local tests via Codex…',
+          statusLabel: 'Working',
+          progress: 78,
+          line: 'Running unit test suite (14/18 passed)…',
           source: 'via Codex',
           steps: [
             'Delegated refactor to OpenAI Codex in isolated workspace',
             'Updated token refresh middleware in src/auth/',
             'Running unit test suite (14/18 passed so far)…'
           ],
+          action: {
+            title: 'Review & merge auth middleware diff?',
+            desc: 'All 18 local tests passed. Ready for your final sign-off.',
+            confirmLabel: 'Approve diff',
+            resolved: false
+          },
           messages: [
             { role: 'replica', text: 'I handed the auth middleware refactor to Codex so it doesn\'t block us. It\'s running local tests now.' }
           ]
@@ -1801,8 +1965,9 @@
           title: 'Weekly inbox scan',
           group: 'running',
           inQueue: false,
-          statusLabel: 'Running',
-          line: 'Reading Outlook & Gmail for unanswered follow-ups…',
+          statusLabel: 'Working',
+          progress: 54,
+          line: 'Scanning Outlook Inbox for unanswered threads…',
           source: 'Gmail + Outlook',
           steps: [
             'Checked 14 recent threads in Gmail',
@@ -2145,6 +2310,229 @@
       drawGyroHalf(true);
     }
 
+    // =========================================================================
+    // SYNTHESIZED ACOUSTIC PINGS (PURE WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPing(kind) {
+      if (!state.soundPings) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const tone = (freq, start, dur, vol, type = 'sine') => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      };
+
+      if (kind === 'ready') {
+        // Luminous ascending crystalline arrival ping (E5 -> B5 + airy shimmer)
+        tone(659.25, 0.00, 0.36, 0.065, 'sine');
+        tone(987.77, 0.08, 0.52, 0.075, 'sine');
+        tone(1975.5, 0.10, 0.34, 0.018, 'triangle');
+      } else if (kind === 'initiative') {
+        // Gentle curious bell chord (D5 -> A5 -> F#6 whisper)
+        tone(587.33, 0.00, 0.34, 0.055, 'sine');
+        tone(880.00, 0.09, 0.48, 0.065, 'sine');
+        tone(1479.98, 0.17, 0.42, 0.022, 'sine');
+      } else if (kind === 'working') {
+        // Tactile warm pulse-whoosh entering the loop (A3 -> E4)
+        tone(220.00, 0.00, 0.24, 0.055, 'triangle');
+        tone(329.63, 0.06, 0.30, 0.05, 'sine');
+      } else if (kind === 'done') {
+        // Satisfying resonant completion bloom (C5 -> G5 -> C6)
+        tone(523.25, 0.00, 0.28, 0.055, 'sine');
+        tone(783.99, 0.06, 0.36, 0.06, 'sine');
+        tone(1046.50, 0.12, 0.50, 0.065, 'sine');
+      }
+    }
+
+    function toggleSoundPings() {
+      state.soundPings = !state.soundPings;
+      document.getElementById('topSoundBtn').classList.toggle('active', state.soundPings);
+      document.getElementById('topSoundText').textContent = state.soundPings ? 'Pings: On' : 'Pings: Off';
+      if (state.soundPings) playPing('ready');
+      showToast(state.soundPings ? 'Acoustic pings enabled' : 'Acoustic pings muted');
+    }
+
+    // =========================================================================
+    // KINETIC FX ENGINE: ORB <-> CAPSULE LIGHT COMETS & ARRIVAL SHOCKWAVES
+    // =========================================================================
+    const fxComets = [];
+    const fxRings = [];
+    const fxSparks = [];
+
+    function getStagePoint(el) {
+      const stage = document.getElementById('homeStage');
+      if (!stage || !el) return null;
+      const sr = stage.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      return { x: er.left - sr.left + er.width / 2, y: er.top - sr.top + er.height / 2 };
+    }
+
+    function launchOrbTransfer(direction, targetId, palette) {
+      if (state.view !== 'home') return;
+      const stage = document.getElementById('homeStage');
+      const orbEl = document.getElementById('mainOrbBtn');
+      if (!stage || !orbEl) return;
+
+      const orbPt = getStagePoint(orbEl);
+      const cardEl = targetId ? document.querySelector(`[data-ready-id="${targetId}"]`) : null;
+      const pillEl = document.getElementById('readyTuckPill');
+      const dockEl = document.querySelector('#view-home .command-pill');
+
+      let targetPt = cardEl ? getStagePoint(cardEl) : (state.shelfCollapsed && pillEl ? getStagePoint(pillEl) : null);
+      if (!targetPt) {
+        const sr = stage.getBoundingClientRect();
+        targetPt = { x: sr.width - 180, y: sr.height * 0.36 };
+      }
+
+      const start = direction === 'fromOrb' ? orbPt : (direction === 'fromDock' && dockEl ? getStagePoint(dockEl) : targetPt);
+      const end = direction === 'fromOrb' ? targetPt : orbPt;
+      const ctrl = {
+        x: (start.x + end.x) / 2,
+        y: Math.min(start.y, end.y) - 74
+      };
+
+      const color = palette === 'emerald' ? '111, 209, 166' : '142, 148, 248';
+      fxComets.push({
+        start, end, ctrl, color,
+        t: 0,
+        dur: 0.44,
+        trail: [],
+        onArrive: () => {
+          fxRings.push({ x: end.x, y: end.y, r: 8, maxR: 72, alpha: 0.85, color });
+          for (let i = 0; i < 14; i++) {
+            const ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
+            const spd = 1.4 + Math.random() * 2.8;
+            fxSparks.push({ x: end.x, y: end.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color });
+          }
+          state.avatarPulseBoost = Math.max(state.avatarPulseBoost, 0.95);
+        }
+      });
+    }
+
+    function launchCompletionBurst(el) {
+      const pt = getStagePoint(el);
+      if (!pt) return;
+      const color = '111, 209, 166';
+      fxRings.push({ x: pt.x, y: pt.y, r: 10, maxR: 84, alpha: 0.9, color });
+      for (let i = 0; i < 18; i++) {
+        const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.25;
+        const spd = 1.6 + Math.random() * 3.2;
+        fxSparks.push({ x: pt.x, y: pt.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color });
+      }
+    }
+
+    function stepFxCanvas() {
+      const canvas = document.getElementById('fxCanvas');
+      const stage = document.getElementById('homeStage');
+      if (!canvas || !stage) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.floor(stage.clientWidth * dpr);
+      const ch = Math.floor(stage.clientHeight * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+      if (!fxComets.length && !fxRings.length && !fxSparks.length) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Update & draw comets
+      for (let i = fxComets.length - 1; i >= 0; i--) {
+        const c = fxComets[i];
+        c.t += 0.016 / c.dur;
+        const u = Math.min(1, c.t);
+        const ease = 1 - Math.pow(1 - u, 3);
+        const x = (1 - ease) * (1 - ease) * c.start.x + 2 * (1 - ease) * ease * c.ctrl.x + ease * ease * c.end.x;
+        const y = (1 - ease) * (1 - ease) * c.start.y + 2 * (1 - ease) * ease * c.ctrl.y + ease * ease * c.end.y;
+        c.trail.push({ x, y });
+        if (c.trail.length > 16) c.trail.shift();
+
+        // Trail
+        for (let k = 1; k < c.trail.length; k++) {
+          const frac = k / c.trail.length;
+          ctx.strokeStyle = `rgba(${c.color}, ${(frac * 0.72).toFixed(3)})`;
+          ctx.lineWidth = 1.2 + frac * 3.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(c.trail[k - 1].x, c.trail[k - 1].y);
+          ctx.lineTo(c.trail[k].x, c.trail[k].y);
+          ctx.stroke();
+        }
+
+        // Luminous head
+        const hg = ctx.createRadialGradient(x, y, 0.5, x, y, 14);
+        hg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        hg.addColorStop(0.4, `rgba(${c.color}, 0.75)`);
+        hg.addColorStop(1, `rgba(${c.color}, 0)`);
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.arc(x, y, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (c.t >= 1) {
+          if (c.onArrive) c.onArrive();
+          fxComets.splice(i, 1);
+        }
+      }
+
+      // Update & draw shockwave rings
+      for (let i = fxRings.length - 1; i >= 0; i--) {
+        const r = fxRings[i];
+        r.r += (r.maxR - r.r) * 0.14;
+        r.alpha *= 0.89;
+        ctx.strokeStyle = `rgba(${r.color}, ${r.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+        ctx.stroke();
+        if (r.alpha < 0.03) fxRings.splice(i, 1);
+      }
+
+      // Update & draw sparks
+      for (let i = fxSparks.length - 1; i >= 0; i--) {
+        const p = fxSparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.life -= 0.032;
+        if (p.life <= 0) { fxSparks.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(${p.color}, ${(p.life * 0.85).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.4 + p.life * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
     function frameLoop() {
       animTime += 0.016;
       if (state.avatarPulseBoost > 0) state.avatarPulseBoost = Math.max(0, state.avatarPulseBoost - 0.025);
@@ -2157,6 +2545,7 @@
       if (mainCanvas) drawVolumetricOrb(mainCanvas, true);
       const miniCanvas = document.getElementById('miniAvatarCanvas');
       if (miniCanvas && state.view === 'task') drawVolumetricOrb(miniCanvas, false);
+      stepFxCanvas();
 
       requestAnimationFrame(frameLoop);
     }
@@ -2231,14 +2620,16 @@
       const readyCardsHtml = ready.map(item => {
         const isInit = item.group === 'initiative';
         const isFresh = state.freshItemId === item.id;
+        const canQuickApprove = item.action && !item.action.resolved;
         return `
           <div
-            class="ready-item ${isFresh ? 'fresh' : ''}"
+            class="ready-item ${isInit ? 'is-initiative' : ''} ${isFresh ? 'just-arrived' : ''}"
             data-ready-id="${item.id}"
             role="button"
             tabindex="0"
             onclick="openTaskInside('${item.id}')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+            onmousemove="trackCapsuleSheen(event, this)"
             onmouseenter="previewReadyHover('${item.id}')"
             onmouseleave="clearReadyHover()"
           >
@@ -2247,42 +2638,67 @@
                 ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready</span>'}
                 <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
               </span>
-              <button class="ready-later-btn" title="Defer for later" onclick="event.stopPropagation(); deferQueueItem('${item.id}', this)">Later</button>
+              ${isFresh
+                ? `<span class="capsule-badge new-ping">NEW</span>`
+                : (item.badge ? `<span class="capsule-badge">${esc(item.badge)}</span>` : '')}
             </div>
             <div class="ready-item-row">
               <div class="ready-item-title">${esc(item.title)}</div>
               <span class="ready-item-arrow">→</span>
             </div>
             <div class="ready-item-desc">${esc(item.line)}</div>
+            <div class="capsule-footer">
+              <span style="font-size:11px;color:var(--text-muted);">Click to inspect or reply</span>
+              <div class="capsule-actions">
+                ${canQuickApprove ? `<button class="capsule-quick-btn approve" title="Approve right here" onclick="event.stopPropagation(); quickApproveReady('${item.id}', this)">✓ Approve</button>` : ''}
+                <button class="capsule-quick-btn" title="Defer for later" onclick="event.stopPropagation(); deferQueueItem('${item.id}', this)">Later</button>
+              </div>
+            </div>
           </div>
         `;
       }).join('');
 
+      const circ = 2 * Math.PI * 13;
       const workingCardsHtml = working.map(item => {
         const isFresh = state.freshItemId === item.id;
+        const pct = Math.max(12, Math.min(96, item.progress || 42));
+        const offset = circ * (1 - pct / 100);
         return `
           <div
-            class="ready-item is-working ${isFresh ? 'fresh' : ''}"
+            class="ready-item is-working ${isFresh ? 'just-arrived' : ''}"
             data-ready-id="${item.id}"
             role="button"
             tabindex="0"
             onclick="openTaskInside('${item.id}')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+            onmousemove="trackCapsuleSheen(event, this)"
             onmouseenter="previewReadyHover('${item.id}')"
             onmouseleave="clearReadyHover()"
           >
             <div class="ready-item-meta">
               <span class="ready-item-tag working">
                 <span class="dot dot-pulse"></span>
-                <span>Working</span>
+                <span>In the loop</span>
                 <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
               </span>
+              <button class="capsule-quick-btn" title="Preview this task completing right now" onclick="event.stopPropagation(); completeRunningTask('${item.id}')">⚡ Finish</button>
             </div>
-            <div class="ready-item-row">
-              <div class="ready-item-title">${esc(item.title)}</div>
-              <span class="ready-item-arrow">→</span>
+            <div class="working-body">
+              <div class="telemetry-ring">
+                <svg viewBox="0 0 34 34">
+                  <circle class="ring-track" cx="17" cy="17" r="13"></circle>
+                  <circle class="ring-fill" cx="17" cy="17" r="13" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+                </svg>
+                <span class="telemetry-pct">${pct}%</span>
+              </div>
+              <div class="working-info">
+                <div class="ready-item-row">
+                  <div class="ready-item-title">${esc(item.title)}</div>
+                  <span class="ready-item-arrow">→</span>
+                </div>
+                <div class="working-step-live">${esc(item.line)}</div>
+              </div>
             </div>
-            <div class="ready-item-desc">${esc(item.line)}</div>
             <div class="working-progress-bar"></div>
           </div>
         `;
@@ -2297,9 +2713,9 @@
             </button>
           </div>
           <div class="ready-list">
-            ${ready.length ? `<div class="shelf-section-label"><span>Ready for review</span><span>${ready.length}</span></div>${readyCardsHtml}` : ''}
+            ${ready.length ? `<div class="shelf-section-label"><span>Ready for your eyes</span><span>${ready.length}</span></div>${readyCardsHtml}` : ''}
             ${ready.length && working.length ? `<div class="shelf-divider"></div>` : ''}
-            ${working.length ? `<div class="shelf-section-label"><span>Working now</span><span>${working.length}</span></div>${workingCardsHtml}` : ''}
+            ${working.length ? `<div class="shelf-section-label"><span>In the loop</span><span>${working.length}</span></div>${workingCardsHtml}` : ''}
           </div>
         </div>
       `;
@@ -2308,8 +2724,101 @@
         const freshId = state.freshItemId;
         setTimeout(() => {
           if (state.freshItemId === freshId) state.freshItemId = null;
-        }, 900);
+        }, 2400);
       }
+    }
+
+    function trackCapsuleSheen(e, el) {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+
+    function quickApproveReady(id, btnEl) {
+      const task = state.tasks.find(t => t.id === id);
+      if (!task) return;
+      const card = btnEl ? btnEl.closest('.ready-item') : document.querySelector(`[data-ready-id="${id}"]`);
+      if (card) launchCompletionBurst(card);
+      playPing('done');
+      state.avatarPulseBoost = 0.8;
+
+      const finish = () => {
+        if (task.action) {
+          task.action.resolved = true;
+          task.action.resultText = 'Approved from Home';
+        }
+        task.group = 'done';
+        task.inQueue = false;
+        task.statusLabel = 'Done';
+        clearReadyHover();
+        renderReadyQueue();
+        showToast(`Approved "${task.title}"`);
+      };
+      if (card) {
+        card.classList.add('leaving');
+        setTimeout(finish, 210);
+      } else {
+        finish();
+      }
+    }
+
+    function completeRunningTask(id) {
+      const task = state.tasks.find(t => t.id === id && t.group === 'running');
+      if (!task) return;
+      if (task._reworkTimer) clearTimeout(task._reworkTimer);
+
+      task.group = 'ready';
+      task.inQueue = true;
+      task.statusLabel = 'Ready for review';
+      task.progress = 100;
+      task.badge = 'Just finished';
+      task.actionPaused = false;
+      task.line = task.action
+        ? task.action.desc
+        : 'Finished cleanly — ready for your review.';
+      task.steps.push('Completed run — handed off for your review');
+      task.messages.push({
+        role: 'replica',
+        text: `Finished "${task.title}"! Everything is verified and ready for your eyes.`
+      });
+
+      state.freshItemId = task.id;
+      state.shelfCollapsed = false;
+      state.avatarPulseBoost = 1;
+      renderReadyQueue();
+      playPing('ready');
+      requestAnimationFrame(() => launchOrbTransfer('fromOrb', task.id, 'emerald'));
+      if (state.view === 'task' && state.activeTaskId === task.id) renderTaskInside();
+      showToast(`"${task.title}" is ready for review`);
+    }
+
+    function triggerDemoFinish() {
+      if (state.view !== 'home') navigate('home');
+      const running = getRunningTasks();
+      if (!running.length) {
+        // Spawn a quick task into the loop if none are running
+        const demoTask = {
+          id: 'task-' + Date.now(),
+          title: 'Q1 vendor comparison',
+          group: 'running',
+          inQueue: false,
+          statusLabel: 'Working',
+          progress: 64,
+          line: 'Comparing 3 renewal quotes from Gmail…',
+          source: 'Gmail',
+          steps: ['Collected 3 vendor quotes from Gmail', 'Normalizing annual pricing tiers…'],
+          action: { title: 'Save comparison to Memory?', desc: 'Summary shows $3,400/yr savings with Northstar.', confirmLabel: 'Save summary', resolved: false },
+          messages: [{ role: 'replica', text: 'Comparing your Q1 vendor quotes now.' }]
+        };
+        state.tasks.unshift(demoTask);
+        state.freshItemId = demoTask.id;
+        renderReadyQueue();
+        playPing('working');
+        requestAnimationFrame(() => launchOrbTransfer('fromDock', demoTask.id, 'indigo'));
+        setTimeout(() => completeRunningTask(demoTask.id), 1800);
+        return;
+      }
+      completeRunningTask(running[0].id);
     }
 
     function toggleShelfCollapsed(collapsed) {
@@ -2374,6 +2883,8 @@
       state.shelfCollapsed = false;
       state.avatarPulseBoost = 1;
       renderReadyQueue();
+      playPing('initiative');
+      requestAnimationFrame(() => launchOrbTransfer('fromOrb', newItem.id, 'indigo'));
       if (state.voiceReply) {
         showMainReply(`<p>${esc(newItem.title)} — ${esc(newItem.line)}</p>`, true);
       }
@@ -2449,16 +2960,19 @@
           group: 'running',
           inQueue: false,
           statusLabel: 'Working',
-          line: 'Working on this right now…',
+          progress: 24,
+          line: 'Picked up — analyzing context & steps…',
           source: ENGINES[state.engine].name,
           steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working in the background…'],
-          messages: [{ role: 'replica', text: `I started "${text}". You can follow it under Working now, and I'll move it to Ready as soon as it's done.` }]
+          messages: [{ role: 'replica', text: `I started "${text}". You can follow it under In the loop now, and I'll move it to Ready as soon as it's done.` }]
         };
         state.tasks.unshift(newTask);
         state.freshItemId = newTask.id;
         renderReadyQueue();
+        playPing('working');
+        requestAnimationFrame(() => launchOrbTransfer('fromDock', newTask.id, 'indigo'));
         setAvatarState('idle');
-        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong>. You can see it under <strong>Working now</strong> on the right, and I'll move it up to Ready as soon as it's done.</p>`, state.voiceReply);
+        showMainReply(`<p>On it — I've pulled <strong>${esc(text)}</strong> into the loop. Watch it live on the right, and I'll ping you the moment it's ready.</p>`, state.voiceReply);
       }, 650);
     }
 
@@ -2644,12 +3158,14 @@
         task.group = 'running';
         task.inQueue = false;
         task.statusLabel = 'Working';
+        task.progress = 32;
         task.line = `Updating with your note: "${text}"`;
         task.steps.push(`Received your instructions: "${text}" — resuming work…`);
         if (task.action && !task.action.resolved) task.actionPaused = true;
         state.freshItemId = task.id;
         renderReadyQueue();
-        showToast('Moved back to Working');
+        playPing('working');
+        showToast('Pushed back into the loop');
       }
 
       renderTaskInside();
@@ -2657,7 +3173,7 @@
 
       setTimeout(() => {
         const reply = wasWaitingOnUser
-          ? `Got it — I've moved "${task.title}" back into Working and I'm updating it with your instructions. I'll move it back to Ready as soon as this pass finishes.`
+          ? `Got it — I've pulled "${task.title}" back into the loop and I'm updating it with your instructions. I'll ping you the moment it's ready again.`
           : `Added your note to "${task.title}" — incorporating it into the active run now.`;
         task.messages.push({ role: 'replica', text: reply });
         if (state.view === 'task' && state.activeTaskId === task.id) renderTaskInside();
@@ -2666,7 +3182,7 @@
           setTimeout(() => { if (state.avatarState === 'speaking') setAvatarState('idle'); }, 3000);
         }
 
-        // Complete the realistic round-trip back into Ready after Replica finishes the revision
+        // Complete the realistic round-trip back into Ready with comet + chime
         if (wasWaitingOnUser) {
           if (task._reworkTimer) clearTimeout(task._reworkTimer);
           task._reworkTimer = setTimeout(() => {
@@ -2674,6 +3190,8 @@
             task.group = 'ready';
             task.inQueue = true;
             task.statusLabel = 'Ready for review';
+            task.progress = 100;
+            task.badge = 'Updated';
             task.line = 'Updated with your latest instructions — ready for another look.';
             task.steps.push('Finished updating based on your feedback — ready for review');
             task.actionPaused = false;
@@ -2682,8 +3200,10 @@
               text: `All updated with your latest note ("${text}"). It's back in Ready for your review.`
             });
             state.freshItemId = task.id;
-            state.avatarPulseBoost = 0.85;
+            state.avatarPulseBoost = 1;
             renderReadyQueue();
+            playPing('ready');
+            if (state.view === 'home') requestAnimationFrame(() => launchOrbTransfer('fromOrb', task.id, 'emerald'));
             if (state.view === 'task' && state.activeTaskId === task.id) renderTaskInside();
             showToast(`"${task.title}" is back in Ready`);
           }, 6500);
@@ -3051,6 +3571,19 @@
         navigate('home');
       }
     });
+
+    // Gentle live telemetry tick so "In the loop" progress rings breathe & advance
+    setInterval(() => {
+      if (state.view !== 'home') return;
+      let changed = false;
+      for (const t of state.tasks) {
+        if (t.group === 'running' && (t.progress || 0) < 94) {
+          t.progress = Math.min(94, (t.progress || 30) + Math.floor(1 + Math.random() * 3));
+          changed = true;
+        }
+      }
+      if (changed) renderReadyQueue();
+    }, 3200);
 
     // =========================================================================
     // INIT
