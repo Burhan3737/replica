@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Replica — Living Orbital AI</title>
+  <title>Replica — Living Personal AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -40,8 +40,8 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.52);
-      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.76);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.74);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -76,7 +76,7 @@
       height: 100vh;
       width: 100vw;
       position: relative;
-      background: radial-gradient(840px 540px at 50% 44%, rgba(108, 114, 232, 0.085), transparent 72%), var(--bg-base);
+      background: radial-gradient(760px 480px at 50% 48%, rgba(108, 114, 232, 0.09), transparent 72%), var(--bg-base);
     }
 
     /* Floating Minimal Top Bar */
@@ -146,14 +146,7 @@
     }
     .dot-active { background: var(--dot-active); }
     .dot-muted { background: var(--text-muted); }
-    .dot-luminous {
-      background: #e2e5ff;
-      box-shadow: 0 0 8px rgba(145, 152, 255, 0.85);
-    }
-    .dot-pulse {
-      background: #c8cef8;
-      animation: pulse 1.7s ease-in-out infinite;
-    }
+    .dot-pulse { background: #c8cef8; animation: pulse 1.7s ease-in-out infinite; }
 
     /* Temporary Floating Navigation Drawer */
     .nav-backdrop {
@@ -227,194 +220,207 @@
     #view-home { overflow: hidden; }
 
     /* =====================================================================
-       HOME: INTERACTIVE ORBITAL STAGE + CLEAN BOTTOM TALK BAR
+       HOME: ZERO-OVERLAP READY QUEUE (ABOVE) + LIVING ORB (CENTER) + TALK BAR (BOTTOM)
        ===================================================================== */
-    .orbit-stage {
+    .home-layout {
       flex: 1;
       min-height: 0;
       width: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-    .orbit-tracks-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    /* Center Living Orb */
-    .orb-anchor {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      transform: translate(-50%, -50%);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 8px 24px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      z-index: 12;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* 1. Upper Ready Queue Slot (1 item at a time, cleanly above the Orb) */
+    .queue-zone {
+      width: 100%;
+      max-width: 520px;
+      min-height: 112px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+    .queue-stack {
+      position: relative;
+      width: 100%;
+    }
+    .queue-stack.has-more::before {
+      content: '';
+      position: absolute;
+      inset: 8px 12px -7px 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(18, 20, 25, 0.55);
+      border: 1px solid var(--border-subtle);
+      z-index: 0;
       pointer-events: none;
     }
+    .queue-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: rgba(19, 21, 27, 0.9);
+      border: 1px solid var(--border-default);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-md);
+      animation: queueIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .queue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .queue-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .queue-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .pager-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      transition: all 0.13s;
+    }
+    .pager-btn:hover { color: var(--text-primary); border-color: var(--border-default); background: var(--bg-elevated); }
+
+    .queue-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .queue-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .queue-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+    .queue-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* 2. Center Living Replica Orb (Clean, spacious, zero overlapping nodes) */
+    .orb-center {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
     .avatar-orb-btn {
-      width: 184px;
-      height: 184px;
+      width: 196px;
+      height: 196px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: auto;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .avatar-orb-btn:hover { transform: scale(1.04); }
+    .avatar-orb-btn:hover { transform: scale(1.035); }
     .avatar-orb-btn:active { transform: scale(0.97); }
-    .avatar-canvas { width: 184px; height: 184px; display: block; }
-
-    .orb-state-whisper {
-      margin-top: 2px;
-      font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.015em;
+    .avatar-canvas { width: 196px; height: 196px; display: block; }
+    .orb-whisper {
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: -0.005em;
       text-align: center;
-      min-height: 18px;
-      transition: color 0.2s;
+      min-height: 20px;
     }
 
-    /* Orbiting Satellite Nodes */
-    .orbit-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
+    /* 3. Bottom Conversation Area + Talk Bar (Nothing underneath the Talk Bar!) */
+    .bottom-dock {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
     }
-    .orbit-node {
-      position: absolute;
-      top: 0;
-      left: 0;
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
+    .main-reply-box {
+      display: none;
+      flex-direction: column;
       gap: 8px;
-      padding: 7px 13px;
-      border-radius: 99px;
-      background: rgba(18, 20, 25, 0.84);
+      padding: 13px 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(19, 21, 26, 0.92);
       border: 1px solid var(--border-default);
       backdrop-filter: blur(14px);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
-      will-change: transform;
+      max-height: 170px;
+      overflow-y: auto;
+      animation: fadeUp 0.18s ease-out;
     }
-    .orbit-node:hover {
-      background: rgba(29, 33, 43, 0.96);
-      border-color: var(--border-strong);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      z-index: 35;
-    }
-    .orbit-node.ready {
-      border-color: rgba(168, 174, 255, 0.34);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48), 0 0 22px rgba(108, 114, 232, 0.14);
-    }
-    .orbit-node.initiative {
-      border-color: rgba(212, 216, 255, 0.38);
-      background: rgba(22, 25, 34, 0.9);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 26px rgba(130, 138, 245, 0.18);
-    }
-    .orbit-node-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    /* Floating Hover Tooltip for Orbiting Satellites */
-    .orbit-tooltip {
-      position: absolute;
-      bottom: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      width: 240px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-lg);
-      text-align: left;
-      white-space: normal;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-    .orbit-node:hover .orbit-tooltip {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-    .orbit-tooltip-line {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-    .orbit-tooltip-cta {
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--text-primary);
-      opacity: 0.78;
-    }
-
-    /* Ephemeral Floating Reply / Voice Caption (above bottom talk bar, zero clutter below!) */
-    .ephemeral-caption-wrap {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 48px);
-      max-width: 580px;
-      z-index: 25;
-      pointer-events: none;
+    .main-reply-box.visible { display: flex; }
+    .main-reply-head {
       display: flex;
-      justify-content: center;
-    }
-    .ephemeral-caption {
-      pointer-events: auto;
-      display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 15px;
-      border-radius: var(--radius-lg);
-      background: rgba(19, 21, 26, 0.9);
-      border: 1px solid var(--border-default);
-      backdrop-filter: blur(14px);
-      box-shadow: var(--shadow-md);
-      font-size: 13px;
-      color: var(--text-primary);
-      line-height: 1.5;
-      animation: fadeUp 0.2s ease-out;
-      width: 100%;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
-    .ephemeral-caption.visible { display: flex; }
+    .main-reply-body {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .main-reply-body ul {
+      margin: 6px 0 2px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     .voice-bars { display: inline-flex; align-items: center; gap: 2.5px; height: 12px; flex-shrink: 0; }
     .voice-bars span { width: 2px; height: 5px; border-radius: 2px; background: var(--text-muted); }
-    .ephemeral-caption.speaking .voice-bars span { background: var(--text-primary); animation: eq 0.85s ease-in-out infinite; }
-    .ephemeral-caption.speaking .voice-bars span:nth-child(2) { animation-delay: 0.16s; }
-    .ephemeral-caption.speaking .voice-bars span:nth-child(3) { animation-delay: 0.32s; }
-    .ephemeral-caption.speaking .voice-bars span:nth-child(4) { animation-delay: 0.12s; }
+    .main-reply-box.speaking .voice-bars span { background: var(--text-primary); animation: eq 0.85s ease-in-out infinite; }
+    .main-reply-box.speaking .voice-bars span:nth-child(2) { animation-delay: 0.16s; }
+    .main-reply-box.speaking .voice-bars span:nth-child(3) { animation-delay: 0.32s; }
+    .main-reply-box.speaking .voice-bars span:nth-child(4) { animation-delay: 0.12s; }
 
-    /* Clean Bottom Talk Bar (LITERALLY NOTHING UNDERNEATH IT!) */
-    .bottom-bar-wrap {
-      padding: 0 24px 28px;
-      display: flex;
-      justify-content: center;
-      flex-shrink: 0;
-      z-index: 30;
-    }
     .command-pill {
       width: 100%;
-      max-width: 580px;
-      background: rgba(19, 21, 26, 0.88);
+      background: rgba(19, 21, 26, 0.9);
       border: 1px solid var(--border-default);
       backdrop-filter: blur(14px);
       border-radius: 99px;
@@ -521,13 +527,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .progress-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 500;
-    }
+    .progress-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; }
     .progress-steps {
       display: none;
       flex-direction: column;
@@ -560,14 +560,8 @@
       padding: 11px 15px;
       font-size: 14px;
     }
-    .msg-replica {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14.5px;
-      line-height: 1.65;
-    }
-    .task-inside-composer { padding: 12px 0 24px; flex-shrink: 0; display: flex; justify-content: center; }
+    .msg-replica { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.65; }
+    .task-inside-composer { padding: 12px 0 24px; flex-shrink: 0; }
 
     /* =====================================================================
        SECONDARY PAGES
@@ -857,13 +851,15 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes queueIn { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
 
     @media (max-width: 760px) {
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
-      .avatar-orb-btn, .avatar-canvas { width: 150px; height: 150px; }
+      .avatar-orb-btn, .avatar-canvas { width: 164px; height: 164px; }
+      .queue-main { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -885,7 +881,7 @@
       </div>
 
       <div class="topbar-right">
-        <button class="pill-btn" onclick="launchDemoInitiative()" title="Watch Replica proactively launch a new satellite into orbit">
+        <button class="pill-btn" onclick="triggerDemoInitiative()" title="Add a proactive item from Replica into the Ready Queue above the Orb">
           <span>✦ Demo: Replica initiates</span>
         </button>
         <button class="pill-btn" onclick="cycleMode()" title="Preview deployment mode">
@@ -905,7 +901,7 @@
       <button class="nav-item active" data-view="home" onclick="navigate('home')">
         <span class="nav-item-left">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-          Home (Orbit)
+          Home
         </span>
       </button>
       <button class="nav-item" data-view="tasks" onclick="navigate('tasks')">
@@ -955,52 +951,49 @@
     <!-- Views Host -->
     <main class="views-host">
       <!-- ===============================================================
-           VIEW 1: INTERACTIVE ORBITAL HOME STAGE (ZERO CLUTTER BELOW INPUT)
+           VIEW 1: HOME (READY QUEUE ABOVE + LIVING ORB CENTER + TALK BAR BOTTOM)
            =============================================================== -->
       <section class="view active" id="view-home">
-        <div class="orbit-stage" id="orbitStage">
-          <!-- Crisp hairline orbital rings & subtle launch ripples -->
-          <canvas class="orbit-tracks-canvas" id="orbitTracksCanvas"></canvas>
+        <div class="home-layout">
+          <!-- 1. Calm Ready Queue (1 item at a time, cleanly above the Orb; empty = pure space) -->
+          <div class="queue-zone" id="readyQueueZone"></div>
 
-          <!-- Center Living Replica Orb -->
-          <div class="orb-anchor">
-            <button class="avatar-orb-btn" title="Tap to talk to Replica" onclick="handleAvatarTap()">
-              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="368" height="368"></canvas>
+          <!-- 2. Center Living Replica Orb -->
+          <div class="orb-center">
+            <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
+              <canvas class="avatar-canvas" id="mainAvatarCanvas" width="392" height="392"></canvas>
             </button>
-            <div class="orb-state-whisper" id="orbWhisper">Hey Alex</div>
+            <div class="orb-whisper" id="orbWhisper">Hey Alex</div>
           </div>
 
-          <!-- Orbiting Interactive Satellites -->
-          <div class="orbit-layer" id="orbitLayer"></div>
-
-          <!-- Ephemeral Floating Reply / Voice Caption (above talk bar, dismissible) -->
-          <div class="ephemeral-caption-wrap">
-            <div class="ephemeral-caption" id="ephemeralCaption">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                <span class="voice-bars" id="ephemeralBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
-                <span id="ephemeralText"></span>
+          <!-- 3. Main Conversation Reply + Clean Bottom Talk Bar (NOTHING underneath!) -->
+          <div class="bottom-dock">
+            <div class="main-reply-box" id="mainReplyBox">
+              <div class="main-reply-head">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span class="voice-bars" id="replyVoiceBars" style="display:none;"><span></span><span></span><span></span><span></span></span>
+                  <span id="replyHeaderLabel">Replica</span>
+                </span>
+                <button class="btn-ghost" style="font-size:11.5px;padding:1px 6px;border-radius:5px;" onclick="dismissMainReply()">✕</button>
               </div>
-              <button class="btn-ghost" style="font-size:12px;padding:2px 7px;border-radius:6px;flex-shrink:0;" onclick="dismissEphemeral()">✕</button>
+              <div class="main-reply-body" id="mainReplyBody"></div>
             </div>
-          </div>
-        </div>
 
-        <!-- Clean Bottom Talk Bar — NOTHING underneath it! -->
-        <div class="bottom-bar-wrap">
-          <div class="command-pill">
-            <input
-              type="text"
-              id="homeCommandInput"
-              class="command-input"
-              placeholder="Talk to Replica, or dispatch a task…"
-              onkeydown="if(event.key==='Enter') submitHomeCommand()"
-            />
-            <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-            </button>
-            <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-            </button>
+            <div class="command-pill">
+              <input
+                type="text"
+                id="homeCommandInput"
+                class="command-input"
+                placeholder="Talk to Replica, or ask what's going on…"
+                onkeydown="if(event.key==='Enter') submitHomeCommand()"
+              />
+              <button class="round-icon-btn" id="homeMicBtn" title="Speak locally" onclick="triggerVoiceDictation('home')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+              <button class="round-send-btn" title="Send" onclick="submitHomeCommand()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1012,7 +1005,7 @@
         <div class="task-inside-wrap">
           <div class="task-inside-header">
             <div class="task-inside-left">
-              <button class="btn btn-secondary btn-sm" onclick="navigate('home')">← Back to orbit</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigate('home')">← Back</button>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
                 <h2 id="insideTaskTitle" style="font-size:16px;font-weight:600;letter-spacing:-0.015em;">Task</h2>
                 <span class="task-status-tag" id="insideTaskStatus">Ready</span>
@@ -1029,7 +1022,7 @@
           <div class="task-inside-scroll" id="insideTaskScroll"></div>
 
           <div class="task-inside-composer">
-            <div class="command-pill" style="max-width:100%;">
+            <div class="command-pill">
               <input
                 type="text"
                 id="insideTaskInput"
@@ -1049,14 +1042,14 @@
       </section>
 
       <!-- ===============================================================
-           VIEW 3: ALL TASKS
+           VIEW 3: ALL TASKS (Running, Ready, Backlog, Done)
            =============================================================== -->
       <section class="view" id="view-tasks">
         <div class="page-wrap">
           <div class="page-head">
             <div>
               <h1 class="page-title">Tasks</h1>
-              <p class="page-sub">Everything currently in orbit, queued, or completed.</p>
+              <p class="page-sub">Everything Replica is running quietly, waiting on you for, or keeping in backlog.</p>
             </div>
             <div class="stage-tabs" id="allTasksTabs"></div>
           </div>
@@ -1424,30 +1417,27 @@
 
     const DEMO_INITIATIVES = [
       {
-        pillTitle: 'Flight check-in · 2h',
         title: 'Flight check-in opens in 2 hours',
-        source: 'Gmail · Initiative',
-        line: 'Found your Friday flight confirmation (#AX92K). Want me to remind you when check-in opens?',
+        source: 'Gmail',
+        line: 'Found your Friday flight confirmation (#AX92K). Want a quiet reminder when check-in opens?',
         steps: ['Noticed upcoming Friday departure in Gmail', 'Checked check-in window (opens in 2 hours)'],
-        action: { title: 'Set a quiet check-in reminder?', desc: 'I will nudge you at 9:20 AM with your confirmation code ready.', confirmLabel: 'Yes, remind me', resolved: false },
+        action: { title: 'Set a check-in reminder?', desc: 'I will nudge you at 9:20 AM with your confirmation code ready.', confirmLabel: 'Yes, remind me', resolved: false },
         messages: [{ role: 'replica', text: 'I noticed your flight confirmation (#AX92K) in Gmail — check-in opens in 2 hours. Want me to nudge you right when it opens?' }]
       },
       {
-        pillTitle: 'Prep · Thursday sync',
-        title: 'Prep notes for Thursday sync',
-        source: 'Gmail · Initiative',
-        line: 'Elena sent the agenda an hour ago. I drafted 3 talking points from your recent notes.',
+        title: 'Prep notes ready for Thursday sync',
+        source: 'Gmail',
+        line: 'Elena sent the agenda an hour ago. I pulled 3 talking points from your recent notes.',
         steps: ['Read Elena\'s agenda email in Gmail', 'Matched 3 open items from your Memory notes'],
         action: { title: 'Save talking points to Memory?', desc: 'Store the 3 drafted bullets under your Personal Notes.', confirmLabel: 'Save notes', resolved: false },
         messages: [{ role: 'replica', text: 'Elena sent Thursday\'s agenda in Gmail. I pulled 3 quick talking points from your notes so you don\'t have to scramble tomorrow.' }]
       },
       {
-        pillTitle: 'Reply · Maya (3d)',
-        title: 'Unanswered message from Maya',
-        source: 'Outlook · Initiative',
+        title: 'Unanswered message from Maya (3d)',
+        source: 'Outlook',
         line: 'Maya asked for feedback on the December design retainer 3 days ago.',
         steps: ['Spotted unanswered thread from maya@northstar.example (3 days old)', 'Drafted a brief reply for your review'],
-        action: { title: 'Copy drafted reply?', desc: 'Gmail & Outlook are Read-only, so I can prepare the reply text for you.', confirmLabel: 'Show draft', resolved: false },
+        action: { title: 'Show drafted reply?', desc: 'Outlook is Read-only, so I prepared a 2-sentence reply text for you.', confirmLabel: 'Show draft', resolved: false },
         messages: [{ role: 'replica', text: 'Maya sent a note 3 days ago about the December retainer and hasn\'t heard back. Want to review a 2-sentence reply?' }]
       }
     ];
@@ -1464,9 +1454,7 @@
       silentTray: true,
       avatarState: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking'
       avatarPulseBoost: 0,
-      orbitHovering: false,
-      orbitSpeedFactor: 1,
-      ripples: [], // { r, maxR, alpha }
+      queueIndex: 0,
       demoInitCursor: 0,
       tasksPageFilter: 'All',
       activeTaskId: null,
@@ -1485,19 +1473,17 @@
         { path: 'Windows Credentials', active: true }
       ],
 
+      // Ready & Initiative items appear in the calm Queue ABOVE the Orb.
+      // Running & Backlog items stay quietly in Tasks (and Replica answers if you ask!).
       tasks: [
         {
           id: 'task-1',
-          pillTitle: 'Q4 summary ready',
-          title: 'Q4 budget summary',
+          title: 'Q4 budget summary ready',
           group: 'ready',
-          statusLabel: 'Ready',
+          inQueue: true,
+          statusLabel: 'Ready for review',
           line: 'Spend is tracking 4.2% under budget ($18,400 remaining).',
           source: 'Outlook',
-          orbitRing: 0,
-          angle: -2.45,
-          speed: 0.085,
-          launch: 1,
           steps: [
             'Searched Outlook Inbox for Q4 budget sheets (4 emails found)',
             'Compared cloud infrastructure and contractor retainers against Q4 target',
@@ -1505,8 +1491,8 @@
           ],
           action: {
             title: 'Mark Q4 budget summary as reviewed?',
-            desc: 'Everything is under forecast. Confirm to clear this satellite from orbit.',
-            confirmLabel: 'Approve & clear',
+            desc: 'Everything is under forecast. Confirm to archive this item.',
+            confirmLabel: 'Approve & archive',
             resolved: false
           },
           messages: [
@@ -1515,16 +1501,34 @@
         },
         {
           id: 'task-2',
-          pillTitle: 'Acme invoice · $420',
-          title: 'Invoice from Acme ($420)',
+          title: 'Follow up with Jordan (4d)',
+          group: 'initiative',
+          inQueue: true,
+          statusLabel: '✦ Replica noticed',
+          line: 'Jordan emailed 4 days ago about the Q1 roadmap and hasn\'t received a reply.',
+          source: 'Gmail',
+          steps: [
+            'Noticed an unanswered thread from jordan@partner.example (4 days old)',
+            'Drafted a short, friendly check-in for you to review'
+          ],
+          action: {
+            title: 'Prepare a 2-sentence reply to Jordan?',
+            desc: 'Confirming you\'ll share the Q1 roadmap by Friday.',
+            confirmLabel: 'Prepare draft',
+            resolved: false
+          },
+          messages: [
+            { role: 'replica', text: 'I noticed Jordan\'s email from 4 days ago is still unanswered. Want me to draft a short reply so it doesn\'t slip?' }
+          ]
+        },
+        {
+          id: 'task-3',
+          title: 'Acme invoice · $420',
           group: 'ready',
-          statusLabel: 'Confirm',
+          inQueue: true,
+          statusLabel: 'Ready for review',
           line: 'Due tomorrow · Waiting for your OK before logging in Linear.',
           source: 'Gmail',
-          orbitRing: 1,
-          angle: -0.58,
-          speed: 0.062,
-          launch: 1,
           steps: [
             'Found Invoice #4092 from billing@acme.example in Gmail',
             'Extracted amount ($420) and due date (Dec 16)',
@@ -1541,43 +1545,13 @@
           ]
         },
         {
-          id: 'task-3',
-          pillTitle: 'Follow up · Jordan (4d)',
-          title: 'Follow up with Jordan',
-          group: 'initiative',
-          statusLabel: 'Replica suggests',
-          line: 'Jordan emailed 4 days ago about the Q1 roadmap and hasn\'t received a reply.',
-          source: 'Gmail · Initiative',
-          orbitRing: 1,
-          angle: -1.55,
-          speed: 0.055,
-          launch: 1,
-          steps: [
-            'Noticed an unanswered thread from jordan@partner.example (4 days old)',
-            'Drafted a short, friendly check-in for you to review'
-          ],
-          action: {
-            title: 'Draft a quick reply to Jordan?',
-            desc: 'Prepare a 2-sentence reply confirming you\'ll share the Q1 roadmap by Friday.',
-            confirmLabel: 'Prepare draft',
-            resolved: false
-          },
-          messages: [
-            { role: 'replica', text: 'I noticed Jordan\'s email from 4 days ago is still unanswered. Want me to draft a short reply so it doesn\'t slip?' }
-          ]
-        },
-        {
           id: 'task-4',
-          pillTitle: 'API auth refactor',
           title: 'API auth refactor',
           group: 'running',
+          inQueue: false,
           statusLabel: 'Running',
           line: 'Editing middleware & running 18 local tests via Codex…',
           source: 'via Codex',
-          orbitRing: 0,
-          angle: 0.65,
-          speed: 0.095,
-          launch: 1,
           steps: [
             'Delegated refactor to OpenAI Codex in isolated workspace',
             'Updated token refresh middleware in src/auth/',
@@ -1589,16 +1563,12 @@
         },
         {
           id: 'task-5',
-          pillTitle: 'Inbox scan',
           title: 'Weekly inbox scan',
           group: 'running',
+          inQueue: false,
           statusLabel: 'Running',
           line: 'Reading Outlook & Gmail for unanswered follow-ups…',
           source: 'Gmail + Outlook',
-          orbitRing: 1,
-          angle: 2.35,
-          speed: 0.068,
-          launch: 1,
           steps: [
             'Checked 14 recent threads in Gmail',
             'Scanning Outlook Inbox for unanswered questions…'
@@ -1611,8 +1581,8 @@
 
       workflows: [
         { id: 'wf-1', name: 'Morning Brief', desc: 'Scans Gmail & Outlook and prepares a 5-bullet brief every weekday.', trigger: 'Weekdays at 8:00 AM', autonomy: 'Run automatically', enabled: true },
-        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and orbits it for your OK.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
-        { id: 'wf-3', name: 'Follow-up Radar', desc: 'Notices important threads unanswered for 3+ days and launches a gentle nudge.', trigger: 'Daily check', autonomy: 'Notify only', enabled: true }
+        { id: 'wf-2', name: 'Invoice Watcher', desc: 'Extracts amount & due date when an invoice arrives and queues it for your OK.', trigger: 'When an invoice arrives in Gmail', autonomy: 'Ask before acting', enabled: true },
+        { id: 'wf-3', name: 'Follow-up Radar', desc: 'Notices important threads unanswered for 3+ days and adds a gentle nudge.', trigger: 'Daily check', autonomy: 'Notify only', enabled: true }
       ],
 
       apps: [
@@ -1647,140 +1617,14 @@
     }
 
     // =========================================================================
-    // ORBITAL PHYSICS + LIVING AVATAR 60FPS ENGINE
+    // LIVING AVATAR 60FPS CANVAS ENGINE
     // =========================================================================
-    function getOrbitGeometry() {
-      const stage = document.getElementById('orbitStage');
-      const w = stage ? stage.clientWidth : window.innerWidth;
-      const h = stage ? stage.clientHeight : window.innerHeight - 140;
-      const cx = w * 0.5;
-      const cy = h * 0.48;
-      const rings = [
-        { rx: Math.max(150, Math.min(w * 0.24, 245)), ry: Math.max(115, Math.min(h * 0.27, 152)) },
-        { rx: Math.max(225, Math.min(w * 0.37, 385)), ry: Math.max(162, Math.min(h * 0.39, 224)) }
-      ];
-      return { w, h, cx, cy, rings };
-    }
-
-    function syncOrbitDomNodes() {
-      const layer = document.getElementById('orbitLayer');
-      const orbiting = state.tasks.filter(t => t.group !== 'done');
-      document.getElementById('navTasksCount').textContent = String(orbiting.length);
-
-      layer.innerHTML = orbiting.map(t => {
-        const isInit = t.group === 'initiative';
-        const isReady = t.group === 'ready';
-        const dotClass = isInit ? 'dot-luminous' : (isReady ? 'dot-active' : 'dot-pulse');
-        const cls = isInit ? 'initiative' : (isReady ? 'ready' : 'running');
-        return `
-          <button
-            class="orbit-node ${cls}"
-            id="sat-${t.id}"
-            onmouseenter="setOrbitHover(true)"
-            onmouseleave="setOrbitHover(false)"
-            onclick="openTaskInside('${t.id}')"
-          >
-            ${isInit ? '<span style="font-size:11px;opacity:0.9;">✦</span>' : `<span class="dot ${dotClass}"></span>`}
-            <span>${esc(t.pillTitle)}</span>
-            <span class="orbit-node-sub">${esc(t.statusLabel)}</span>
-            <div class="orbit-tooltip">
-              <div class="orbit-tooltip-line">${esc(t.line)}</div>
-              <div class="orbit-tooltip-cta">${esc(t.source)} · Click to open →</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function setOrbitHover(hovering) {
-      state.orbitHovering = hovering;
-    }
-
-    function triggerOrbRipple() {
-      state.avatarPulseBoost = 1;
-      state.ripples.push({ r: 78, maxR: 340, alpha: 0.42 });
-    }
-
     let animTime = 0;
     function frameLoop() {
       animTime += 0.016;
       if (state.avatarPulseBoost > 0) state.avatarPulseBoost = Math.max(0, state.avatarPulseBoost - 0.025);
 
-      // Smoothly damp orbit speed on hover so satellites pause gracefully
-      const targetSpeed = state.orbitHovering ? 0.04 : 1.0;
-      state.orbitSpeedFactor += (targetSpeed - state.orbitSpeedFactor) * 0.1;
-
-      // 1. Draw subtle orbital tracks & ripples on full-stage canvas
-      const tracksCanvas = document.getElementById('orbitTracksCanvas');
-      if (tracksCanvas && state.view === 'home') {
-        const geom = getOrbitGeometry();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetW = Math.floor(geom.w * dpr);
-        const targetH = Math.floor(geom.h * dpr);
-        if (tracksCanvas.width !== targetW || tracksCanvas.height !== targetH) {
-          tracksCanvas.width = targetW;
-          tracksCanvas.height = targetH;
-        }
-        const tctx = tracksCanvas.getContext('2d');
-        tctx.save();
-        tctx.scale(dpr, dpr);
-        tctx.clearRect(0, 0, geom.w, geom.h);
-
-        // Delicate hairline elliptical orbital tracks
-        geom.rings.forEach((ring, idx) => {
-          tctx.beginPath();
-          tctx.ellipse(geom.cx, geom.cy, ring.rx, ring.ry, 0, 0, Math.PI * 2);
-          tctx.strokeStyle = idx === 0 ? 'rgba(255, 255, 255, 0.065)' : 'rgba(255, 255, 255, 0.045)';
-          tctx.lineWidth = 1;
-          tctx.setLineDash(idx === 1 ? [3, 6] : []);
-          tctx.stroke();
-          tctx.setLineDash([]);
-        });
-
-        // Subtle launch / initiative ripples expanding from center orb
-        for (let i = state.ripples.length - 1; i >= 0; i--) {
-          const rp = state.ripples[i];
-          rp.r += 3.2;
-          rp.alpha *= 0.962;
-          if (rp.alpha < 0.01 || rp.r > rp.maxR) {
-            state.ripples.splice(i, 1);
-            continue;
-          }
-          tctx.beginPath();
-          tctx.arc(geom.cx, geom.cy, rp.r, 0, Math.PI * 2);
-          tctx.strokeStyle = `rgba(170, 178, 255, ${rp.alpha.toFixed(3)})`;
-          tctx.lineWidth = 1.4;
-          tctx.stroke();
-        }
-        tctx.restore();
-
-        // 2. Advance and position orbiting DOM satellites
-        const orbiting = state.tasks.filter(t => t.group !== 'done');
-        for (const task of orbiting) {
-          task.angle += task.speed * 0.016 * state.orbitSpeedFactor;
-          if (task.launch < 1) {
-            task.launch = Math.min(1, task.launch + 0.028);
-          }
-          // Ease-out cubic for smooth launch out of the Orb
-          const ease = 1 - Math.pow(1 - task.launch, 3);
-          const ring = geom.rings[task.orbitRing % geom.rings.length];
-          const x = geom.cx + Math.cos(task.angle) * ring.rx * ease;
-          const y = geom.cy + Math.sin(task.angle) * ring.ry * ease;
-
-          const node = document.getElementById('sat-' + task.id);
-          if (node) {
-            const scaleVal = 0.72 + 0.28 * ease;
-            node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scaleVal.toFixed(3)})`;
-            node.style.opacity = String(Math.min(1, task.launch * 1.4).toFixed(2));
-          }
-        }
-      }
-
-      // 3. Render Living Replica Orb (Home + Task Inside Mini Orb)
-      const orbs = [
-        { id: 'mainAvatarCanvas' },
-        { id: 'miniAvatarCanvas' }
-      ];
+      const orbs = [{ id: 'mainAvatarCanvas' }, { id: 'miniAvatarCanvas' }];
       for (const cfg of orbs) {
         const canvas = document.getElementById(cfg.id);
         if (!canvas) continue;
@@ -1789,7 +1633,7 @@
         const h = canvas.height;
         const cx = w / 2;
         const cy = h / 2;
-        const scale = w / 368;
+        const scale = w / 392;
 
         ctx.clearRect(0, 0, w, h);
 
@@ -1798,8 +1642,8 @@
         const t = animTime * speed;
         const boost = state.avatarPulseBoost;
 
-        const haloR = (152 + Math.sin(t * 1.35) * (mode === 'idle' ? 6 : 15) + boost * 18) * scale;
-        const halo = ctx.createRadialGradient(cx, cy, 20 * scale, cx, cy, haloR);
+        const haloR = (162 + Math.sin(t * 1.35) * (mode === 'idle' ? 7 : 16) + boost * 18) * scale;
+        const halo = ctx.createRadialGradient(cx, cy, 22 * scale, cx, cy, haloR);
         halo.addColorStop(0, `rgba(132, 140, 246, ${mode === 'idle' ? 0.18 : 0.3})`);
         halo.addColorStop(0.55, 'rgba(200, 206, 232, 0.05)');
         halo.addColorStop(1, 'rgba(10, 11, 14, 0)');
@@ -1808,11 +1652,11 @@
         ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        if (mode === 'listening' || mode === 'speaking') {
+        if (mode === 'listening' || mode === 'speaking' || boost > 0.15) {
           for (let r = 0; r < 3; r++) {
             const phase = (t * 0.52 + r / 3) % 1;
-            const radius = (74 + phase * 92) * scale;
-            const alpha = (1 - phase) * 0.35;
+            const radius = (80 + phase * 96) * scale;
+            const alpha = (1 - phase) * (mode === 'idle' ? boost * 0.35 : 0.34);
             ctx.strokeStyle = `rgba(216, 220, 248, ${alpha.toFixed(3)})`;
             ctx.lineWidth = Math.max(1, (1.7 - phase * 0.8) * scale);
             ctx.beginPath();
@@ -1822,17 +1666,17 @@
         }
 
         const layers = [
-          { baseR: 88, amp: mode === 'idle' ? 4.2 : 9.5, freq: 3, phase: 0, alpha: 0.22, width: 1.6 },
-          { baseR: 75, amp: mode === 'idle' ? 3.5 : 8.4, freq: 4, phase: 2.1, alpha: 0.34, width: 1.8 },
-          { baseR: 62, amp: mode === 'idle' ? 2.5 : 6.8, freq: 5, phase: 4.2, alpha: 0.52, width: 1.6 }
+          { baseR: 94, amp: mode === 'idle' ? 4.4 : 10, freq: 3, phase: 0, alpha: 0.22, width: 1.6 },
+          { baseR: 80, amp: mode === 'idle' ? 3.7 : 8.8, freq: 4, phase: 2.1, alpha: 0.34, width: 1.8 },
+          { baseR: 66, amp: mode === 'idle' ? 2.6 : 7.2, freq: 5, phase: 4.2, alpha: 0.52, width: 1.6 }
         ];
         for (const l of layers) {
           ctx.beginPath();
-          const pts = 76;
+          const pts = 78;
           for (let i = 0; i <= pts; i++) {
             const a = (i / pts) * Math.PI * 2;
             const wave = Math.sin(a * l.freq + t + l.phase) * l.amp + Math.cos(a * (l.freq - 1) - t * 0.8) * (l.amp * 0.55);
-            const r = (l.baseR + wave + boost * 10) * scale;
+            const r = (l.baseR + wave + boost * 11) * scale;
             const x = cx + Math.cos(a) * r;
             const y = cy + Math.sin(a) * r;
             if (i === 0) ctx.moveTo(x, y);
@@ -1846,15 +1690,15 @@
 
         if (mode === 'thinking') {
           ctx.strokeStyle = 'rgba(168, 174, 255, 0.72)';
-          ctx.lineWidth = Math.max(1.5, 2.6 * scale);
+          ctx.lineWidth = Math.max(1.5, 2.7 * scale);
           ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(cx, cy, 104 * scale, t * 1.4, t * 1.4 + 1.35);
+          ctx.arc(cx, cy, 112 * scale, t * 1.4, t * 1.4 + 1.35);
           ctx.stroke();
         }
 
-        const coreR = (52 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5 : 2.5) + boost * 6) * scale;
-        const coreGrad = ctx.createRadialGradient(cx - 12 * scale, cy - 14 * scale, 5 * scale, cx, cy, coreR);
+        const coreR = (55 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5.2 : 2.6) + boost * 6) * scale;
+        const coreGrad = ctx.createRadialGradient(cx - 13 * scale, cy - 15 * scale, 5 * scale, cx, cy, coreR);
         coreGrad.addColorStop(0, 'rgba(246, 247, 255, 0.94)');
         coreGrad.addColorStop(0.42, 'rgba(138, 144, 236, 0.66)');
         coreGrad.addColorStop(0.84, 'rgba(28, 32, 48, 0.92)');
@@ -1866,13 +1710,13 @@
 
         if (mode === 'speaking' && w > 120) {
           const bars = 7;
-          const barW = 4 * scale;
-          const gap = 7 * scale;
+          const barW = 4.2 * scale;
+          const gap = 7.5 * scale;
           const totalW = bars * barW + (bars - 1) * gap;
           const startX = cx - totalW / 2;
           ctx.fillStyle = 'rgba(246, 247, 255, 0.92)';
           for (let b = 0; b < bars; b++) {
-            const bh = (10 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 28) * scale;
+            const bh = (10 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 30) * scale;
             ctx.beginPath();
             ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 4 * scale);
             ctx.fill();
@@ -1890,71 +1734,141 @@
       const defaults = {
         idle: 'Hey Alex',
         listening: 'Listening locally…',
-        thinking: 'Dispatching…',
+        thinking: 'Thinking…',
         speaking: 'Speaking locally…'
       };
       if (wEl) wEl.textContent = whisper || defaults[newState];
       if (mini) mini.textContent = newState === 'idle' ? state.name : defaults[newState];
     }
 
-    function showEphemeral(text, isSpeaking) {
-      const box = document.getElementById('ephemeralCaption');
-      const bars = document.getElementById('ephemeralBars');
-      document.getElementById('ephemeralText').textContent = text;
-      bars.style.display = isSpeaking ? 'inline-flex' : 'none';
-      box.classList.toggle('speaking', !!isSpeaking);
-      box.classList.add('visible');
-
-      if (isSpeaking) {
-        if (state.speakTimer) clearTimeout(state.speakTimer);
-        setAvatarState('speaking', 'Speaking locally…');
-        state.speakTimer = setTimeout(() => {
-          box.classList.remove('speaking');
-          if (state.avatarState === 'speaking') setAvatarState('idle');
-        }, 4000);
-      }
-    }
-
-    function dismissEphemeral() {
-      document.getElementById('ephemeralCaption').classList.remove('visible', 'speaking');
-      if (state.avatarState === 'speaking') setAvatarState('idle');
-    }
-
     function handleAvatarTap() {
-      triggerOrbRipple();
+      state.avatarPulseBoost = 1;
       if (state.avatarState === 'listening') finishDictation('home');
       else triggerVoiceDictation('home');
     }
 
     // =========================================================================
-    // LAUNCHING SATELLITES (PROACTIVE INITIATIVE & DISPATCHED TASKS)
+    // READY QUEUE ABOVE THE ORB (1 ITEM AT A TIME, ZERO OVERLAP)
     // =========================================================================
-    function launchDemoInitiative() {
+    function getReadyQueue() {
+      return state.tasks.filter(t => t.inQueue && (t.group === 'ready' || t.group === 'initiative'));
+    }
+
+    function renderReadyQueue() {
+      const queue = getReadyQueue();
+      document.getElementById('navTasksCount').textContent = String(state.tasks.filter(t => t.group !== 'done').length);
+      const zone = document.getElementById('readyQueueZone');
+
+      if (!queue.length) {
+        zone.innerHTML = '';
+        return;
+      }
+
+      if (state.queueIndex >= queue.length) state.queueIndex = 0;
+      if (state.queueIndex < 0) state.queueIndex = queue.length - 1;
+
+      const item = queue[state.queueIndex];
+      const hasMore = queue.length > 1;
+      const isInit = item.group === 'initiative';
+
+      zone.innerHTML = `
+        <div class="queue-stack ${hasMore ? 'has-more' : ''}">
+          <div class="queue-card">
+            <div class="queue-top">
+              <span class="queue-tag">
+                ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready for review</span>'}
+                <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
+              </span>
+              ${hasMore ? `
+                <div class="queue-pager">
+                  <span>${state.queueIndex + 1} of ${queue.length}</span>
+                  <button class="pager-btn" title="Previous" onclick="stepQueue(-1)">‹</button>
+                  <button class="pager-btn" title="Next" onclick="stepQueue(1)">›</button>
+                </div>
+              ` : `<span>1 of 1</span>`}
+            </div>
+            <div class="queue-main">
+              <div style="min-width:0;">
+                <div class="queue-title">${esc(item.title)}</div>
+                <div class="queue-desc">${esc(item.line)}</div>
+              </div>
+              <div class="queue-actions">
+                <button class="btn btn-ghost btn-sm" onclick="deferQueueItem('${item.id}')">Later</button>
+                <button class="btn btn-primary btn-sm" onclick="openTaskInside('${item.id}')">Open →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function stepQueue(delta) {
+      const queue = getReadyQueue();
+      if (queue.length <= 1) return;
+      state.queueIndex = (state.queueIndex + delta + queue.length) % queue.length;
+      renderReadyQueue();
+    }
+
+    function deferQueueItem(id) {
+      const item = state.tasks.find(t => t.id === id);
+      if (item) item.inQueue = false;
+      renderReadyQueue();
+    }
+
+    function triggerDemoInitiative() {
       if (state.view !== 'home') navigate('home');
       const tpl = DEMO_INITIATIVES[state.demoInitCursor % DEMO_INITIATIVES.length];
       state.demoInitCursor++;
 
-      const newTask = {
+      const newItem = {
         id: 'init-' + Date.now(),
-        pillTitle: tpl.pillTitle,
         title: tpl.title,
         group: 'initiative',
-        statusLabel: 'Replica suggests',
+        inQueue: true,
+        statusLabel: '✦ Replica noticed',
         line: tpl.line,
         source: tpl.source,
-        orbitRing: 1,
-        angle: -Math.PI / 2 + (Math.random() * 0.9 - 0.45),
-        speed: 0.056,
-        launch: 0.01,
         steps: tpl.steps,
         action: Object.assign({}, tpl.action),
         messages: tpl.messages.slice()
       };
 
-      state.tasks.unshift(newTask);
-      triggerOrbRipple();
-      syncOrbitDomNodes();
-      showEphemeral(`✦ ${newTask.title} — ${newTask.line}`, state.voiceReply);
+      state.tasks.unshift(newItem);
+      state.queueIndex = 0;
+      state.avatarPulseBoost = 1;
+      renderReadyQueue();
+      if (state.voiceReply) {
+        showMainReply(`<p>${esc(newItem.title)} — ${esc(newItem.line)}</p>`, true);
+      }
+    }
+
+    // =========================================================================
+    // MAIN REPLICA CONVERSATION (CLEANLY BETWEEN ORB AND TALK BAR)
+    // =========================================================================
+    function showMainReply(html, speaking) {
+      const box = document.getElementById('mainReplyBox');
+      const bars = document.getElementById('replyVoiceBars');
+      const lbl = document.getElementById('replyHeaderLabel');
+      document.getElementById('mainReplyBody').innerHTML = html;
+      bars.style.display = speaking ? 'inline-flex' : 'none';
+      lbl.textContent = speaking ? 'Speaking · Local neural voice preview' : state.name;
+      box.classList.toggle('speaking', !!speaking);
+      box.classList.add('visible');
+
+      if (speaking) {
+        if (state.speakTimer) clearTimeout(state.speakTimer);
+        setAvatarState('speaking', 'Speaking locally…');
+        state.speakTimer = setTimeout(() => {
+          box.classList.remove('speaking');
+          lbl.textContent = state.name;
+          if (state.avatarState === 'speaking') setAvatarState('idle');
+        }, 4200);
+      }
+    }
+
+    function dismissMainReply() {
+      document.getElementById('mainReplyBox').classList.remove('visible', 'speaking');
+      if (state.avatarState === 'speaking') setAvatarState('idle');
     }
 
     function submitHomeCommand() {
@@ -1963,41 +1877,50 @@
       if (!text) return;
       inp.value = '';
 
-      triggerOrbRipple();
-      setAvatarState('thinking', 'Launching into orbit…');
+      state.avatarPulseBoost = 1;
+      setAvatarState('thinking', 'Thinking…');
 
       setTimeout(() => {
-        const shortLabel = text.length > 22 ? text.slice(0, 21).trim() + '…' : text;
         const low = text.toLowerCase();
-        const isQuery = low.startsWith('what') || low.startsWith('summarize') || low.startsWith('how');
+        if (low.includes('running') || low.includes('pending') || low.includes('tasks') || low.includes('going on')) {
+          const running = state.tasks.filter(t => t.group === 'running');
+          const ready = state.tasks.filter(t => t.group === 'ready' || t.group === 'initiative');
+          const html = `
+            <p>Here's what's going on right now:</p>
+            <ul>
+              ${running.map(t => `<li><strong>${esc(t.title)}</strong> — ${esc(t.line)} <span style="color:var(--text-muted);">(${esc(t.source)})</span></li>`).join('')}
+              ${ready.length ? `<li>Plus <strong>${ready.length} ${ready.length === 1 ? 'item' : 'items'}</strong> ready for your eyes in the queue above.</li>` : ''}
+            </ul>
+          `;
+          setAvatarState('idle');
+          showMainReply(html, state.voiceReply);
+          return;
+        }
 
-        if (isQuery) {
+        if (low.includes('inbox') || low.includes('email') || low.includes('gmail')) {
           const reply = 'You have 3 unread emails today: Elena shared Thursday\'s sync agenda, Acme reminded you about Invoice #420, and GitHub confirmed PR #142 was merged.';
           state.history.unshift({ id: 'h-' + Date.now(), title: text, when: 'Just now', snippet: reply });
           setAvatarState('idle');
-          showEphemeral(reply, state.voiceReply);
-        } else {
-          const newTask = {
-            id: 'task-' + Date.now(),
-            pillTitle: shortLabel,
-            title: text,
-            group: 'running',
-            statusLabel: 'Running',
-            line: 'Working on this quietly in the background…',
-            source: ENGINES[state.engine].name,
-            orbitRing: Math.random() > 0.5 ? 0 : 1,
-            angle: Math.random() * Math.PI * 2,
-            speed: 0.082,
-            launch: 0.01,
-            steps: [`Dispatched "${text}" via ${ENGINES[state.engine].name}`, 'Gathering context from your connected apps…'],
-            messages: [{ role: 'replica', text: `I've started "${text}" and placed it in orbit. Tap it anytime to check progress or steer it.` }]
-          };
-          state.tasks.unshift(newTask);
-          triggerOrbRipple();
-          syncOrbitDomNodes();
-          setAvatarState('idle');
-          showEphemeral(`Launched "${shortLabel}" into orbit.`, state.voiceReply);
+          showMainReply(`<p>${esc(reply)}</p>`, state.voiceReply);
+          return;
         }
+
+        // Dispatch as a quiet background task (stays out of Home stage until ready!)
+        const newTask = {
+          id: 'task-' + Date.now(),
+          title: text,
+          group: 'running',
+          inQueue: false,
+          statusLabel: 'Running',
+          line: 'Working on this quietly in the background…',
+          source: ENGINES[state.engine].name,
+          steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working quietly in the background…'],
+          messages: [{ role: 'replica', text: `I started "${text}" in the background. I'll surface it in your Ready Queue above the orb as soon as it's ready.` }]
+        };
+        state.tasks.unshift(newTask);
+        renderReadyQueue();
+        setAvatarState('idle');
+        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong> quietly in the background. I'll bring it to your queue above the orb as soon as it's ready.</p>`, state.voiceReply);
       }, 650);
     }
 
@@ -2023,7 +1946,7 @@
       setAvatarState('idle');
 
       if (target === 'home') {
-        document.getElementById('homeCommandInput').value = 'Check Gmail for flight confirmations';
+        document.getElementById('homeCommandInput').value = 'What are my pending tasks?';
         submitHomeCommand();
       } else {
         document.getElementById('insideTaskInput').value = 'Summarize the key takeaway in one sentence';
@@ -2048,7 +1971,7 @@
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
 
-      if (viewName === 'home') syncOrbitDomNodes();
+      if (viewName === 'home') renderReadyQueue();
       if (viewName === 'tasks') renderAllTasksPage();
       if (viewName === 'workflows') renderWorkflows();
       if (viewName === 'apps') renderApps();
@@ -2080,7 +2003,6 @@
     // =========================================================================
     function openTaskInside(taskId) {
       state.activeTaskId = taskId;
-      state.orbitHovering = false;
       navigate('task');
       renderTaskInside();
     }
@@ -2137,15 +2059,16 @@
       const task = state.tasks.find(t => t.id === state.activeTaskId);
       if (!task || !task.action) return;
       task.action.resolved = true;
-      task.action.resultText = approved ? 'Approved and cleared from orbit' : 'Declined and cleared from orbit';
+      task.action.resultText = approved ? 'Approved and completed' : 'Declined';
       task.group = 'done';
+      task.inQueue = false;
       task.statusLabel = approved ? 'Done' : 'Declined';
       task.messages.push({
         role: 'replica',
-        text: approved ? 'Done! I\'ve taken care of that and cleared it from your orbit.' : 'Got it — canceled and cleared from orbit.'
+        text: approved ? 'Done! I\'ve taken care of that and cleared it from your queue.' : 'Got it — canceled and cleared from your queue.'
       });
       renderTaskInside();
-      showToast(approved ? 'Approved & cleared from orbit' : 'Declined & cleared');
+      showToast(approved ? 'Approved & cleared' : 'Declined & cleared');
     }
 
     function sendTaskMessage() {
@@ -2172,7 +2095,7 @@
     }
 
     // =========================================================================
-    // SECONDARY PAGES (Tasks, Workflows, Apps, Memory, History, Settings)
+    // SECONDARY PAGES
     // =========================================================================
     function renderAllTasksPage() {
       const tabs = ['All', 'ready', 'initiative', 'running', 'done'];
@@ -2412,16 +2335,16 @@
             <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${esc(h.snippet)}</div>
             <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">${esc(h.when)}</div>
           </div>
-          <button class="btn btn-secondary btn-sm" onclick="bringHistoryToOrbit('${h.id}')">Open</button>
+          <button class="btn btn-secondary btn-sm" onclick="bringHistoryHome('${h.id}')">Open</button>
         </div>
       `).join('') || `<div class="quiet-note" style="text-align:center;padding:24px 0;">No matching conversations.</div>`;
     }
 
-    function bringHistoryToOrbit(id) {
+    function bringHistoryHome(id) {
       const h = state.history.find(x => x.id === id);
       if (!h) return;
       navigate('home');
-      showEphemeral(`${h.title} — ${h.snippet}`, false);
+      showMainReply(`<p><strong>${esc(h.title)}</strong> — ${esc(h.snippet)}</p>`, false);
     }
 
     function renderSettings() {
@@ -2525,7 +2448,7 @@
     // =========================================================================
     // INIT
     // =========================================================================
-    syncOrbitDomNodes();
+    renderReadyQueue();
     renderAllTasksPage();
     renderWorkflows();
     renderApps();
