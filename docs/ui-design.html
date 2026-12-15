@@ -608,6 +608,73 @@
       justify-content: space-between;
       gap: 20px;
     }
+    /* Master Replica Home Button (Living miniature 3D Orb, visible on every non-Home view) */
+    .master-replica-btn {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translate(-50%, -10px) scale(0.9);
+      z-index: 130;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 15px 5px 6px;
+      border-radius: 999px;
+      background: rgba(18, 20, 27, 0.88);
+      border: 1px solid rgba(138, 144, 240, 0.36);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.52), 0 0 22px rgba(102, 107, 224, 0.18);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.18s ease,
+        box-shadow 0.22s ease,
+        background 0.18s ease;
+    }
+    .master-replica-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .master-replica-btn:hover {
+      background: rgba(24, 27, 36, 0.96);
+      border-color: rgba(154, 160, 248, 0.68);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 28px rgba(102, 107, 224, 0.32);
+      transform: translate(-50%, -1px) scale(1.03);
+    }
+    .master-replica-btn:active {
+      transform: translate(-50%, 0) scale(0.97);
+    }
+    .master-replica-canvas {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .master-replica-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    @media (max-width: 720px) {
+      .master-replica-btn {
+        top: auto;
+        bottom: 16px;
+        transform: translate(-50%, 10px) scale(0.9);
+      }
+      .master-replica-btn.visible { transform: translate(-50%, 0) scale(1); }
+      .master-replica-btn:hover { transform: translate(-50%, -1px) scale(1.03); }
+    }
+
     .aperture-head-left {
       display: flex;
       align-items: center;
@@ -1604,10 +1671,6 @@
           <span id="topBrandLabel">Replica</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <button class="back-to-replica-btn" id="topBackHomeBtn" style="display:none;padding:6px 13px;font-size:12.5px;" onclick="navigate('home')" title="Return to Replica (Esc)">
-          <span id="topBackHomeLabel">← Back to Replica</span>
-          <span class="esc-hint">Esc</span>
-        </button>
       </div>
 
       <div class="topbar-right">
@@ -1975,6 +2038,13 @@
       </section>
     </main>
   </div>
+
+  <!-- ICONIC MASTER REPLICA HOME BUTTON (Always-accessible living 3D Orb on every non-Home view) -->
+  <button class="master-replica-btn" id="masterReplicaBtn" onclick="returnToReplica()" title="Return to Replica (Esc)">
+    <canvas class="master-replica-canvas" id="masterReplicaOrbCanvas" width="56" height="56"></canvas>
+    <span id="masterReplicaLabel">Replica</span>
+    <span class="master-replica-hint">Home</span>
+  </button>
 
   <!-- OPTICAL APERTURE / SPECIMEN CHAT LENS -->
   <div class="aperture-overlay" id="apertureOverlay" aria-hidden="true">
@@ -2923,8 +2993,9 @@
       if (mainCanvas) drawVolumetricOrb(mainCanvas, true);
       const miniCanvas = document.getElementById('miniAvatarCanvas');
       if (miniCanvas && state.view === 'task') drawVolumetricOrb(miniCanvas, false);
-      const apMini = document.getElementById('apertureMiniOrbCanvas');
-      if (apMini && document.getElementById('apertureOverlay').classList.contains('open')) drawVolumetricOrb(apMini, false);
+      const masterCanvas = document.getElementById('masterReplicaOrbCanvas');
+      const masterBtn = document.getElementById('masterReplicaBtn');
+      if (masterCanvas && masterBtn && masterBtn.classList.contains('visible')) drawVolumetricOrb(masterCanvas, false);
       stepSpatialPhysics();
       stepFxCanvas();
 
@@ -3485,16 +3556,35 @@
       back.classList.toggle('open', open);
     }
 
+    function syncMasterReplicaButton() {
+      const btn = document.getElementById('masterReplicaBtn');
+      const lbl = document.getElementById('masterReplicaLabel');
+      const ov = document.getElementById('apertureOverlay');
+      const isLensOpen = ov && ov.classList.contains('open');
+      if (lbl) lbl.textContent = state.name;
+      if (btn) btn.classList.toggle('visible', state.view !== 'home' || isLensOpen);
+    }
+
+    function returnToReplica() {
+      toggleNavMenu(false);
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      const ov = document.getElementById('apertureOverlay');
+      if (ov && ov.classList.contains('open')) {
+        document.body.classList.remove('lens-open');
+        ov.classList.remove('open');
+        ov.setAttribute('aria-hidden', 'true');
+        state.activeTaskId = null;
+      }
+      navigate('home');
+      state.avatarPulseBoost = Math.max(state.avatarPulseBoost, 0.72);
+    }
+
     function navigate(viewName) {
       toggleNavMenu(false);
       state.view = viewName;
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === viewName));
-
-      const backBtn = document.getElementById('topBackHomeBtn');
-      const backLbl = document.getElementById('topBackHomeLabel');
-      if (backBtn) backBtn.style.display = viewName === 'home' ? 'none' : 'inline-flex';
-      if (backLbl) backLbl.textContent = `← Back to ${state.name}`;
+      syncMasterReplicaButton();
 
       if (viewName === 'home') renderReadyQueue();
       if (viewName === 'tasks') renderAllTasksPage();
@@ -3534,6 +3624,7 @@
       const ov = document.getElementById('apertureOverlay');
       ov.classList.add('open');
       ov.setAttribute('aria-hidden', 'false');
+      syncMasterReplicaButton();
     }
 
     function setCanvasTab(tab) {
@@ -3548,6 +3639,7 @@
       ov.classList.remove('open');
       ov.setAttribute('aria-hidden', 'true');
       state.activeTaskId = null;
+      syncMasterReplicaButton();
       renderReadyQueue();
     }
 
@@ -3785,11 +3877,7 @@
       sheet.innerHTML = `
         <div class="aperture-head-bar">
           <div class="aperture-head">
-            <div class="aperture-head-left">
-              <button class="back-to-replica-btn" onclick="closeAperture()" title="Return to Replica (Esc)">
-                <span>← Back to Replica</span>
-                <span class="esc-hint">Esc</span>
-              </button>
+            <div class="aperture-head-left" style="max-width:42%;">
               <div style="min-width:0;">
                 <div class="aperture-kicker ${kickerClass}">${kickerLabel}</div>
                 <h2 class="aperture-title">${esc(task.title)}</h2>
@@ -3797,10 +3885,6 @@
             </div>
             <div class="aperture-head-right">
               ${remaining.length ? `<button class="btn btn-secondary btn-sm" onclick="openNextReady()">Next (${remaining.length}) →</button>` : ''}
-              <div class="mini-avatar-wrap">
-                <canvas class="mini-avatar-canvas" id="apertureMiniOrbCanvas" width="56" height="56"></canvas>
-                <span style="font-size:12px;color:var(--text-secondary);">${esc(state.name)}</span>
-              </div>
             </div>
           </div>
         </div>
