@@ -220,57 +220,51 @@
     #view-home { overflow: hidden; }
 
     /* =====================================================================
-       HOME: MONUMENTAL LIVING ORB + ADAPTIVE FLOATING GLASS READY SHELF
-       - Pure serene centered Orb when 0 items are ready
-       - Floating right-edge glass shelf materializes only for Ready / Proactive items
-       - Never a permanent sidebar; never anything underneath the Talk bar
+       HOME: ROCK-STEADY CENTERED 3D ORB + FLOATING OVERLAY ACTIVITY SHELF
+       - Orb & Talk bar NEVER shift sideways (zero layout jump)
+       - Floating right-edge glass shelf shows Ready for you + Working
+       - Disappears completely when nothing is active; nothing under Talk bar
        ===================================================================== */
     .home-stage {
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
       padding: 4px 28px 28px;
       display: flex;
       align-items: stretch;
       justify-content: center;
-      gap: 0;
       position: relative;
-      transition: gap 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .home-stage.has-shelf {
-      gap: 28px;
     }
 
-    /* Primary Presence Column: Living Orb + Main Conversation + Talk Bar */
+    /* Primary Presence Column: Permanently dead-center, rock-steady */
     .presence-column {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       position: relative;
-      transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
     }
 
-    /* Floating Ready Pill (visible when shelf is tucked away, or on narrow screens) */
+    /* Floating Tucked Activity Pill (visible when shelf is tucked away) */
     .ready-tuck-pill {
       position: absolute;
-      top: 4px;
-      right: 28px;
-      z-index: 25;
+      top: 6px;
+      right: 24px;
+      z-index: 30;
       display: none;
       align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
+      gap: 10px;
+      padding: 7px 14px;
       border-radius: 99px;
-      background: rgba(18, 20, 25, 0.84);
+      background: rgba(18, 20, 25, 0.86);
       border: 1px solid var(--border-default);
       backdrop-filter: blur(18px);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-primary);
       box-shadow: var(--shadow-md);
@@ -283,53 +277,49 @@
       border-color: var(--border-strong);
       transform: translateY(-1px);
     }
-    .ready-tuck-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 99px;
-      background: var(--accent-soft);
-      color: #c9ccf7;
+    .tuck-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
     }
+    .tuck-seg strong { color: var(--text-primary); font-weight: 600; font-family: var(--font-mono); font-size: 11.5px; }
+    .tuck-sep { color: var(--text-muted); opacity: 0.45; }
 
-    /* Adaptive Floating Right-Edge Glass Shelf (0px & invisible when empty) */
+    /* Floating Right-Edge Glass Shelf (pure overlay — zero impact on Orb position) */
     .ready-shelf-host {
-      width: 0;
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      width: 318px;
+      z-index: 24;
       opacity: 0;
       pointer-events: none;
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transform: translateX(18px);
+      transform: translateY(calc(-50% + 8px)) scale(0.985);
       transition:
-        width 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.26s ease,
-        transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 0.24s ease,
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .home-stage.has-shelf .ready-shelf-host {
-      width: 344px;
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(0);
-      overflow: visible;
+      transform: translateY(-50%) scale(1);
     }
 
     .ready-shelf {
-      width: 344px;
+      width: 100%;
       max-height: calc(100vh - 122px);
-      background: rgba(18, 20, 25, 0.76);
+      background: rgba(16, 18, 23, 0.8);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(22px);
+      backdrop-filter: blur(24px);
       border-radius: var(--radius-xl);
-      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 24px 62px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
     .ready-shelf-head {
-      padding: 13px 14px 10px 16px;
+      padding: 12px 13px 10px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -341,20 +331,30 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
       letter-spacing: -0.005em;
+      min-width: 0;
     }
-    .ready-shelf-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      padding: 1px 7px;
+    .shelf-summary-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .shelf-pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 2px 8px;
       border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
     }
+    .shelf-pill-stat.is-ready { color: var(--text-primary); }
     .shelf-icon-btn {
       width: 26px;
       height: 26px;
@@ -364,6 +364,7 @@
       justify-content: center;
       color: var(--text-muted);
       transition: background 0.14s, color 0.14s;
+      flex-shrink: 0;
     }
     .shelf-icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
 
@@ -376,30 +377,47 @@
       overscroll-behavior: contain;
     }
 
+    .shelf-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .shelf-section-label:first-child { padding-top: 2px; }
+    .shelf-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 5px 4px 2px;
+    }
+
+    /* Ready / Proactive Item (crisp, elevated, actionable) */
     .ready-item {
       width: 100%;
       text-align: left;
-      background: rgba(24, 27, 34, 0.62);
-      border: 1px solid var(--border-subtle);
+      background: rgba(24, 27, 34, 0.74);
+      border: 1px solid var(--border-default);
       border-radius: var(--radius-lg);
-      padding: 12px 13px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 5px;
       cursor: pointer;
       position: relative;
+      overflow: hidden;
       transition:
         background 0.16s ease,
         border-color 0.16s ease,
         transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.2s ease,
-        max-height 0.22s ease,
-        padding 0.22s ease,
-        margin 0.22s ease;
+        opacity 0.2s ease;
     }
     .ready-item:hover {
-      background: rgba(32, 36, 46, 0.9);
-      border-color: var(--border-default);
+      background: rgba(32, 36, 46, 0.94);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
     }
     .ready-item:active {
@@ -415,6 +433,40 @@
       pointer-events: none;
     }
 
+    /* Working / Running Item (calmer, recessed, alive shimmer edge) */
+    .ready-item.is-working {
+      background: rgba(16, 18, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      padding: 10px 12px 12px;
+    }
+    .ready-item.is-working:hover {
+      background: rgba(24, 27, 35, 0.84);
+      border-color: var(--border-default);
+    }
+    .ready-item.is-working .ready-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #dde0e8;
+    }
+    .working-progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+    .working-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(132, 138, 240, 0.65), transparent);
+      animation: workSlide 2.1s ease-in-out infinite;
+    }
+
     .ready-item-meta {
       display: flex;
       align-items: center;
@@ -422,7 +474,7 @@
       gap: 8px;
       font-size: 11px;
       color: var(--text-muted);
-      min-height: 20px;
+      min-height: 18px;
     }
     .ready-item-tag {
       display: inline-flex;
@@ -433,8 +485,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .ready-item-tag.initiative { color: #b5b9f2; }
+    .ready-item-tag.initiative { color: #b7bbf4; }
     .ready-item-tag.ready { color: var(--text-secondary); }
+    .ready-item-tag.working { color: #9fa6cf; }
 
     .ready-later-btn {
       font-size: 11px;
@@ -481,16 +534,16 @@
       transform: translateX(2px);
     }
     .ready-item-desc {
-      font-size: 12.25px;
+      font-size: 12px;
       color: var(--text-secondary);
-      line-height: 1.45;
+      line-height: 1.44;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    /* Center Living Replica Orb (True center of gravity, generous vertical air) */
+    /* Center 3D Living Replica Orb (True center of gravity, generous vertical air) */
     .orb-center {
       flex: 1;
       min-height: 0;
@@ -503,17 +556,18 @@
       padding: 12px 0;
     }
     .avatar-orb-btn {
-      width: 214px;
-      height: 214px;
+      width: 236px;
+      height: 236px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
     }
-    .avatar-orb-btn:hover { transform: scale(1.035); }
-    .avatar-orb-btn:active { transform: scale(0.97); }
-    .avatar-canvas { width: 214px; height: 214px; display: block; }
+    .avatar-orb-btn:hover { transform: scale(1.03); }
+    .avatar-orb-btn:active { transform: scale(0.975); }
+    .avatar-canvas { width: 236px; height: 236px; display: block; }
     .orb-whisper {
       font-size: 13.5px;
       color: var(--text-secondary);
@@ -526,7 +580,7 @@
     /* Bottom Conversation Area + Talk Bar (Nothing underneath the Talk Bar!) */
     .bottom-dock {
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1009,29 +1063,29 @@
     @keyframes popDown { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.88); } 50% { opacity: 1; transform: scale(1.2); } }
     @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+    @keyframes workSlide { 0% { left: -45%; } 100% { left: 105%; } }
 
-    @media (max-width: 960px) {
-      .home-stage { padding: 4px 18px 22px; }
-      .home-stage.has-shelf { gap: 0; }
-      .home-stage.has-shelf .ready-shelf-host {
-        position: fixed;
-        top: 66px;
+    @media (max-width: 1180px) {
+      .ready-shelf-host {
+        top: 10px;
         right: 18px;
-        bottom: auto;
-        width: min(344px, calc(100vw - 36px));
-        z-index: 50;
+        transform: translateY(6px) scale(0.985);
+        width: min(318px, calc(100vw - 36px));
+      }
+      .home-stage.has-shelf .ready-shelf-host {
+        transform: translateY(0) scale(1);
       }
       .ready-shelf {
-        width: 100%;
-        max-height: calc(100vh - 170px);
-        background: rgba(18, 20, 25, 0.94);
+        max-height: calc(100vh - 152px);
+        background: rgba(16, 18, 23, 0.94);
       }
       .ready-tuck-pill { right: 18px; }
     }
 
     @media (max-width: 760px) {
+      .home-stage { padding: 4px 18px 22px; }
       .task-grid, .apps-grid { grid-template-columns: 1fr; }
-      .avatar-orb-btn, .avatar-canvas { width: 172px; height: 172px; }
+      .avatar-orb-btn, .avatar-canvas { width: 186px; height: 186px; }
     }
   </style>
 </head>
@@ -1127,18 +1181,14 @@
            =============================================================== -->
       <section class="view active" id="view-home">
         <div class="home-stage" id="homeStage">
-          <!-- Serene tucked pill (appears only when items exist & user tucked the shelf) -->
-          <button class="ready-tuck-pill" id="readyTuckPill" onclick="toggleShelfCollapsed(false)" title="Show items ready for your review">
-            <span class="dot dot-active"></span>
-            <span>Ready for you</span>
-            <span class="ready-tuck-count" id="readyTuckCount">0</span>
-          </button>
+          <!-- Serene tucked pill (appears only when user tucks the floating shelf) -->
+          <button class="ready-tuck-pill" id="readyTuckPill" onclick="toggleShelfCollapsed(false)" title="Show Ready and Working tasks"></button>
 
-          <!-- Primary Presence Column: Monumental Living Orb + Main Conversation + Talk Bar -->
+          <!-- Primary Presence Column: Permanently Dead-Center 3D Orb + Talk Bar -->
           <div class="presence-column">
             <div class="orb-center">
-              <button class="avatar-orb-btn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
-                <canvas class="avatar-canvas" id="mainAvatarCanvas" width="428" height="428"></canvas>
+              <button class="avatar-orb-btn" id="mainOrbBtn" title="Tap to speak to Replica" onclick="handleAvatarTap()">
+                <canvas class="avatar-canvas" id="mainAvatarCanvas" width="472" height="472"></canvas>
               </button>
               <div class="orb-whisper" id="orbWhisper">Hey Alex</div>
             </div>
@@ -1802,112 +1852,311 @@
     }
 
     // =========================================================================
-    // LIVING AVATAR 60FPS CANVAS ENGINE
+    // VOLUMETRIC 3D LIVING REPLICA ORB (60FPS CANVAS + POINTER PARALLAX)
     // =========================================================================
     let animTime = 0;
+    const orbPointer = { targetX: 0, targetY: 0, x: 0, y: 0 };
+
+    // Precomputed Fibonacci sphere points for smooth 3D internal lattice
+    const SPHERE_PTS = (() => {
+      const pts = [];
+      const n = 44;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < n; i++) {
+        const y = 1 - (i / (n - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = golden * i;
+        pts.push({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r, seed: i * 1.37 });
+      }
+      return pts;
+    })();
+
+    document.addEventListener('pointermove', (e) => {
+      const btn = document.getElementById('mainOrbBtn');
+      if (!btn || state.view !== 'home') {
+        orbPointer.targetX = 0;
+        orbPointer.targetY = 0;
+        return;
+      }
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth * 0.42);
+      const dy = (e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight * 0.42);
+      orbPointer.targetX = Math.max(-1, Math.min(1, dx));
+      orbPointer.targetY = Math.max(-1, Math.min(1, dy));
+    });
+
+    function drawVolumetricOrb(canvas, isHero) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const s = w / 472;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const mode = state.avatarState;
+      const boost = state.avatarPulseBoost;
+      const speed = mode === 'thinking' ? 2.45 : (mode === 'listening' ? 1.65 : (mode === 'speaking' ? 2.05 : 0.62));
+      const t = animTime * speed;
+
+      const tiltX = isHero ? orbPointer.x : 0;
+      const tiltY = isHero ? orbPointer.y : 0;
+      const breath = Math.sin(animTime * (mode === 'speaking' ? 5.2 : 1.7)) * (mode === 'speaking' ? 4.2 : 2.1);
+      const sphereR = (138 + breath + boost * 8) * s;
+
+      // 1. Soft atmospheric floor shadow (grounds the sphere in 3D space)
+      if (isHero) {
+        const shGrad = ctx.createRadialGradient(cx + tiltX * 8 * s, cy + 162 * s, 6 * s, cx + tiltX * 8 * s, cy + 162 * s, 118 * s);
+        shGrad.addColorStop(0, 'rgba(3, 4, 8, 0.62)');
+        shGrad.addColorStop(0.55, 'rgba(18, 20, 34, 0.18)');
+        shGrad.addColorStop(1, 'rgba(11, 12, 15, 0)');
+        ctx.save();
+        ctx.translate(0, 0);
+        ctx.scale(1, 0.28);
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.arc(cx + tiltX * 8 * s, (cy + 162 * s) / 0.28, 118 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 2. Outer volumetric bloom halo
+      const haloR = (212 + Math.sin(animTime * 1.4) * 8 + boost * 18) * s;
+      const haloAlpha = mode === 'idle' ? 0.2 : (mode === 'listening' ? 0.34 : 0.3);
+      const halo = ctx.createRadialGradient(cx - tiltX * 14 * s, cy - tiltY * 14 * s, sphereR * 0.45, cx, cy, haloR);
+      halo.addColorStop(0, `rgba(112, 118, 232, ${haloAlpha})`);
+      halo.addColorStop(0.5, 'rgba(165, 174, 240, 0.06)');
+      halo.addColorStop(1, 'rgba(11, 12, 15, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Acoustic / pulse outer rings (Listening, Speaking, or Boost)
+      if (mode === 'listening' || mode === 'speaking' || boost > 0.12) {
+        for (let r = 0; r < 3; r++) {
+          const phase = (animTime * (mode === 'listening' ? 0.72 : 0.92) + r / 3) % 1;
+          const rad = sphereR + phase * 82 * s;
+          const alpha = (1 - phase) * (mode === 'idle' ? boost * 0.32 : 0.34);
+          ctx.strokeStyle = `rgba(202, 208, 248, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = Math.max(1, (2.1 - phase * 1.1) * s);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // 4. Back half of 3D Thinking gyroscopic orbit ring
+      const drawGyroHalf = (front) => {
+        if (mode !== 'thinking' || !isHero) return;
+        const steps = 64;
+        const orbitR = sphereR * 1.24;
+        const tiltA = 0.48 + tiltY * 0.18;
+        const spin = animTime * 2.4;
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < steps; i++) {
+          const a0 = (i / steps) * Math.PI * 2;
+          const a1 = ((i + 1) / steps) * Math.PI * 2;
+          const z0 = Math.sin(a0 + spin);
+          const isFront = z0 >= 0;
+          if (isFront !== front) continue;
+          const x0 = cx + Math.cos(a0 + spin) * orbitR;
+          const y0 = cy + Math.sin(a0 + spin) * orbitR * Math.sin(tiltA) + Math.cos(a0 + spin) * orbitR * 0.18;
+          const x1 = cx + Math.cos(a1 + spin) * orbitR;
+          const y1 = cy + Math.sin(a1 + spin) * orbitR * Math.sin(tiltA) + Math.cos(a1 + spin) * orbitR * 0.18;
+          const tail = (Math.sin(a0 * 1.0) * 0.5 + 0.5);
+          ctx.strokeStyle = isFront
+            ? `rgba(218, 222, 255, ${(0.22 + tail * 0.58).toFixed(3)})`
+            : `rgba(128, 134, 232, ${(0.08 + tail * 0.22).toFixed(3)})`;
+          ctx.lineWidth = (isFront ? 2.6 : 1.6) * s;
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+
+      drawGyroHalf(false);
+
+      // 5. Clipped Volumetric 3D Obsidian-Crystal Sphere Interior
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2);
+      ctx.clip();
+
+      // 5a. Deep 3D spherical body shading (dark obsidian glass with directional studio light)
+      const lightX = cx - sphereR * (0.34 - tiltX * 0.24);
+      const lightY = cy - sphereR * (0.38 - tiltY * 0.24);
+      const bodyGrad = ctx.createRadialGradient(lightX, lightY, sphereR * 0.06, cx + sphereR * 0.12, cy + sphereR * 0.14, sphereR * 1.18);
+      bodyGrad.addColorStop(0, '#363c5e');
+      bodyGrad.addColorStop(0.28, '#1e2236');
+      bodyGrad.addColorStop(0.68, '#10121c');
+      bodyGrad.addColorStop(1, '#07080d');
+      ctx.fillStyle = bodyGrad;
+      ctx.fillRect(cx - sphereR, cy - sphereR, sphereR * 2, sphereR * 2);
+
+      // 5b. Internal volumetric caustic plasma clouds (additive light depth)
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const blobs = [
+        { ang: t * 0.55, dist: 0.28, rad: 0.72, c1: 'rgba(116, 122, 238, 0.42)', c2: 'rgba(102, 107, 224, 0)' },
+        { ang: -t * 0.42 + 2.1, dist: 0.34, rad: 0.62, c1: 'rgba(204, 212, 255, 0.26)', c2: 'rgba(140, 150, 240, 0)' },
+        { ang: t * 0.34 + 4.2, dist: 0.24, rad: 0.56, c1: 'rgba(136, 178, 228, 0.22)', c2: 'rgba(100, 120, 200, 0)' }
+      ];
+      for (const b of blobs) {
+        const bx = cx + Math.cos(b.ang) * sphereR * b.dist + tiltX * 22 * s;
+        const by = cy + Math.sin(b.ang * 1.15) * sphereR * b.dist + tiltY * 22 * s;
+        const br = sphereR * b.rad * (1 + boost * 0.16);
+        const bg = ctx.createRadialGradient(bx, by, 2 * s, bx, by, br);
+        bg.addColorStop(0, b.c1);
+        bg.addColorStop(1, b.c2);
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 5c. True 3D rotating internal Fibonacci particle constellation
+      if (isHero) {
+        const rotY = animTime * (mode === 'thinking' ? 1.15 : 0.34) + tiltX * 0.65;
+        const rotX = Math.sin(animTime * 0.25) * 0.28 - tiltY * 0.55;
+        const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        const projected = [];
+        for (const p of SPHERE_PTS) {
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.x * sinY + p.z * cosY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = p.y * sinX + z1 * cosX;
+
+          const pulseR = 0.72 + Math.sin(animTime * 1.8 + p.seed) * (mode === 'listening' ? 0.08 : 0.035);
+          const persp = 2.55 / (2.55 - z2 * 0.75);
+          projected.push({
+            px: cx + x1 * sphereR * pulseR * persp,
+            py: cy + y2 * sphereR * pulseR * persp,
+            z: z2,
+            persp
+          });
+        }
+        projected.sort((a, b) => a.z - b.z);
+
+        // Subtle connecting neural filaments on front hemisphere
+        ctx.lineWidth = 0.9 * s;
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          if (a.z < -0.1) continue;
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            if (b.z < -0.1) continue;
+            const d2 = (a.px - b.px) ** 2 + (a.py - b.py) ** 2;
+            const maxD = 54 * s;
+            if (d2 < maxD * maxD) {
+              const alpha = (1 - Math.sqrt(d2) / maxD) * 0.16 * ((a.z + b.z + 2) * 0.25);
+              ctx.strokeStyle = `rgba(210, 216, 255, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.px, a.py);
+              ctx.lineTo(b.px, b.py);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Depth-shaded 3D luminous nodes
+        for (const pt of projected) {
+          const depth = (pt.z + 1) * 0.5; // 0 = back, 1 = front
+          const pr = (1.15 + depth * 2.1) * s;
+          const alpha = 0.12 + depth * 0.62;
+          ctx.fillStyle = `rgba(232, 236, 255, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, pr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 5d. Luminous pearl inner nucleus
+      const coreR = sphereR * (0.34 + Math.sin(animTime * (mode === 'speaking' ? 5.6 : 1.9)) * 0.035 + boost * 0.06);
+      const coreX = cx + tiltX * 15 * s;
+      const coreY = cy + tiltY * 15 * s;
+      const coreGrad = ctx.createRadialGradient(coreX - coreR * 0.22, coreY - coreR * 0.22, 1 * s, coreX, coreY, coreR);
+      coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+      coreGrad.addColorStop(0.35, 'rgba(182, 188, 255, 0.58)');
+      coreGrad.addColorStop(0.72, 'rgba(102, 107, 224, 0.22)');
+      coreGrad.addColorStop(1, 'rgba(102, 107, 224, 0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.arc(coreX, coreY, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 5e. Speaking voice modulation bars suspended inside the glass
+      if (mode === 'speaking' && isHero) {
+        const bars = 7;
+        const barW = 5 * s;
+        const gap = 9 * s;
+        const totalW = bars * barW + (bars - 1) * gap;
+        const startX = cx - totalW / 2;
+        ctx.fillStyle = 'rgba(248, 249, 255, 0.92)';
+        for (let b = 0; b < bars; b++) {
+          const envelope = 1 - Math.abs(b - 3) * 0.16;
+          const bh = (14 + Math.abs(Math.sin(t * 3.1 + b * 0.85)) * 44 * envelope) * s;
+          ctx.beginPath();
+          ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 4 * s);
+          ctx.fill();
+        }
+      }
+
+      // 5f. Crisp 3D optical glass specular highlight (upper-left curved lens reflection)
+      const specX = cx - sphereR * (0.36 - tiltX * 0.18);
+      const specY = cy - sphereR * (0.38 - tiltY * 0.18);
+      const specGrad = ctx.createRadialGradient(specX, specY, 2 * s, specX, specY, sphereR * 0.56);
+      specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+      specGrad.addColorStop(0.38, 'rgba(232, 236, 255, 0.12)');
+      specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = specGrad;
+      ctx.beginPath();
+      ctx.arc(specX, specY, sphereR * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 5g. Lower-right fresnel bounce light + dark inner depth vignette
+      const rimGrad = ctx.createRadialGradient(cx, cy, sphereR * 0.72, cx, cy, sphereR);
+      rimGrad.addColorStop(0, 'rgba(10, 12, 18, 0)');
+      rimGrad.addColorStop(0.76, 'rgba(10, 12, 18, 0.24)');
+      rimGrad.addColorStop(0.95, 'rgba(176, 184, 248, 0.28)');
+      rimGrad.addColorStop(1, 'rgba(235, 238, 255, 0.45)');
+      ctx.fillStyle = rimGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore(); // end sphere clip
+
+      // 6. Subtle glass perimeter edge stroke
+      ctx.strokeStyle = 'rgba(220, 226, 255, 0.22)';
+      ctx.lineWidth = Math.max(1, 1.35 * s);
+      ctx.beginPath();
+      ctx.arc(cx, cy, sphereR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 7. Front half of 3D Thinking gyroscopic orbit ring
+      drawGyroHalf(true);
+    }
+
     function frameLoop() {
       animTime += 0.016;
       if (state.avatarPulseBoost > 0) state.avatarPulseBoost = Math.max(0, state.avatarPulseBoost - 0.025);
 
-      const orbs = [{ id: 'mainAvatarCanvas' }, { id: 'miniAvatarCanvas' }];
-      for (const cfg of orbs) {
-        const canvas = document.getElementById(cfg.id);
-        if (!canvas) continue;
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        const cx = w / 2;
-        const cy = h / 2;
-        const scale = w / 392;
+      // Smooth pointer lerp for tactile 3D parallax
+      orbPointer.x += (orbPointer.targetX - orbPointer.x) * 0.08;
+      orbPointer.y += (orbPointer.targetY - orbPointer.y) * 0.08;
 
-        ctx.clearRect(0, 0, w, h);
-
-        const mode = state.avatarState;
-        const speed = mode === 'thinking' ? 2.5 : (mode === 'listening' ? 1.85 : (mode === 'speaking' ? 2.15 : 0.68));
-        const t = animTime * speed;
-        const boost = state.avatarPulseBoost;
-
-        const haloR = (162 + Math.sin(t * 1.35) * (mode === 'idle' ? 7 : 16) + boost * 18) * scale;
-        const halo = ctx.createRadialGradient(cx, cy, 22 * scale, cx, cy, haloR);
-        halo.addColorStop(0, `rgba(132, 140, 246, ${mode === 'idle' ? 0.18 : 0.3})`);
-        halo.addColorStop(0.55, 'rgba(200, 206, 232, 0.05)');
-        halo.addColorStop(1, 'rgba(10, 11, 14, 0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (mode === 'listening' || mode === 'speaking' || boost > 0.15) {
-          for (let r = 0; r < 3; r++) {
-            const phase = (t * 0.52 + r / 3) % 1;
-            const radius = (80 + phase * 96) * scale;
-            const alpha = (1 - phase) * (mode === 'idle' ? boost * 0.35 : 0.34);
-            ctx.strokeStyle = `rgba(216, 220, 248, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = Math.max(1, (1.7 - phase * 0.8) * scale);
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        }
-
-        const layers = [
-          { baseR: 94, amp: mode === 'idle' ? 4.4 : 10, freq: 3, phase: 0, alpha: 0.22, width: 1.6 },
-          { baseR: 80, amp: mode === 'idle' ? 3.7 : 8.8, freq: 4, phase: 2.1, alpha: 0.34, width: 1.8 },
-          { baseR: 66, amp: mode === 'idle' ? 2.6 : 7.2, freq: 5, phase: 4.2, alpha: 0.52, width: 1.6 }
-        ];
-        for (const l of layers) {
-          ctx.beginPath();
-          const pts = 78;
-          for (let i = 0; i <= pts; i++) {
-            const a = (i / pts) * Math.PI * 2;
-            const wave = Math.sin(a * l.freq + t + l.phase) * l.amp + Math.cos(a * (l.freq - 1) - t * 0.8) * (l.amp * 0.55);
-            const r = (l.baseR + wave + boost * 11) * scale;
-            const x = cx + Math.cos(a) * r;
-            const y = cy + Math.sin(a) * r;
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.closePath();
-          ctx.strokeStyle = `rgba(224, 228, 250, ${l.alpha})`;
-          ctx.lineWidth = Math.max(1, l.width * scale);
-          ctx.stroke();
-        }
-
-        if (mode === 'thinking') {
-          ctx.strokeStyle = 'rgba(168, 174, 255, 0.72)';
-          ctx.lineWidth = Math.max(1.5, 2.7 * scale);
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.arc(cx, cy, 112 * scale, t * 1.4, t * 1.4 + 1.35);
-          ctx.stroke();
-        }
-
-        const coreR = (55 + Math.sin(t * 1.6) * (mode === 'speaking' ? 5.2 : 2.6) + boost * 6) * scale;
-        const coreGrad = ctx.createRadialGradient(cx - 13 * scale, cy - 15 * scale, 5 * scale, cx, cy, coreR);
-        coreGrad.addColorStop(0, 'rgba(246, 247, 255, 0.94)');
-        coreGrad.addColorStop(0.42, 'rgba(138, 144, 236, 0.66)');
-        coreGrad.addColorStop(0.84, 'rgba(28, 32, 48, 0.92)');
-        coreGrad.addColorStop(1, 'rgba(16, 18, 26, 0.2)');
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (mode === 'speaking' && w > 120) {
-          const bars = 7;
-          const barW = 4.2 * scale;
-          const gap = 7.5 * scale;
-          const totalW = bars * barW + (bars - 1) * gap;
-          const startX = cx - totalW / 2;
-          ctx.fillStyle = 'rgba(246, 247, 255, 0.92)';
-          for (let b = 0; b < bars; b++) {
-            const bh = (10 + Math.abs(Math.sin(t * 3.4 + b * 0.85)) * 30) * scale;
-            ctx.beginPath();
-            ctx.roundRect(startX + b * (barW + gap), cy - bh / 2, barW, bh, 4 * scale);
-            ctx.fill();
-          }
-        }
-      }
+      const mainCanvas = document.getElementById('mainAvatarCanvas');
+      if (mainCanvas) drawVolumetricOrb(mainCanvas, true);
+      const miniCanvas = document.getElementById('miniAvatarCanvas');
+      if (miniCanvas && state.view === 'task') drawVolumetricOrb(miniCanvas, false);
 
       requestAnimationFrame(frameLoop);
     }
@@ -1933,22 +2182,26 @@
     }
 
     // =========================================================================
-    // ADAPTIVE FLOATING GLASS READY SHELF (APPEARS ONLY WHEN ITEMS ARE READY)
+    // FLOATING ACTIVITY SHELF: READY FOR YOU + WORKING (ZERO LAYOUT SHIFT)
     // =========================================================================
     function getReadyQueue() {
       return state.tasks.filter(t => t.inQueue && (t.group === 'ready' || t.group === 'initiative'));
     }
 
+    function getRunningTasks() {
+      return state.tasks.filter(t => t.group === 'running');
+    }
+
     function renderReadyQueue() {
-      const queue = getReadyQueue();
+      const ready = getReadyQueue();
+      const working = getRunningTasks();
       document.getElementById('navTasksCount').textContent = String(state.tasks.filter(t => t.group !== 'done').length);
 
       const stage = document.getElementById('homeStage');
       const host = document.getElementById('readyShelfHost');
       const pill = document.getElementById('readyTuckPill');
-      const countEl = document.getElementById('readyTuckCount');
 
-      if (!queue.length) {
+      if (!ready.length && !working.length) {
         state.shelfCollapsed = false;
         stage.classList.remove('has-shelf');
         pill.classList.remove('visible');
@@ -1956,7 +2209,11 @@
         return;
       }
 
-      countEl.textContent = String(queue.length);
+      // Build concise tucked pill label showing live Ready vs Working split
+      const tuckParts = [];
+      if (ready.length) tuckParts.push(`<span class="tuck-seg"><span class="dot dot-active"></span><strong>${ready.length}</strong> ready</span>`);
+      if (working.length) tuckParts.push(`<span class="tuck-seg"><span class="dot dot-pulse"></span><strong>${working.length}</strong> working</span>`);
+      pill.innerHTML = tuckParts.join('<span class="tuck-sep">·</span>');
 
       if (state.shelfCollapsed) {
         stage.classList.remove('has-shelf');
@@ -1967,48 +2224,82 @@
       pill.classList.remove('visible');
       stage.classList.add('has-shelf');
 
+      const headerStats = [];
+      if (ready.length) headerStats.push(`<span class="shelf-pill-stat is-ready"><span class="dot dot-active"></span>${ready.length} ready</span>`);
+      if (working.length) headerStats.push(`<span class="shelf-pill-stat"><span class="dot dot-pulse"></span>${working.length} working</span>`);
+
+      const readyCardsHtml = ready.map(item => {
+        const isInit = item.group === 'initiative';
+        const isFresh = state.freshItemId === item.id;
+        return `
+          <div
+            class="ready-item ${isFresh ? 'fresh' : ''}"
+            data-ready-id="${item.id}"
+            role="button"
+            tabindex="0"
+            onclick="openTaskInside('${item.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+            onmouseenter="previewReadyHover('${item.id}')"
+            onmouseleave="clearReadyHover()"
+          >
+            <div class="ready-item-meta">
+              <span class="ready-item-tag ${isInit ? 'initiative' : 'ready'}">
+                ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready</span>'}
+                <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
+              </span>
+              <button class="ready-later-btn" title="Defer for later" onclick="event.stopPropagation(); deferQueueItem('${item.id}', this)">Later</button>
+            </div>
+            <div class="ready-item-row">
+              <div class="ready-item-title">${esc(item.title)}</div>
+              <span class="ready-item-arrow">→</span>
+            </div>
+            <div class="ready-item-desc">${esc(item.line)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const workingCardsHtml = working.map(item => {
+        const isFresh = state.freshItemId === item.id;
+        return `
+          <div
+            class="ready-item is-working ${isFresh ? 'fresh' : ''}"
+            data-ready-id="${item.id}"
+            role="button"
+            tabindex="0"
+            onclick="openTaskInside('${item.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
+            onmouseenter="previewReadyHover('${item.id}')"
+            onmouseleave="clearReadyHover()"
+          >
+            <div class="ready-item-meta">
+              <span class="ready-item-tag working">
+                <span class="dot dot-pulse"></span>
+                <span>Working</span>
+                <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
+              </span>
+            </div>
+            <div class="ready-item-row">
+              <div class="ready-item-title">${esc(item.title)}</div>
+              <span class="ready-item-arrow">→</span>
+            </div>
+            <div class="ready-item-desc">${esc(item.line)}</div>
+            <div class="working-progress-bar"></div>
+          </div>
+        `;
+      }).join('');
+
       host.innerHTML = `
         <div class="ready-shelf">
           <div class="ready-shelf-head">
-            <span class="ready-shelf-title-wrap">
-              <span class="dot dot-active"></span>
-              <span>For your eyes</span>
-              <span class="ready-shelf-count">${queue.length}</span>
-            </span>
+            <div class="shelf-summary-pills">${headerStats.join('')}</div>
             <button class="shelf-icon-btn" title="Tuck away for now" onclick="toggleShelfCollapsed(true)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
             </button>
           </div>
           <div class="ready-list">
-            ${queue.map(item => {
-              const isInit = item.group === 'initiative';
-              const isFresh = state.freshItemId === item.id;
-              return `
-                <div
-                  class="ready-item ${isFresh ? 'fresh' : ''}"
-                  data-ready-id="${item.id}"
-                  role="button"
-                  tabindex="0"
-                  onclick="openTaskInside('${item.id}')"
-                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTaskInside('${item.id}');}"
-                  onmouseenter="previewReadyHover('${item.id}')"
-                  onmouseleave="clearReadyHover()"
-                >
-                  <div class="ready-item-meta">
-                    <span class="ready-item-tag ${isInit ? 'initiative' : 'ready'}">
-                      ${isInit ? '<span>✦ Replica noticed</span>' : '<span class="dot dot-active"></span><span>Ready</span>'}
-                      <span style="color:var(--text-muted);font-weight:400;">· ${esc(item.source)}</span>
-                    </span>
-                    <button class="ready-later-btn" title="Defer for later" onclick="event.stopPropagation(); deferQueueItem('${item.id}', this)">Later</button>
-                  </div>
-                  <div class="ready-item-row">
-                    <div class="ready-item-title">${esc(item.title)}</div>
-                    <span class="ready-item-arrow">→</span>
-                  </div>
-                  <div class="ready-item-desc">${esc(item.line)}</div>
-                </div>
-              `;
-            }).join('')}
+            ${ready.length ? `<div class="shelf-section-label"><span>Ready for review</span><span>${ready.length}</span></div>${readyCardsHtml}` : ''}
+            ${ready.length && working.length ? `<div class="shelf-divider"></div>` : ''}
+            ${working.length ? `<div class="shelf-section-label"><span>Working now</span><span>${working.length}</span></div>${workingCardsHtml}` : ''}
           </div>
         </div>
       `;
@@ -2032,7 +2323,10 @@
       if (!item) return;
       state.avatarPulseBoost = Math.max(state.avatarPulseBoost, 0.28);
       const wEl = document.getElementById('orbWhisper');
-      if (wEl) wEl.textContent = item.group === 'initiative' ? `I noticed this in ${item.source}` : `Ready whenever you are`;
+      if (!wEl) return;
+      if (item.group === 'running') wEl.textContent = `Working on this via ${item.source}…`;
+      else if (item.group === 'initiative') wEl.textContent = `I noticed this in ${item.source}`;
+      else wEl.textContent = `Ready whenever you are`;
     }
 
     function clearReadyHover() {
@@ -2148,22 +2442,23 @@
           return;
         }
 
-        // Dispatch as a quiet background task (stays out of Home stage until ready!)
+        // Dispatch as an active Working task visible immediately in the Working section
         const newTask = {
           id: 'task-' + Date.now(),
           title: text,
           group: 'running',
           inQueue: false,
-          statusLabel: 'Running',
-          line: 'Working on this quietly in the background…',
+          statusLabel: 'Working',
+          line: 'Working on this right now…',
           source: ENGINES[state.engine].name,
-          steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working quietly in the background…'],
-          messages: [{ role: 'replica', text: `I started "${text}" in the background. I'll surface it in your Ready shelf as soon as it's ready.` }]
+          steps: [`Started "${text}" via ${ENGINES[state.engine].name}`, 'Working in the background…'],
+          messages: [{ role: 'replica', text: `I started "${text}". You can follow it under Working now, and I'll move it to Ready as soon as it's done.` }]
         };
         state.tasks.unshift(newTask);
+        state.freshItemId = newTask.id;
         renderReadyQueue();
         setAvatarState('idle');
-        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong> quietly in the background. I'll bring it to your Ready shelf as soon as it's ready.</p>`, state.voiceReply);
+        showMainReply(`<p>On it — I've started <strong>${esc(text)}</strong>. You can see it under <strong>Working now</strong> on the right, and I'll move it up to Ready as soon as it's done.</p>`, state.voiceReply);
       }, 650);
     }
 
@@ -2255,7 +2550,10 @@
       if (!task) return;
 
       document.getElementById('insideTaskTitle').textContent = task.title;
-      document.getElementById('insideTaskStatus').textContent = task.statusLabel;
+      const statusEl = document.getElementById('insideTaskStatus');
+      statusEl.innerHTML = task.group === 'running'
+        ? `<span class="dot dot-pulse"></span><span>${esc(task.statusLabel)}</span>`
+        : (task.group === 'ready' ? `<span class="dot dot-active"></span><span>${esc(task.statusLabel)}</span>` : esc(task.statusLabel));
       document.getElementById('insideTaskSource').textContent = task.source;
 
       const nextBtn = document.getElementById('insideNextReadyBtn');
@@ -2279,7 +2577,7 @@
       `;
 
       let actionHtml = '';
-      if (task.action) {
+      if (task.action && !task.actionPaused) {
         actionHtml = `
           <div class="calm-card">
             <div class="calm-card-title">${esc(task.action.title)}</div>
@@ -2339,18 +2637,58 @@
 
       inp.value = '';
       task.messages.push({ role: 'user', text });
-      renderTaskInside();
 
+      const wasWaitingOnUser = task.group === 'ready' || task.group === 'initiative';
+      if (wasWaitingOnUser) {
+        // Full round-trip: push task cleanly back into Working queue
+        task.group = 'running';
+        task.inQueue = false;
+        task.statusLabel = 'Working';
+        task.line = `Updating with your note: "${text}"`;
+        task.steps.push(`Received your instructions: "${text}" — resuming work…`);
+        if (task.action && !task.action.resolved) task.actionPaused = true;
+        state.freshItemId = task.id;
+        renderReadyQueue();
+        showToast('Moved back to Working');
+      }
+
+      renderTaskInside();
       setAvatarState('thinking', 'Thinking…');
+
       setTimeout(() => {
-        const reply = `Got it — for "${task.title}", I've updated my notes and kept everything on track.`;
+        const reply = wasWaitingOnUser
+          ? `Got it — I've moved "${task.title}" back into Working and I'm updating it with your instructions. I'll move it back to Ready as soon as this pass finishes.`
+          : `Added your note to "${task.title}" — incorporating it into the active run now.`;
         task.messages.push({ role: 'replica', text: reply });
-        renderTaskInside();
+        if (state.view === 'task' && state.activeTaskId === task.id) renderTaskInside();
         setAvatarState(state.voiceReply ? 'speaking' : 'idle');
         if (state.voiceReply) {
           setTimeout(() => { if (state.avatarState === 'speaking') setAvatarState('idle'); }, 3000);
         }
-      }, 600);
+
+        // Complete the realistic round-trip back into Ready after Replica finishes the revision
+        if (wasWaitingOnUser) {
+          if (task._reworkTimer) clearTimeout(task._reworkTimer);
+          task._reworkTimer = setTimeout(() => {
+            if (task.group !== 'running') return;
+            task.group = 'ready';
+            task.inQueue = true;
+            task.statusLabel = 'Ready for review';
+            task.line = 'Updated with your latest instructions — ready for another look.';
+            task.steps.push('Finished updating based on your feedback — ready for review');
+            task.actionPaused = false;
+            task.messages.push({
+              role: 'replica',
+              text: `All updated with your latest note ("${text}"). It's back in Ready for your review.`
+            });
+            state.freshItemId = task.id;
+            state.avatarPulseBoost = 0.85;
+            renderReadyQueue();
+            if (state.view === 'task' && state.activeTaskId === task.id) renderTaskInside();
+            showToast(`"${task.title}" is back in Ready`);
+          }, 6500);
+        }
+      }, 550);
     }
 
     // =========================================================================
